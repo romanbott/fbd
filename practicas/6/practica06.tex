@@ -78,8 +78,8 @@
 % ==========================================
 % CONFIGURACIÓN DE VARIABLES (EDITAR AQUÍ)
 % ==========================================
-\newcommand{\documentoTitulo}{Práctica 05}
-\newcommand{\documentoSubtitulo}{Lenguaje para Definición de Datos DDL}
+\newcommand{\documentoTitulo}{Práctica 06}
+\newcommand{\documentoSubtitulo}{Mantenimiento de Llaves Foráneas}
 
 \newcommand{\profesorNombre}{Gerardo Avilés Rosas}
 
@@ -151,10 +151,10 @@
 \vspace{1cm}
 
 \subsection*{1. ¿Qué es una política de mantenimiento de llaves foráneas?}
-Es una regla o acción referencial (configurada mediante las cláusulas \texttt{ON DELETE} y \texttt{ON UPDATE}) que determina el comportamiento que adoptará el motor de base de datos cuando se elimina o se modifica una llave primaria en la tabla principal (referenciada), y existen registros en la tabla dependiente (referenciada) que apuntan a ella. Su objetivo principal es mantener de manera automática la integridad referencial entre dos tablas relacionadas ante cambios en los registros de la tabla referenciada. En PostgreSQL, estas políticas de mantenimiento abarcan cinco opciones principales: \texttt{CASCADE}, \texttt{RESTRICT}, \texttt{NO ACTION}, \texttt{SET NULL} y \texttt{SET DEFAULT} \cite{postgres2026fk}.
+Es una regla o acción referencial (configurada mediante las cláusulas \texttt{ON DELETE} y \texttt{ON UPDATE}) que determina el comportamiento que adoptará el motor de base de datos cuando se elimina o se modifica una llave primaria en la tabla principal (referenciada), y existen registros en la tabla referenciante (hija) que apuntan a ella. Su objetivo es definir qué ocurre con las filas hijas para conservar la integridad referencial entre dos tablas relacionadas ante cambios en los registros de la tabla referenciada. En PostgreSQL, estas políticas de mantenimiento abarcan cinco opciones principales: \texttt{CASCADE}, \texttt{RESTRICT}, \texttt{NO ACTION}, \texttt{SET NULL} y \texttt{SET DEFAULT} \cite{postgres2026fk}.
 
 \subsection*{2. Para cada política que investigaron, ¿cómo se indica en SQL?}
-Según la sintaxis oficial \cite{postgres2026fk}, se definen dentro de la declaración de la llave foránea en la estructura de la tabla, especificando el evento (\texttt{ON DELETE} o \texttt{ON UPDATE}) seguido de la opción correspondiente:
+Según la sintaxis oficial \cite{postgres2026fk}, se definen dentro de la declaración de la llave foránea (en \texttt{CREATE TABLE} o mediante \texttt{ALTER TABLE}), especificando el evento (\texttt{ON DELETE} o \texttt{ON UPDATE}) seguido de la opción correspondiente:
 \begin{itemize}
     \item \textbf{\texttt{CASCADE}:} \texttt{... REFERENCES tabla (columna) ON DELETE CASCADE}
     \item \textbf{\texttt{RESTRICT}:} \texttt{... REFERENCES tabla (columna) ON DELETE RESTRICT}
@@ -162,16 +162,16 @@ Según la sintaxis oficial \cite{postgres2026fk}, se definen dentro de la declar
     \item \textbf{\texttt{SET NULL}:} \texttt{... REFERENCES tabla (columna) ON DELETE SET NULL}
     \item \textbf{\texttt{SET DEFAULT}:} \texttt{... REFERENCES tabla (columna) ON DELETE SET DEFAULT}
 \end{itemize}
-\textit{(Todas aplican de la misma forma utilizando la cláusula \texttt{ON UPDATE}).}
+\textit{Las cinco acciones pueden combinarse con \texttt{ON UPDATE}; en \texttt{SET NULL} y \texttt{SET DEFAULT} no se puede especificar una lista de columnas para \texttt{ON UPDATE}. \texttt{NO ACTION} es la acción por defecto y solo puede diferirse si la restricción se declara \texttt{DEFERRABLE}.}
 
 \subsection*{3. Para cada política que investigaron, ¿cuál es su objeto y su funcionamiento?}
 Con base en la documentación del motor \cite{postgres2026fk}:
 \begin{itemize}
     \item \textbf{\texttt{CASCADE}:} Su objeto es propagar de manera automática los cambios en cascada. Al eliminar o actualizar el registro principal, los registros que lo referencian son automáticamente eliminados o actualizados.
     \item \textbf{\texttt{RESTRICT}:} Su objeto es proteger de forma estricta la integridad de los datos. Impide inmediatamente el borrado o actualización de la fila principal si existen llaves foráneas apuntando hacia ella, sin permitir que la validación sea pospuesta.
-    \item \textbf{\texttt{NO ACTION}:} Permite que la instrucción proceda, pero exige que al final de la sentencia o transacción la restricción se cumpla; de lo contrario, arroja error. A diferencia de \texttt{RESTRICT}, permite que la verificación sea diferida (\textit{deferred}).
-    \item \textbf{\texttt{SET NULL}:} Su objeto es desvincular los registros dependientes. Cuando el registro principal desaparece, las columnas de la llave foránea en los registros hijos se configuran con el valor \texttt{NULL}.
-    \item \textbf{\texttt{SET DEFAULT}:} Su objeto es reasignar los registros dependientes. Al afectarse el registro padre, las columnas de la llave foránea adoptan su valor por defecto preestablecido.
+    \item \textbf{\texttt{NO ACTION}:} No ejecuta ninguna acción sobre las filas hijas: la sentencia puede continuar, pero la restricción se verifica al final de la sentencia o de la transacción (si se declaró \texttt{DEFERRABLE}). Si no se cumple, la operación se revierte. A diferencia de \texttt{RESTRICT}, permite diferir la verificación.
+    \item \textbf{\texttt{SET NULL}:} Su objeto es desvincular los registros dependientes. Cuando el registro principal desaparece, las columnas de la llave foránea en los registros hijos se configuran con el valor \texttt{NULL}, siempre que esas columnas admitan valores nulos.
+    \item \textbf{\texttt{SET DEFAULT}:} Su objeto es reasignar los registros dependientes. Al afectarse el registro padre, las columnas de la llave foránea adoptan su valor por defecto preestablecido; si ese valor no existe en la tabla padre, la operación falla.
 \end{itemize}
 
 \subsection*{4. Para cada política que investigaron, ¿cuáles son sus ventajas y desventajas?}
@@ -180,7 +180,7 @@ Según su comportamiento en PostgreSQL \cite{postgres2026fk}:
     \item \textbf{\texttt{CASCADE}:} 
     \begin{itemize}
         \item \textit{Ventaja:} Mantenimiento automático y limpio para entidades que dependen existencialmente de otra.
-        \item \textit{Desventaja:} Riesgo de pérdida masiva de datos en cascada ante un borrado accidental.
+        \item \textit{Desventaja:} Riesgo de pérdida masiva de datos ante un borrado accidental, con posibilidad de encadenar operaciones en varias tablas y disparar triggers.
     \end{itemize}
     \item \textbf{\texttt{RESTRICT}:} 
     \begin{itemize}
@@ -189,7 +189,7 @@ Según su comportamiento en PostgreSQL \cite{postgres2026fk}:
     \end{itemize}
     \item \textbf{\texttt{NO ACTION}:} 
     \begin{itemize}
-        \item \textit{Ventaja:} Flexibilidad en operaciones complejas al permitir validaciones diferidas.
+        \item \textit{Ventaja:} Flexibilidad en operaciones complejas al permitir validaciones diferidas, siempre que la restricción sea \texttt{DEFERRABLE}.
         \item \textit{Desventaja:} Puede ocasionar errores al final de transacciones largas si no se maneja bien el orden de operaciones.
     \end{itemize}
     \item \textbf{\texttt{SET NULL}:} 
@@ -199,10 +199,12 @@ Según su comportamiento en PostgreSQL \cite{postgres2026fk}:
     \end{itemize}
     \item \textbf{\texttt{SET DEFAULT}:} 
     \begin{itemize}
-        \item \textit{Ventaja:} Consolida registros huérfanos bajo una categoría genérica.
+        \item \textit{Ventaja:} Permite reasignar los registros dependientes a un padre genérico sin eliminarlos.
         \item \textit{Desventaja:} Falla si no se ha configurado explícitamente un valor por defecto válido en el esquema.
     \end{itemize}
 \end{itemize}
+
+Además, en PostgreSQL una llave foránea no crea automáticamente un índice en la tabla hija; sin ese índice, cada borrado o actualización del padre puede requerir un escaneo de la tabla referenciante.
 
 \subsection*{5. Con base a lo anterior, ¿cuál política utilizarán para su esquema, y porqué motivo?}
 Con base a lo anterior y al caso de uso, podemos separar el sistema en las siguientes partes: Dependencias existenciales, Transacciones y Catálogos operativos. Para las dependencias existenciales usaremos \texttt{CASCADE} y para las transacciones y catálogos operativos usaremos \texttt{RESTRICT}.
