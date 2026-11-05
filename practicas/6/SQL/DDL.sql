@@ -1,6 +1,4 @@
--- =======================================
--- Creamos las tablas para las entidades
--- =======================================
+-- Tablas de entidades
 
 CREATE TABLE Cliente (
     idCliente int,
@@ -114,10 +112,8 @@ CREATE TABLE Mantenimiento (
        rfc_Tecnico varchar(13)
 );
 
--- ---------------------------------------------------------------
 -- Especializacion total disjunta de Empleado: cada subentidad
 -- absorbe los atributos comunes de la superentidad.
--- ---------------------------------------------------------------
 
 CREATE TABLE Cajero (
     rfc varchar(13),
@@ -215,9 +211,7 @@ CREATE TABLE Certificacion_Tecnico (
     certificacion varchar(50)
 );
 
--- ====================================
--- Restricciones de Entidad y Dominio
---=====================================
+-- Restricciones de entidad y dominio
 
 -- Para cliente
 ALTER TABLE Cliente ADD CONSTRAINT pk_cliente PRIMARY KEY (idCliente);
@@ -381,461 +375,384 @@ ALTER TABLE TecnicoCorreo ALTER COLUMN correo SET NOT NULL;
 ALTER TABLE Certificacion_Tecnico ADD CONSTRAINT pk_certificacion_tecnico PRIMARY KEY (rfcTecnico, certificacion);
 ALTER TABLE Certificacion_Tecnico ALTER COLUMN certificacion SET NOT NULL;
 
--- ====================================
--- Restricciones Referenciales
--- ====================================
+-- Modificacion para borrado logico
+ALTER TABLE Cliente ADD COLUMN Estatus varchar(20) NOT NULL;
+ALTER TABLE Tarjeta ADD COLUMN Estatus varchar(20) NOT NULL;
+ALTER TABLE Sucursal ADD COLUMN Estatus varchar(20) NOT NULL;
+ALTER TABLE Juego ADD COLUMN Estatus varchar(20) NOT NULL;
+ALTER TABLE Premio ADD COLUMN Estatus varchar(20) NOT NULL;
+ALTER TABLE Cajero ADD COLUMN Estatus varchar(20) NOT NULL;
+ALTER TABLE Gerente ADD COLUMN Estatus varchar(20) NOT NULL;
+ALTER TABLE EncargadoDePremio ADD COLUMN Estatus varchar(20) NOT NULL;
+ALTER TABLE Tecnico ADD COLUMN Estatus varchar(20) NOT NULL;
+
+-- Restricciones referenciales con politica de mantenimiento
+
+-- Dependencias existenciales (CASCADE)
 
 -- Para Telefono_Cliente
-ALTER TABLE Telefono_Cliente ADD CONSTRAINT fk_telefono_cliente FOREIGN KEY (idCliente) REFERENCES Cliente(idCliente);
+ALTER TABLE Telefono_Cliente ADD CONSTRAINT fk_telefono_cliente FOREIGN KEY (idCliente) REFERENCES Cliente(idCliente)
+    ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- Para Correo_Cliente
-ALTER TABLE Correo_Cliente ADD CONSTRAINT fk_correo_cliente FOREIGN KEY (idCliente) REFERENCES Cliente(idCliente);
+ALTER TABLE Correo_Cliente ADD CONSTRAINT fk_correo_cliente FOREIGN KEY (idCliente) REFERENCES Cliente(idCliente)
+    ON DELETE CASCADE ON UPDATE CASCADE;
 
--- Para tarjeta
-ALTER TABLE Tarjeta ADD CONSTRAINT fk_tarjeta_cliente FOREIGN KEY (idCliente) REFERENCES Cliente(idCliente);
-ALTER TABLE Tarjeta ADD CONSTRAINT fk_tarjeta_cajero  FOREIGN KEY (rfc_cajero) REFERENCES Cajero(rfc);
+-- Para Tarjeta (entidad debil de Cliente)
+ALTER TABLE Tarjeta ADD CONSTRAINT fk_tarjeta_cliente FOREIGN KEY (idCliente) REFERENCES Cliente(idCliente)
+    ON DELETE CASCADE ON UPDATE CASCADE;
 
--- Para Recarga
-ALTER TABLE Recarga ADD CONSTRAINT fk_recarga_sucursal FOREIGN KEY (idSucursal) REFERENCES Sucursal(idSucursal);
-ALTER TABLE Recarga ADD CONSTRAINT fk_recarga_tarjeta FOREIGN KEY (idCliente, idTarjeta) REFERENCES Tarjeta(idCliente, idTarjeta);
-ALTER TABLE Recarga ADD CONSTRAINT fk_recarga_cajero FOREIGN KEY (rfc_cajero) REFERENCES Cajero(rfc);
+-- Para Inventario (entidad debil de Sucursal)
+ALTER TABLE Inventario ADD CONSTRAINT fk_inventario_sucursal FOREIGN KEY (idSucursal) REFERENCES Sucursal(idSucursal)
+    ON DELETE CASCADE ON UPDATE CASCADE;
 
--- Para Maquina
-ALTER TABLE Maquina ADD CONSTRAINT fk_maquina_sucursal FOREIGN KEY (idSucursal) REFERENCES Sucursal(idSucursal);
-ALTER TABLE Maquina ADD CONSTRAINT fk_maquina_juego FOREIGN KEY (idJuego) REFERENCES Juego(idJuego);
-
--- Para Partida
-ALTER TABLE Partida ADD CONSTRAINT fk_partida_maquina FOREIGN KEY (idMaquina) REFERENCES Maquina(idMaquina);
-ALTER TABLE Partida ADD CONSTRAINT fk_partida_tarjeta FOREIGN KEY (idCliente, idTarjeta) REFERENCES Tarjeta(idCliente, idTarjeta);
-
--- Para Canje
-ALTER TABLE Canje ADD CONSTRAINT fk_canje_sucursal FOREIGN KEY (idSucursal) REFERENCES Sucursal(idSucursal);
-ALTER TABLE Canje ADD CONSTRAINT fk_canje_cliente FOREIGN KEY (idCliente) REFERENCES Cliente(idCliente);
-ALTER TABLE Canje ADD CONSTRAINT fk_canje_premio FOREIGN KEY (idPremio) REFERENCES Premio(idPremio);
-ALTER TABLE Canje ADD CONSTRAINT fk_canje_encargado FOREIGN KEY (rfc_EncargadoDePremio) REFERENCES EncargadoDePremio(rfc);
-
--- Para Inventario
-ALTER TABLE Inventario ADD CONSTRAINT fk_inventario_sucursal FOREIGN KEY (idSucursal) REFERENCES Sucursal(idSucursal);
-ALTER TABLE Inventario ADD CONSTRAINT fk_inventario_premio FOREIGN KEY (idPremio) REFERENCES Premio(idPremio);
-
--- Para Mantenimiento
-ALTER TABLE Mantenimiento ADD CONSTRAINT fk_mantenimiento_maquina FOREIGN KEY (idMaquina) REFERENCES Maquina(idMaquina);
-ALTER TABLE Mantenimiento ADD CONSTRAINT fk_mantenimiento_tecnico FOREIGN KEY (rfc_Tecnico) REFERENCES Tecnico(rfc);
-
--- Para Gerente
-ALTER TABLE Gerente ADD CONSTRAINT fk_gerente_sucursal FOREIGN KEY (idSucursal) REFERENCES Sucursal(idSucursal);
+-- Para Mantenimiento (entidad debil de Maquina)
+ALTER TABLE Mantenimiento ADD CONSTRAINT fk_mantenimiento_maquina FOREIGN KEY (idMaquina) REFERENCES Maquina(idMaquina)
+    ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- Para los telefonos y correos de cada subentidad
-ALTER TABLE CajeroTelefono ADD CONSTRAINT fk_cajerotelefono_cajero FOREIGN KEY (rfc) REFERENCES Cajero(rfc);
-ALTER TABLE CajeroCorreo ADD CONSTRAINT fk_cajerocorreo_cajero FOREIGN KEY (rfc) REFERENCES Cajero(rfc);
+ALTER TABLE CajeroTelefono ADD CONSTRAINT fk_cajerotelefono_cajero FOREIGN KEY (rfc) REFERENCES Cajero(rfc)
+    ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE CajeroCorreo ADD CONSTRAINT fk_cajerocorreo_cajero FOREIGN KEY (rfc) REFERENCES Cajero(rfc)
+    ON DELETE CASCADE ON UPDATE CASCADE;
 
-ALTER TABLE GerenteTelefono ADD CONSTRAINT fk_gerentetelefono_gerente FOREIGN KEY (rfc) REFERENCES Gerente(rfc);
-ALTER TABLE GerenteCorreo ADD CONSTRAINT fk_gerentecorreo_gerente FOREIGN KEY (rfc) REFERENCES Gerente(rfc);
+ALTER TABLE GerenteTelefono ADD CONSTRAINT fk_gerentetelefono_gerente FOREIGN KEY (rfc) REFERENCES Gerente(rfc)
+    ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE GerenteCorreo ADD CONSTRAINT fk_gerentecorreo_gerente FOREIGN KEY (rfc) REFERENCES Gerente(rfc)
+    ON DELETE CASCADE ON UPDATE CASCADE;
 
-ALTER TABLE EncargadoDePremioTelefono ADD CONSTRAINT fk_encargadodepremiotelefono_encargado FOREIGN KEY (rfc) REFERENCES EncargadoDePremio(rfc);
-ALTER TABLE EncargadoDePremioCorreo ADD CONSTRAINT fk_encargadodepremiocorreo_encargado FOREIGN KEY (rfc) REFERENCES EncargadoDePremio(rfc);
+ALTER TABLE EncargadoDePremioTelefono ADD CONSTRAINT fk_encargadodepremiotelefono_encargado FOREIGN KEY (rfc) REFERENCES EncargadoDePremio(rfc)
+    ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE EncargadoDePremioCorreo ADD CONSTRAINT fk_encargadodepremiocorreo_encargado FOREIGN KEY (rfc) REFERENCES EncargadoDePremio(rfc)
+    ON DELETE CASCADE ON UPDATE CASCADE;
 
-ALTER TABLE TecnicoTelefono ADD CONSTRAINT fk_tecnicotelefono_tecnico FOREIGN KEY (rfc) REFERENCES Tecnico(rfc);
-ALTER TABLE TecnicoCorreo ADD CONSTRAINT fk_tecnicocorreo_tecnico FOREIGN KEY (rfc) REFERENCES Tecnico(rfc);
+ALTER TABLE TecnicoTelefono ADD CONSTRAINT fk_tecnicotelefono_tecnico FOREIGN KEY (rfc) REFERENCES Tecnico(rfc)
+    ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE TecnicoCorreo ADD CONSTRAINT fk_tecnicocorreo_tecnico FOREIGN KEY (rfc) REFERENCES Tecnico(rfc)
+    ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- Para Certificacion_Tecnico
-ALTER TABLE Certificacion_Tecnico ADD CONSTRAINT fk_certificacion_tecnico FOREIGN KEY (rfcTecnico) REFERENCES Tecnico(rfc);
-
-
--- Práctica 06: políticas de mantenimiento de llaves foráneas
-
--- Columnas de estatus para el borrado lógico.
-ALTER TABLE Cliente ADD COLUMN Estatus varchar(20) NOT NULL DEFAULT 'Activo';
-ALTER TABLE Tarjeta ADD COLUMN Estatus varchar(20) NOT NULL DEFAULT 'Activa';
-ALTER TABLE Sucursal ADD COLUMN Estatus varchar(20) NOT NULL DEFAULT 'Activa';
-ALTER TABLE Juego ADD COLUMN Estatus varchar(20) NOT NULL DEFAULT 'Activo';
-ALTER TABLE Premio ADD COLUMN Estatus varchar(20) NOT NULL DEFAULT 'Activo';
-ALTER TABLE Cajero ADD COLUMN Estatus varchar(20) NOT NULL DEFAULT 'Activo';
-ALTER TABLE Gerente ADD COLUMN Estatus varchar(20) NOT NULL DEFAULT 'Activo';
-ALTER TABLE EncargadoDePremio ADD COLUMN Estatus varchar(20) NOT NULL DEFAULT 'Activo';
-ALTER TABLE Tecnico ADD COLUMN Estatus varchar(20) NOT NULL DEFAULT 'Activo';
-
--- La máquina reutiliza Estado como estatus lógico.
-ALTER TABLE Maquina ALTER COLUMN Estado SET DEFAULT 'Activa';
-
--- Políticas de llaves foráneas.
--- Todas actualizan en cascada.
--- El borrado se restringe o se propaga según el tipo de dependencia.
-ALTER TABLE Telefono_Cliente
-  DROP CONSTRAINT fk_telefono_cliente,
-  ADD CONSTRAINT fk_telefono_cliente
-    FOREIGN KEY (idCliente) REFERENCES Cliente(idCliente)
+ALTER TABLE Certificacion_Tecnico ADD CONSTRAINT fk_certificacion_tecnico FOREIGN KEY (rfcTecnico) REFERENCES Tecnico(rfc)
     ON DELETE CASCADE ON UPDATE CASCADE;
 
-ALTER TABLE Correo_Cliente
-  DROP CONSTRAINT fk_correo_cliente,
-  ADD CONSTRAINT fk_correo_cliente
-    FOREIGN KEY (idCliente) REFERENCES Cliente(idCliente)
-    ON DELETE CASCADE ON UPDATE CASCADE;
+-- Transacciones y catalogos operativos (RESTRICT)
 
-ALTER TABLE Tarjeta
-  DROP CONSTRAINT fk_tarjeta_cliente,
-  ADD CONSTRAINT fk_tarjeta_cliente
-    FOREIGN KEY (idCliente) REFERENCES Cliente(idCliente)
-    ON DELETE CASCADE ON UPDATE CASCADE,
-  DROP CONSTRAINT fk_tarjeta_cajero,
-  ADD CONSTRAINT fk_tarjeta_cajero
-    FOREIGN KEY (rfc_cajero) REFERENCES Cajero(rfc)
+-- Para Tarjeta
+ALTER TABLE Tarjeta ADD CONSTRAINT fk_tarjeta_cajero FOREIGN KEY (rfc_cajero) REFERENCES Cajero(rfc)
     ON DELETE RESTRICT ON UPDATE CASCADE;
 
-ALTER TABLE Recarga
-  DROP CONSTRAINT fk_recarga_sucursal,
-  ADD CONSTRAINT fk_recarga_sucursal
-    FOREIGN KEY (idSucursal) REFERENCES Sucursal(idSucursal)
-    ON DELETE RESTRICT ON UPDATE CASCADE,
-  DROP CONSTRAINT fk_recarga_tarjeta,
-  ADD CONSTRAINT fk_recarga_tarjeta
-    FOREIGN KEY (idCliente, idTarjeta) REFERENCES Tarjeta(idCliente, idTarjeta)
-    ON DELETE RESTRICT ON UPDATE CASCADE,
-  DROP CONSTRAINT fk_recarga_cajero,
-  ADD CONSTRAINT fk_recarga_cajero
-    FOREIGN KEY (rfc_cajero) REFERENCES Cajero(rfc)
+-- Para Recarga
+ALTER TABLE Recarga ADD CONSTRAINT fk_recarga_sucursal FOREIGN KEY (idSucursal) REFERENCES Sucursal(idSucursal)
+    ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE Recarga ADD CONSTRAINT fk_recarga_tarjeta FOREIGN KEY (idCliente, idTarjeta) REFERENCES Tarjeta(idCliente, idTarjeta)
+    ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE Recarga ADD CONSTRAINT fk_recarga_cajero FOREIGN KEY (rfc_cajero) REFERENCES Cajero(rfc)
     ON DELETE RESTRICT ON UPDATE CASCADE;
 
-ALTER TABLE Maquina
-  DROP CONSTRAINT fk_maquina_sucursal,
-  ADD CONSTRAINT fk_maquina_sucursal
-    FOREIGN KEY (idSucursal) REFERENCES Sucursal(idSucursal)
-    ON DELETE RESTRICT ON UPDATE CASCADE,
-  DROP CONSTRAINT fk_maquina_juego,
-  ADD CONSTRAINT fk_maquina_juego
-    FOREIGN KEY (idJuego) REFERENCES Juego(idJuego)
+-- Para Maquina
+ALTER TABLE Maquina ADD CONSTRAINT fk_maquina_sucursal FOREIGN KEY (idSucursal) REFERENCES Sucursal(idSucursal)
+    ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE Maquina ADD CONSTRAINT fk_maquina_juego FOREIGN KEY (idJuego) REFERENCES Juego(idJuego)
     ON DELETE RESTRICT ON UPDATE CASCADE;
 
-ALTER TABLE Partida
-  DROP CONSTRAINT fk_partida_maquina,
-  ADD CONSTRAINT fk_partida_maquina
-    FOREIGN KEY (idMaquina) REFERENCES Maquina(idMaquina)
-    ON DELETE RESTRICT ON UPDATE CASCADE,
-  DROP CONSTRAINT fk_partida_tarjeta,
-  ADD CONSTRAINT fk_partida_tarjeta
-    FOREIGN KEY (idCliente, idTarjeta) REFERENCES Tarjeta(idCliente, idTarjeta)
+-- Para Partida
+ALTER TABLE Partida ADD CONSTRAINT fk_partida_maquina FOREIGN KEY (idMaquina) REFERENCES Maquina(idMaquina)
+    ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE Partida ADD CONSTRAINT fk_partida_tarjeta FOREIGN KEY (idCliente, idTarjeta) REFERENCES Tarjeta(idCliente, idTarjeta)
     ON DELETE RESTRICT ON UPDATE CASCADE;
 
-ALTER TABLE Canje
-  DROP CONSTRAINT fk_canje_sucursal,
-  ADD CONSTRAINT fk_canje_sucursal
-    FOREIGN KEY (idSucursal) REFERENCES Sucursal(idSucursal)
-    ON DELETE RESTRICT ON UPDATE CASCADE,
-  DROP CONSTRAINT fk_canje_cliente,
-  ADD CONSTRAINT fk_canje_cliente
-    FOREIGN KEY (idCliente) REFERENCES Cliente(idCliente)
-    ON DELETE RESTRICT ON UPDATE CASCADE,
-  DROP CONSTRAINT fk_canje_premio,
-  ADD CONSTRAINT fk_canje_premio
-    FOREIGN KEY (idPremio) REFERENCES Premio(idPremio)
-    ON DELETE RESTRICT ON UPDATE CASCADE,
-  DROP CONSTRAINT fk_canje_encargado,
-  ADD CONSTRAINT fk_canje_encargado
-    FOREIGN KEY (rfc_EncargadoDePremio) REFERENCES EncargadoDePremio(rfc)
+-- Para Canje
+ALTER TABLE Canje ADD CONSTRAINT fk_canje_sucursal FOREIGN KEY (idSucursal) REFERENCES Sucursal(idSucursal)
+    ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE Canje ADD CONSTRAINT fk_canje_cliente FOREIGN KEY (idCliente) REFERENCES Cliente(idCliente)
+    ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE Canje ADD CONSTRAINT fk_canje_premio FOREIGN KEY (idPremio) REFERENCES Premio(idPremio)
+    ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE Canje ADD CONSTRAINT fk_canje_encargado FOREIGN KEY (rfc_EncargadoDePremio) REFERENCES EncargadoDePremio(rfc)
     ON DELETE RESTRICT ON UPDATE CASCADE;
 
-ALTER TABLE Inventario
-  DROP CONSTRAINT fk_inventario_sucursal,
-  ADD CONSTRAINT fk_inventario_sucursal
-    FOREIGN KEY (idSucursal) REFERENCES Sucursal(idSucursal)
-    ON DELETE CASCADE ON UPDATE CASCADE,
-  DROP CONSTRAINT fk_inventario_premio,
-  ADD CONSTRAINT fk_inventario_premio
-    FOREIGN KEY (idPremio) REFERENCES Premio(idPremio)
+-- Para Inventario
+ALTER TABLE Inventario ADD CONSTRAINT fk_inventario_premio FOREIGN KEY (idPremio) REFERENCES Premio(idPremio)
     ON DELETE RESTRICT ON UPDATE CASCADE;
 
-ALTER TABLE Mantenimiento
-  DROP CONSTRAINT fk_mantenimiento_maquina,
-  ADD CONSTRAINT fk_mantenimiento_maquina
-    FOREIGN KEY (idMaquina) REFERENCES Maquina(idMaquina)
-    ON DELETE RESTRICT ON UPDATE CASCADE,
-  DROP CONSTRAINT fk_mantenimiento_tecnico,
-  ADD CONSTRAINT fk_mantenimiento_tecnico
-    FOREIGN KEY (rfc_Tecnico) REFERENCES Tecnico(rfc)
+-- Para Mantenimiento
+ALTER TABLE Mantenimiento ADD CONSTRAINT fk_mantenimiento_tecnico FOREIGN KEY (rfc_Tecnico) REFERENCES Tecnico(rfc)
     ON DELETE RESTRICT ON UPDATE CASCADE;
 
-ALTER TABLE Gerente
-  DROP CONSTRAINT fk_gerente_sucursal,
-  ADD CONSTRAINT fk_gerente_sucursal
-    FOREIGN KEY (idSucursal) REFERENCES Sucursal(idSucursal)
+-- Para Gerente
+ALTER TABLE Gerente ADD CONSTRAINT fk_gerente_sucursal FOREIGN KEY (idSucursal) REFERENCES Sucursal(idSucursal)
     ON DELETE RESTRICT ON UPDATE CASCADE;
 
-ALTER TABLE CajeroTelefono
-  DROP CONSTRAINT fk_cajerotelefono_cajero,
-  ADD CONSTRAINT fk_cajerotelefono_cajero
-    FOREIGN KEY (rfc) REFERENCES Cajero(rfc)
-    ON DELETE CASCADE ON UPDATE CASCADE;
+-- Comentarios de tablas
 
-ALTER TABLE CajeroCorreo
-  DROP CONSTRAINT fk_cajerocorreo_cajero,
-  ADD CONSTRAINT fk_cajerocorreo_cajero
-    FOREIGN KEY (rfc) REFERENCES Cajero(rfc)
-    ON DELETE CASCADE ON UPDATE CASCADE;
+COMMENT ON TABLE Cliente IS 'Clientes del establecimiento';
+COMMENT ON TABLE Telefono_Cliente IS 'Telefonos de los clientes (atributo multivaluado)';
+COMMENT ON TABLE Correo_Cliente IS 'Correos electronicos de los clientes (atributo multivaluado)';
+COMMENT ON TABLE Tarjeta IS 'Tarjetas de los clientes con las que se da acceso a los juegos; entidad debil de Cliente';
+COMMENT ON TABLE Recarga IS 'Recargas de saldo hechas a una tarjeta';
+COMMENT ON TABLE Sucursal IS 'Sucursales del establecimiento';
+COMMENT ON TABLE Maquina IS 'Maquinas de juego ubicadas en las sucursales';
+COMMENT ON TABLE Juego IS 'Catalogo de juegos disponibles en las maquinas';
+COMMENT ON TABLE Partida IS 'Partidas jugadas por los clientes en las maquinas';
+COMMENT ON TABLE Canje IS 'Canjes de puntos por premios realizados en una sucursal';
+COMMENT ON TABLE Premio IS 'Catalogo de premios que se pueden canjear por puntos';
+COMMENT ON TABLE Inventario IS 'Existencias de premios por sucursal; entidad debil de Sucursal';
+COMMENT ON TABLE Mantenimiento IS 'Historial de mantenimientos realizados a las maquinas; entidad debil de Maquina';
+COMMENT ON TABLE Cajero IS 'Empleados cajeros (subentidad de Empleado)';
+COMMENT ON TABLE Gerente IS 'Empleados gerentes, uno por sucursal (subentidad de Empleado)';
+COMMENT ON TABLE EncargadoDePremio IS 'Empleados encargados de premios (subentidad de Empleado)';
+COMMENT ON TABLE Tecnico IS 'Empleados tecnicos de mantenimiento (subentidad de Empleado)';
+COMMENT ON TABLE CajeroTelefono IS 'Telefonos de los cajeros (atributo multivaluado)';
+COMMENT ON TABLE CajeroCorreo IS 'Correos de los cajeros (atributo multivaluado)';
+COMMENT ON TABLE GerenteTelefono IS 'Telefonos de los gerentes (atributo multivaluado)';
+COMMENT ON TABLE GerenteCorreo IS 'Correos de los gerentes (atributo multivaluado)';
+COMMENT ON TABLE EncargadoDePremioTelefono IS 'Telefonos de los encargados de premio (atributo multivaluado)';
+COMMENT ON TABLE EncargadoDePremioCorreo IS 'Correos de los encargados de premio (atributo multivaluado)';
+COMMENT ON TABLE TecnicoTelefono IS 'Telefonos de los tecnicos (atributo multivaluado)';
+COMMENT ON TABLE TecnicoCorreo IS 'Correos de los tecnicos (atributo multivaluado)';
+COMMENT ON TABLE Certificacion_Tecnico IS 'Certificaciones que posee cada tecnico (atributo multivaluado)';
 
-ALTER TABLE GerenteTelefono
-  DROP CONSTRAINT fk_gerentetelefono_gerente,
-  ADD CONSTRAINT fk_gerentetelefono_gerente
-    FOREIGN KEY (rfc) REFERENCES Gerente(rfc)
-    ON DELETE CASCADE ON UPDATE CASCADE;
+-- Comentarios de columnas
 
-ALTER TABLE GerenteCorreo
-  DROP CONSTRAINT fk_gerentecorreo_gerente,
-  ADD CONSTRAINT fk_gerentecorreo_gerente
-    FOREIGN KEY (rfc) REFERENCES Gerente(rfc)
-    ON DELETE CASCADE ON UPDATE CASCADE;
+-- Cliente
+COMMENT ON COLUMN Cliente.idCliente IS 'Identificador del cliente';
+COMMENT ON COLUMN Cliente.Nombre IS 'Nombre(s) del cliente';
+COMMENT ON COLUMN Cliente.Paterno IS 'Apellido paterno del cliente';
+COMMENT ON COLUMN Cliente.Materno IS 'Apellido materno del cliente';
+COMMENT ON COLUMN Cliente.FechaNacimiento IS 'Fecha de nacimiento del cliente';
+COMMENT ON COLUMN Cliente.Sexo IS 'Sexo del cliente';
+COMMENT ON COLUMN Cliente.Estatus IS 'Estatus del cliente para borrado logico (Activo, Inactivo, Bloqueado)';
 
-ALTER TABLE EncargadoDePremioTelefono
-  DROP CONSTRAINT fk_encargadodepremiotelefono_encargado,
-  ADD CONSTRAINT fk_encargadodepremiotelefono_encargado
-    FOREIGN KEY (rfc) REFERENCES EncargadoDePremio(rfc)
-    ON DELETE CASCADE ON UPDATE CASCADE;
+-- Telefono_Cliente
+COMMENT ON COLUMN Telefono_Cliente.idCliente IS 'Cliente al que pertenece el telefono';
+COMMENT ON COLUMN Telefono_Cliente.telefono IS 'Numero telefonico del cliente';
 
-ALTER TABLE EncargadoDePremioCorreo
-  DROP CONSTRAINT fk_encargadodepremiocorreo_encargado,
-  ADD CONSTRAINT fk_encargadodepremiocorreo_encargado
-    FOREIGN KEY (rfc) REFERENCES EncargadoDePremio(rfc)
-    ON DELETE CASCADE ON UPDATE CASCADE;
+-- Correo_Cliente
+COMMENT ON COLUMN Correo_Cliente.idCliente IS 'Cliente al que pertenece el correo';
+COMMENT ON COLUMN Correo_Cliente.correo IS 'Correo electronico del cliente';
 
-ALTER TABLE TecnicoTelefono
-  DROP CONSTRAINT fk_tecnicotelefono_tecnico,
-  ADD CONSTRAINT fk_tecnicotelefono_tecnico
-    FOREIGN KEY (rfc) REFERENCES Tecnico(rfc)
-    ON DELETE CASCADE ON UPDATE CASCADE;
+-- Tarjeta
+COMMENT ON COLUMN Tarjeta.idCliente IS 'Cliente dueno de la tarjeta';
+COMMENT ON COLUMN Tarjeta.idTarjeta IS 'Identificador de la tarjeta';
+COMMENT ON COLUMN Tarjeta.Saldo IS 'Saldo actual disponible en la tarjeta';
+COMMENT ON COLUMN Tarjeta.rfc_cajero IS 'RFC del cajero que emitio la tarjeta';
+COMMENT ON COLUMN Tarjeta.Estatus IS 'Estatus de la tarjeta para borrado logico (Activa, Bloqueada, Cancelada)';
 
-ALTER TABLE TecnicoCorreo
-  DROP CONSTRAINT fk_tecnicocorreo_tecnico,
-  ADD CONSTRAINT fk_tecnicocorreo_tecnico
-    FOREIGN KEY (rfc) REFERENCES Tecnico(rfc)
-    ON DELETE CASCADE ON UPDATE CASCADE;
+-- Recarga
+COMMENT ON COLUMN Recarga.idRecarga IS 'Identificador de la recarga';
+COMMENT ON COLUMN Recarga.idSucursal IS 'Sucursal donde se realizo la recarga';
+COMMENT ON COLUMN Recarga.idCliente IS 'Cliente dueno de la tarjeta recargada';
+COMMENT ON COLUMN Recarga.idTarjeta IS 'Tarjeta que recibio la recarga';
+COMMENT ON COLUMN Recarga.rfc_cajero IS 'RFC del cajero que realizo la recarga';
+COMMENT ON COLUMN Recarga.fecha IS 'Fecha de la recarga';
+COMMENT ON COLUMN Recarga.hora IS 'Hora de la recarga';
+COMMENT ON COLUMN Recarga.MontoAbonar IS 'Monto abonado a la tarjeta';
+COMMENT ON COLUMN Recarga.MetodoPago IS 'Metodo de pago utilizado en la recarga';
 
-ALTER TABLE Certificacion_Tecnico
-  DROP CONSTRAINT fk_certificacion_tecnico,
-  ADD CONSTRAINT fk_certificacion_tecnico
-    FOREIGN KEY (rfcTecnico) REFERENCES Tecnico(rfc)
-    ON DELETE CASCADE ON UPDATE CASCADE;
--- ============================================================
--- Comentarios de tablas, columnas y restricciones (COMMENT ON)
--- ============================================================
+-- Sucursal
+COMMENT ON COLUMN Sucursal.idSucursal IS 'Identificador de la sucursal';
+COMMENT ON COLUMN Sucursal.Nombre IS 'Nombre de la sucursal';
+COMMENT ON COLUMN Sucursal.Horario IS 'Horario de atencion de la sucursal';
+COMMENT ON COLUMN Sucursal.Telefono IS 'Telefono de la sucursal';
+COMMENT ON COLUMN Sucursal.Calle IS 'Calle de la direccion de la sucursal';
+COMMENT ON COLUMN Sucursal.NumExterior IS 'Numero exterior de la sucursal';
+COMMENT ON COLUMN Sucursal.NumInterior IS 'Numero interior de la sucursal';
+COMMENT ON COLUMN Sucursal.Colonia IS 'Colonia de la sucursal';
+COMMENT ON COLUMN Sucursal.Estado IS 'Estado donde se ubica la sucursal';
+COMMENT ON COLUMN Sucursal.Estatus IS 'Estatus de la sucursal para borrado logico (Activa, Inactiva, Cerrada)';
 
-COMMENT ON TABLE Cliente IS 'Clientes registrados en el sistema.';
-COMMENT ON TABLE Telefono_Cliente IS 'Teléfonos de contacto de los clientes.';
-COMMENT ON TABLE Correo_Cliente IS 'Correos electrónicos de los clientes.';
-COMMENT ON TABLE Tarjeta IS 'Tarjetas de cliente asociadas a un saldo.';
-COMMENT ON TABLE Recarga IS 'Recargas de saldo realizadas por los clientes.';
-COMMENT ON TABLE Sucursal IS 'Sucursales del negocio.';
-COMMENT ON TABLE Maquina IS 'Máquinas de juego instaladas en las sucursales.';
-COMMENT ON TABLE Juego IS 'Catálogo de juegos disponibles.';
-COMMENT ON TABLE Partida IS 'Partidas jugadas por los clientes.';
-COMMENT ON TABLE Canje IS 'Canjes de puntos por premios.';
-COMMENT ON TABLE Premio IS 'Catálogo de premios canjeables.';
-COMMENT ON TABLE Inventario IS 'Inventario de premios por sucursal.';
-COMMENT ON TABLE Mantenimiento IS 'Mantenimientos realizados a las máquinas.';
-COMMENT ON TABLE Cajero IS 'Empleados con rol de cajero.';
-COMMENT ON TABLE Gerente IS 'Empleados con rol de gerente.';
-COMMENT ON TABLE EncargadoDePremio IS 'Empleados encargados de entregar premios.';
-COMMENT ON TABLE Tecnico IS 'Empleados con rol de técnico.';
-COMMENT ON TABLE CajeroTelefono IS 'Teléfonos de los cajeros.';
-COMMENT ON TABLE CajeroCorreo IS 'Correos de los cajeros.';
-COMMENT ON TABLE GerenteTelefono IS 'Teléfonos de los gerentes.';
-COMMENT ON TABLE GerenteCorreo IS 'Correos de los gerentes.';
-COMMENT ON TABLE EncargadoDePremioTelefono IS 'Teléfonos de los encargados de premios.';
-COMMENT ON TABLE EncargadoDePremioCorreo IS 'Correos de los encargados de premios.';
-COMMENT ON TABLE TecnicoTelefono IS 'Teléfonos de los técnicos.';
-COMMENT ON TABLE TecnicoCorreo IS 'Correos de los técnicos.';
-COMMENT ON TABLE Certificacion_Tecnico IS 'Certificaciones de los técnicos.';
+-- Maquina
+COMMENT ON COLUMN Maquina.idMaquina IS 'Identificador de la maquina';
+COMMENT ON COLUMN Maquina.idSucursal IS 'Sucursal donde se encuentra la maquina';
+COMMENT ON COLUMN Maquina.idJuego IS 'Juego que ejecuta la maquina';
+COMMENT ON COLUMN Maquina.Estado IS 'Estado operativo de la maquina';
 
-COMMENT ON COLUMN Cliente.idCliente IS 'Identificador del cliente.';
-COMMENT ON COLUMN Cliente.Nombre IS 'Nombre del cliente.';
-COMMENT ON COLUMN Cliente.Paterno IS 'Apellido paterno.';
-COMMENT ON COLUMN Cliente.Materno IS 'Apellido materno.';
-COMMENT ON COLUMN Cliente.FechaNacimiento IS 'Fecha de nacimiento.';
-COMMENT ON COLUMN Cliente.Sexo IS 'Sexo del cliente.';
-COMMENT ON COLUMN Cliente.Estatus IS 'Estado lógico del cliente: Activo, Inactivo o Bloqueado.';
-COMMENT ON COLUMN Telefono_Cliente.idCliente IS 'Identificador del cliente.';
-COMMENT ON COLUMN Telefono_Cliente.telefono IS 'Número telefónico.';
-COMMENT ON COLUMN Correo_Cliente.idCliente IS 'Identificador del cliente.';
-COMMENT ON COLUMN Correo_Cliente.correo IS 'Correo electrónico.';
-COMMENT ON COLUMN Tarjeta.idCliente IS 'Identificador del cliente.';
-COMMENT ON COLUMN Tarjeta.idTarjeta IS 'Identificador de la tarjeta del cliente.';
-COMMENT ON COLUMN Tarjeta.Saldo IS 'Saldo disponible en la tarjeta.';
-COMMENT ON COLUMN Tarjeta.rfc_cajero IS 'RFC del cajero que emitió la tarjeta.';
-COMMENT ON COLUMN Tarjeta.Estatus IS 'Estado lógico de la tarjeta: Activa, Bloqueada o Cancelada.';
-COMMENT ON COLUMN Recarga.idRecarga IS 'Identificador de la recarga.';
-COMMENT ON COLUMN Recarga.idSucursal IS 'Identificador de la sucursal.';
-COMMENT ON COLUMN Recarga.idCliente IS 'Identificador del cliente.';
-COMMENT ON COLUMN Recarga.idTarjeta IS 'Identificador de la tarjeta del cliente.';
-COMMENT ON COLUMN Recarga.rfc_cajero IS 'RFC del cajero que realizó la operación.';
-COMMENT ON COLUMN Recarga.fecha IS 'Fecha de la recarga.';
-COMMENT ON COLUMN Recarga.hora IS 'Hora de la recarga.';
-COMMENT ON COLUMN Recarga.MontoAbonar IS 'Monto abonado en la recarga.';
-COMMENT ON COLUMN Recarga.MetodoPago IS 'Método de pago utilizado.';
-COMMENT ON COLUMN Sucursal.idSucursal IS 'Identificador de la sucursal.';
-COMMENT ON COLUMN Sucursal.Nombre IS 'Nombre de la sucursal.';
-COMMENT ON COLUMN Sucursal.Horario IS 'Horario de atención de la sucursal.';
-COMMENT ON COLUMN Sucursal.Telefono IS 'Teléfono de la sucursal.';
-COMMENT ON COLUMN Sucursal.Calle IS 'Calle de la dirección de la sucursal.';
-COMMENT ON COLUMN Sucursal.NumExterior IS 'Número exterior de la dirección.';
-COMMENT ON COLUMN Sucursal.NumInterior IS 'Número interior de la dirección.';
-COMMENT ON COLUMN Sucursal.Colonia IS 'Colonia de la dirección.';
-COMMENT ON COLUMN Sucursal.Estado IS 'Estado de la República donde se ubica la sucursal.';
-COMMENT ON COLUMN Sucursal.Estatus IS 'Estado lógico de la sucursal: Activa, Inactiva o Cerrada.';
-COMMENT ON COLUMN Maquina.idMaquina IS 'Identificador de la máquina.';
-COMMENT ON COLUMN Maquina.idSucursal IS 'Identificador de la sucursal.';
-COMMENT ON COLUMN Maquina.idJuego IS 'Identificador del juego.';
-COMMENT ON COLUMN Maquina.Estado IS 'Estado operativo de la máquina: Activa, Mantenimiento o Baja.';
-COMMENT ON COLUMN Juego.idJuego IS 'Identificador del juego.';
-COMMENT ON COLUMN Juego.Nombre IS 'Nombre del juego.';
-COMMENT ON COLUMN Juego.Tipo IS 'Tipo de juego.';
-COMMENT ON COLUMN Juego.Costo IS 'Costo del juego.';
-COMMENT ON COLUMN Juego.Estatus IS 'Estado lógico del juego: Activo, Descontinuado o Archivado.';
-COMMENT ON COLUMN Partida.idPartida IS 'Identificador de la partida.';
-COMMENT ON COLUMN Partida.idMaquina IS 'Identificador de la máquina.';
-COMMENT ON COLUMN Partida.idCliente IS 'Identificador del cliente.';
-COMMENT ON COLUMN Partida.idTarjeta IS 'Identificador de la tarjeta del cliente.';
-COMMENT ON COLUMN Partida.fecha IS 'Fecha de la partida.';
-COMMENT ON COLUMN Partida.hora IS 'Hora de la partida.';
-COMMENT ON COLUMN Partida.Puntaje IS 'Puntaje obtenido en la partida.';
-COMMENT ON COLUMN Partida.PuntosGanados IS 'Puntos ganados en la partida.';
-COMMENT ON COLUMN Canje.idCanje IS 'Identificador del canje.';
-COMMENT ON COLUMN Canje.idSucursal IS 'Identificador de la sucursal.';
-COMMENT ON COLUMN Canje.idCliente IS 'Identificador del cliente.';
-COMMENT ON COLUMN Canje.idPremio IS 'Identificador del premio.';
-COMMENT ON COLUMN Canje.rfc_EncargadoDePremio IS 'RFC del encargado que entregó el premio.';
-COMMENT ON COLUMN Canje.fecha IS 'Fecha del canje.';
-COMMENT ON COLUMN Canje.hora IS 'Hora del canje.';
-COMMENT ON COLUMN Canje.PuntosUtilizados IS 'Puntos utilizados en el canje.';
-COMMENT ON COLUMN Canje.CantidadPremiosObtenidos IS 'Cantidad de premios obtenidos en el canje.';
-COMMENT ON COLUMN Premio.idPremio IS 'Identificador del premio.';
-COMMENT ON COLUMN Premio.PuntosNecesarios IS 'Puntos necesarios para canjear el premio.';
-COMMENT ON COLUMN Premio.ValorAprox IS 'Valor aproximado del premio.';
-COMMENT ON COLUMN Premio.RangoEdad IS 'Rango de edad recomendado para el premio.';
-COMMENT ON COLUMN Premio.Categoria IS 'Categoría del premio.';
-COMMENT ON COLUMN Premio.Nombre IS 'Nombre del premio.';
-COMMENT ON COLUMN Premio.Estatus IS 'Estado lógico del premio: Activo, Descontinuado o Archivado.';
-COMMENT ON COLUMN Inventario.idSucursal IS 'Identificador de la sucursal.';
-COMMENT ON COLUMN Inventario.idArticulo IS 'Identificador del artículo en inventario.';
-COMMENT ON COLUMN Inventario.idPremio IS 'Identificador del premio.';
-COMMENT ON COLUMN Inventario.CantidadDisponible IS 'Cantidad disponible en inventario.';
-COMMENT ON COLUMN Mantenimiento.idMaquina IS 'Identificador de la máquina.';
-COMMENT ON COLUMN Mantenimiento.idMantenimiento IS 'Identificador del mantenimiento.';
-COMMENT ON COLUMN Mantenimiento.fecha IS 'Fecha del mantenimiento.';
-COMMENT ON COLUMN Mantenimiento.Tipo IS 'Tipo de mantenimiento realizado.';
-COMMENT ON COLUMN Mantenimiento.DescripcionProblema IS 'Descripción del problema atendido en el mantenimiento.';
-COMMENT ON COLUMN Mantenimiento.rfc_Tecnico IS 'RFC del técnico que realizó el mantenimiento.';
-COMMENT ON COLUMN Cajero.rfc IS 'RFC del empleado.';
-COMMENT ON COLUMN Cajero.CURP IS 'CURP del empleado.';
-COMMENT ON COLUMN Cajero.Nombre IS 'Nombre del cajero.';
-COMMENT ON COLUMN Cajero.Paterno IS 'Apellido paterno.';
-COMMENT ON COLUMN Cajero.Materno IS 'Apellido materno.';
-COMMENT ON COLUMN Cajero.FechaNacimiento IS 'Fecha de nacimiento.';
-COMMENT ON COLUMN Cajero.FechaContratacion IS 'Fecha de contratación del empleado.';
-COMMENT ON COLUMN Cajero.Salario IS 'Salario del empleado.';
-COMMENT ON COLUMN Cajero.HorarioTrabajo IS 'Horario de trabajo del empleado.';
-COMMENT ON COLUMN Cajero.Estatus IS 'Estado lógico del cajero: Activo, Inactivo o Baja.';
-COMMENT ON COLUMN Gerente.rfc IS 'RFC del empleado.';
-COMMENT ON COLUMN Gerente.CURP IS 'CURP del empleado.';
-COMMENT ON COLUMN Gerente.Nombre IS 'Nombre del gerente.';
-COMMENT ON COLUMN Gerente.Paterno IS 'Apellido paterno.';
-COMMENT ON COLUMN Gerente.Materno IS 'Apellido materno.';
-COMMENT ON COLUMN Gerente.FechaNacimiento IS 'Fecha de nacimiento.';
-COMMENT ON COLUMN Gerente.FechaContratacion IS 'Fecha de contratación del empleado.';
-COMMENT ON COLUMN Gerente.Salario IS 'Salario del empleado.';
-COMMENT ON COLUMN Gerente.idSucursal IS 'Identificador de la sucursal asignada al gerente.';
-COMMENT ON COLUMN Gerente.CedulaProfesional IS 'Cédula profesional del gerente.';
-COMMENT ON COLUMN Gerente.Estatus IS 'Estado lógico del gerente: Activo, Inactivo o Baja.';
-COMMENT ON COLUMN EncargadoDePremio.rfc IS 'RFC del empleado.';
-COMMENT ON COLUMN EncargadoDePremio.CURP IS 'CURP del empleado.';
-COMMENT ON COLUMN EncargadoDePremio.Nombre IS 'Nombre del encargado de premios.';
-COMMENT ON COLUMN EncargadoDePremio.Paterno IS 'Apellido paterno.';
-COMMENT ON COLUMN EncargadoDePremio.Materno IS 'Apellido materno.';
-COMMENT ON COLUMN EncargadoDePremio.FechaNacimiento IS 'Fecha de nacimiento.';
-COMMENT ON COLUMN EncargadoDePremio.FechaContratacion IS 'Fecha de contratación del empleado.';
-COMMENT ON COLUMN EncargadoDePremio.Salario IS 'Salario del empleado.';
-COMMENT ON COLUMN EncargadoDePremio.HorarioTrabajo IS 'Horario de trabajo del empleado.';
-COMMENT ON COLUMN EncargadoDePremio.Estatus IS 'Estado lógico del encargado: Activo, Inactivo o Baja.';
-COMMENT ON COLUMN Tecnico.rfc IS 'RFC del empleado.';
-COMMENT ON COLUMN Tecnico.CURP IS 'CURP del empleado.';
-COMMENT ON COLUMN Tecnico.Nombre IS 'Nombre del técnico.';
-COMMENT ON COLUMN Tecnico.Paterno IS 'Apellido paterno.';
-COMMENT ON COLUMN Tecnico.Materno IS 'Apellido materno.';
-COMMENT ON COLUMN Tecnico.FechaNacimiento IS 'Fecha de nacimiento.';
-COMMENT ON COLUMN Tecnico.FechaContratacion IS 'Fecha de contratación del empleado.';
-COMMENT ON COLUMN Tecnico.Salario IS 'Salario del empleado.';
-COMMENT ON COLUMN Tecnico.AreaEspecialidad IS 'Área de especialidad del técnico.';
-COMMENT ON COLUMN Tecnico.Estatus IS 'Estado lógico del técnico: Activo, Inactivo o Baja.';
-COMMENT ON COLUMN CajeroTelefono.rfc IS 'RFC del cajero.';
-COMMENT ON COLUMN CajeroTelefono.telefono IS 'Número telefónico.';
-COMMENT ON COLUMN CajeroCorreo.rfc IS 'RFC del cajero.';
-COMMENT ON COLUMN CajeroCorreo.correo IS 'Correo electrónico.';
-COMMENT ON COLUMN GerenteTelefono.rfc IS 'RFC del gerente.';
-COMMENT ON COLUMN GerenteTelefono.telefono IS 'Número telefónico.';
-COMMENT ON COLUMN GerenteCorreo.rfc IS 'RFC del gerente.';
-COMMENT ON COLUMN GerenteCorreo.correo IS 'Correo electrónico.';
-COMMENT ON COLUMN EncargadoDePremioTelefono.rfc IS 'RFC del encargado de premios.';
-COMMENT ON COLUMN EncargadoDePremioTelefono.telefono IS 'Número telefónico.';
-COMMENT ON COLUMN EncargadoDePremioCorreo.rfc IS 'RFC del encargado de premios.';
-COMMENT ON COLUMN EncargadoDePremioCorreo.correo IS 'Correo electrónico.';
-COMMENT ON COLUMN TecnicoTelefono.rfc IS 'RFC del técnico.';
-COMMENT ON COLUMN TecnicoTelefono.telefono IS 'Número telefónico.';
-COMMENT ON COLUMN TecnicoCorreo.rfc IS 'RFC del técnico.';
-COMMENT ON COLUMN TecnicoCorreo.correo IS 'Correo electrónico.';
-COMMENT ON COLUMN Certificacion_Tecnico.rfcTecnico IS 'RFC del técnico certificado.';
-COMMENT ON COLUMN Certificacion_Tecnico.certificacion IS 'Certificación obtenida por el técnico.';
+-- Juego
+COMMENT ON COLUMN Juego.idJuego IS 'Identificador del juego';
+COMMENT ON COLUMN Juego.Nombre IS 'Nombre del juego';
+COMMENT ON COLUMN Juego.Tipo IS 'Tipo del juego';
+COMMENT ON COLUMN Juego.Costo IS 'Costo por partida del juego';
+COMMENT ON COLUMN Juego.Estatus IS 'Estatus del juego para borrado logico (Activo, Descontinuado, Archivado)';
 
-COMMENT ON CONSTRAINT pk_cliente ON Cliente IS 'Llave primaria de la tabla Cliente.';
-COMMENT ON CONSTRAINT pk_telefono_cliente ON Telefono_Cliente IS 'Llave primaria de la tabla Telefono_Cliente.';
-COMMENT ON CONSTRAINT pk_correo_cliente ON Correo_Cliente IS 'Llave primaria de la tabla Correo_Cliente.';
-COMMENT ON CONSTRAINT pk_tarjeta ON Tarjeta IS 'Llave primaria de la tabla Tarjeta.';
-COMMENT ON CONSTRAINT pk_recarga ON Recarga IS 'Llave primaria de la tabla Recarga.';
-COMMENT ON CONSTRAINT pk_sucursal ON Sucursal IS 'Llave primaria de la tabla Sucursal.';
-COMMENT ON CONSTRAINT pk_maquina ON Maquina IS 'Llave primaria de la tabla Maquina.';
-COMMENT ON CONSTRAINT pk_juego ON Juego IS 'Llave primaria de la tabla Juego.';
-COMMENT ON CONSTRAINT pk_partida ON Partida IS 'Llave primaria de la tabla Partida.';
-COMMENT ON CONSTRAINT pk_canje ON Canje IS 'Llave primaria de la tabla Canje.';
-COMMENT ON CONSTRAINT pk_premio ON Premio IS 'Llave primaria de la tabla Premio.';
-COMMENT ON CONSTRAINT pk_inventario ON Inventario IS 'Llave primaria de la tabla Inventario.';
-COMMENT ON CONSTRAINT pk_mantenimiento ON Mantenimiento IS 'Llave primaria de la tabla Mantenimiento.';
-COMMENT ON CONSTRAINT pk_cajero ON Cajero IS 'Llave primaria de la tabla Cajero.';
-COMMENT ON CONSTRAINT pk_gerente ON Gerente IS 'Llave primaria de la tabla Gerente.';
-COMMENT ON CONSTRAINT uq_gerente_sucursal ON Gerente IS 'Restricción de unicidad de la tabla Gerente.';
-COMMENT ON CONSTRAINT pk_encargadodepremio ON EncargadoDePremio IS 'Llave primaria de la tabla EncargadoDePremio.';
-COMMENT ON CONSTRAINT pk_tecnico ON Tecnico IS 'Llave primaria de la tabla Tecnico.';
-COMMENT ON CONSTRAINT pk_cajerotelefono ON CajeroTelefono IS 'Llave primaria de la tabla CajeroTelefono.';
-COMMENT ON CONSTRAINT pk_cajerocorreo ON CajeroCorreo IS 'Llave primaria de la tabla CajeroCorreo.';
-COMMENT ON CONSTRAINT pk_gerentetelefono ON GerenteTelefono IS 'Llave primaria de la tabla GerenteTelefono.';
-COMMENT ON CONSTRAINT pk_gerentecorreo ON GerenteCorreo IS 'Llave primaria de la tabla GerenteCorreo.';
-COMMENT ON CONSTRAINT pk_encargadodepremiotelefono ON EncargadoDePremioTelefono IS 'Llave primaria de la tabla EncargadoDePremioTelefono.';
-COMMENT ON CONSTRAINT pk_encargadodepremiocorreo ON EncargadoDePremioCorreo IS 'Llave primaria de la tabla EncargadoDePremioCorreo.';
-COMMENT ON CONSTRAINT pk_tecnicotelefono ON TecnicoTelefono IS 'Llave primaria de la tabla TecnicoTelefono.';
-COMMENT ON CONSTRAINT pk_tecnicocorreo ON TecnicoCorreo IS 'Llave primaria de la tabla TecnicoCorreo.';
-COMMENT ON CONSTRAINT pk_certificacion_tecnico ON Certificacion_Tecnico IS 'Llave primaria de la tabla Certificacion_Tecnico.';
-COMMENT ON CONSTRAINT fk_telefono_cliente ON Telefono_Cliente IS 'Llave foránea de Telefono_Cliente hacia Cliente (ON DELETE CASCADE ON UPDATE CASCADE).';
-COMMENT ON CONSTRAINT fk_correo_cliente ON Correo_Cliente IS 'Llave foránea de Correo_Cliente hacia Cliente (ON DELETE CASCADE ON UPDATE CASCADE).';
-COMMENT ON CONSTRAINT fk_tarjeta_cliente ON Tarjeta IS 'Llave foránea de Tarjeta hacia Cliente (ON DELETE CASCADE ON UPDATE CASCADE).';
-COMMENT ON CONSTRAINT fk_tarjeta_cajero ON Tarjeta IS 'Llave foránea de Tarjeta hacia Cajero (ON DELETE RESTRICT ON UPDATE CASCADE).';
-COMMENT ON CONSTRAINT fk_recarga_sucursal ON Recarga IS 'Llave foránea de Recarga hacia Sucursal (ON DELETE RESTRICT ON UPDATE CASCADE).';
-COMMENT ON CONSTRAINT fk_recarga_tarjeta ON Recarga IS 'Llave foránea de Recarga hacia Tarjeta (ON DELETE RESTRICT ON UPDATE CASCADE).';
-COMMENT ON CONSTRAINT fk_recarga_cajero ON Recarga IS 'Llave foránea de Recarga hacia Cajero (ON DELETE RESTRICT ON UPDATE CASCADE).';
-COMMENT ON CONSTRAINT fk_maquina_sucursal ON Maquina IS 'Llave foránea de Maquina hacia Sucursal (ON DELETE RESTRICT ON UPDATE CASCADE).';
-COMMENT ON CONSTRAINT fk_maquina_juego ON Maquina IS 'Llave foránea de Maquina hacia Juego (ON DELETE RESTRICT ON UPDATE CASCADE).';
-COMMENT ON CONSTRAINT fk_partida_maquina ON Partida IS 'Llave foránea de Partida hacia Maquina (ON DELETE RESTRICT ON UPDATE CASCADE).';
-COMMENT ON CONSTRAINT fk_partida_tarjeta ON Partida IS 'Llave foránea de Partida hacia Tarjeta (ON DELETE RESTRICT ON UPDATE CASCADE).';
-COMMENT ON CONSTRAINT fk_canje_sucursal ON Canje IS 'Llave foránea de Canje hacia Sucursal (ON DELETE RESTRICT ON UPDATE CASCADE).';
-COMMENT ON CONSTRAINT fk_canje_cliente ON Canje IS 'Llave foránea de Canje hacia Cliente (ON DELETE RESTRICT ON UPDATE CASCADE).';
-COMMENT ON CONSTRAINT fk_canje_premio ON Canje IS 'Llave foránea de Canje hacia Premio (ON DELETE RESTRICT ON UPDATE CASCADE).';
-COMMENT ON CONSTRAINT fk_canje_encargado ON Canje IS 'Llave foránea de Canje hacia EncargadoDePremio (ON DELETE RESTRICT ON UPDATE CASCADE).';
-COMMENT ON CONSTRAINT fk_inventario_sucursal ON Inventario IS 'Llave foránea de Inventario hacia Sucursal (ON DELETE CASCADE ON UPDATE CASCADE).';
-COMMENT ON CONSTRAINT fk_inventario_premio ON Inventario IS 'Llave foránea de Inventario hacia Premio (ON DELETE RESTRICT ON UPDATE CASCADE).';
-COMMENT ON CONSTRAINT fk_mantenimiento_maquina ON Mantenimiento IS 'Llave foránea de Mantenimiento hacia Maquina (ON DELETE RESTRICT ON UPDATE CASCADE).';
-COMMENT ON CONSTRAINT fk_mantenimiento_tecnico ON Mantenimiento IS 'Llave foránea de Mantenimiento hacia Tecnico (ON DELETE RESTRICT ON UPDATE CASCADE).';
-COMMENT ON CONSTRAINT fk_gerente_sucursal ON Gerente IS 'Llave foránea de Gerente hacia Sucursal (ON DELETE RESTRICT ON UPDATE CASCADE).';
-COMMENT ON CONSTRAINT fk_cajerotelefono_cajero ON CajeroTelefono IS 'Llave foránea de CajeroTelefono hacia Cajero (ON DELETE CASCADE ON UPDATE CASCADE).';
-COMMENT ON CONSTRAINT fk_cajerocorreo_cajero ON CajeroCorreo IS 'Llave foránea de CajeroCorreo hacia Cajero (ON DELETE CASCADE ON UPDATE CASCADE).';
-COMMENT ON CONSTRAINT fk_gerentetelefono_gerente ON GerenteTelefono IS 'Llave foránea de GerenteTelefono hacia Gerente (ON DELETE CASCADE ON UPDATE CASCADE).';
-COMMENT ON CONSTRAINT fk_gerentecorreo_gerente ON GerenteCorreo IS 'Llave foránea de GerenteCorreo hacia Gerente (ON DELETE CASCADE ON UPDATE CASCADE).';
-COMMENT ON CONSTRAINT fk_encargadodepremiotelefono_encargado ON EncargadoDePremioTelefono IS 'Llave foránea de EncargadoDePremioTelefono hacia EncargadoDePremio (ON DELETE CASCADE ON UPDATE CASCADE).';
-COMMENT ON CONSTRAINT fk_encargadodepremiocorreo_encargado ON EncargadoDePremioCorreo IS 'Llave foránea de EncargadoDePremioCorreo hacia EncargadoDePremio (ON DELETE CASCADE ON UPDATE CASCADE).';
-COMMENT ON CONSTRAINT fk_tecnicotelefono_tecnico ON TecnicoTelefono IS 'Llave foránea de TecnicoTelefono hacia Tecnico (ON DELETE CASCADE ON UPDATE CASCADE).';
-COMMENT ON CONSTRAINT fk_tecnicocorreo_tecnico ON TecnicoCorreo IS 'Llave foránea de TecnicoCorreo hacia Tecnico (ON DELETE CASCADE ON UPDATE CASCADE).';
-COMMENT ON CONSTRAINT fk_certificacion_tecnico ON Certificacion_Tecnico IS 'Llave foránea de Certificacion_Tecnico hacia Tecnico (ON DELETE CASCADE ON UPDATE CASCADE).';
+-- Partida
+COMMENT ON COLUMN Partida.idPartida IS 'Identificador de la partida';
+COMMENT ON COLUMN Partida.idMaquina IS 'Maquina en la que se jugo la partida';
+COMMENT ON COLUMN Partida.idCliente IS 'Cliente que jugo la partida';
+COMMENT ON COLUMN Partida.idTarjeta IS 'Tarjeta con la que se pago la partida';
+COMMENT ON COLUMN Partida.fecha IS 'Fecha de la partida';
+COMMENT ON COLUMN Partida.hora IS 'Hora de la partida';
+COMMENT ON COLUMN Partida.Puntaje IS 'Puntaje obtenido en la partida';
+COMMENT ON COLUMN Partida.PuntosGanados IS 'Puntos canjeables ganados en la partida';
+
+-- Canje
+COMMENT ON COLUMN Canje.idCanje IS 'Identificador del canje';
+COMMENT ON COLUMN Canje.idSucursal IS 'Sucursal donde se realizo el canje';
+COMMENT ON COLUMN Canje.idCliente IS 'Cliente que realizo el canje';
+COMMENT ON COLUMN Canje.idPremio IS 'Premio canjeado';
+COMMENT ON COLUMN Canje.rfc_EncargadoDePremio IS 'RFC del encargado de premio que atendio el canje';
+COMMENT ON COLUMN Canje.fecha IS 'Fecha del canje';
+COMMENT ON COLUMN Canje.hora IS 'Hora del canje';
+COMMENT ON COLUMN Canje.PuntosUtilizados IS 'Puntos descontados en el canje';
+COMMENT ON COLUMN Canje.CantidadPremiosObtenidos IS 'Cantidad de premios entregados en el canje';
+
+-- Premio
+COMMENT ON COLUMN Premio.idPremio IS 'Identificador del premio';
+COMMENT ON COLUMN Premio.PuntosNecesarios IS 'Puntos necesarios para canjear el premio';
+COMMENT ON COLUMN Premio.ValorAprox IS 'Valor aproximado del premio en pesos';
+COMMENT ON COLUMN Premio.RangoEdad IS 'Rango de edad del premio';
+COMMENT ON COLUMN Premio.Categoria IS 'Categoria del premio';
+COMMENT ON COLUMN Premio.Nombre IS 'Nombre del premio';
+COMMENT ON COLUMN Premio.Estatus IS 'Estatus del premio para borrado logico (Activo, Descontinuado, Archivado)';
+
+-- Inventario
+COMMENT ON COLUMN Inventario.idSucursal IS 'Sucursal donde se almacena el articulo';
+COMMENT ON COLUMN Inventario.idArticulo IS 'Identificador del articulo dentro del inventario de la sucursal';
+COMMENT ON COLUMN Inventario.idPremio IS 'Premio al que corresponde el articulo';
+COMMENT ON COLUMN Inventario.CantidadDisponible IS 'Cantidad de existencias disponibles';
+
+-- Mantenimiento
+COMMENT ON COLUMN Mantenimiento.idMaquina IS 'Maquina que recibio el mantenimiento';
+COMMENT ON COLUMN Mantenimiento.idMantenimiento IS 'Identificador del mantenimiento dentro de la maquina';
+COMMENT ON COLUMN Mantenimiento.fecha IS 'Fecha del mantenimiento';
+COMMENT ON COLUMN Mantenimiento.Tipo IS 'Tipo de mantenimiento (preventivo, correctivo, etc.)';
+COMMENT ON COLUMN Mantenimiento.DescripcionProblema IS 'Descripcion del problema atendido';
+COMMENT ON COLUMN Mantenimiento.rfc_Tecnico IS 'RFC del tecnico que realizo el mantenimiento';
+
+-- Cajero
+COMMENT ON COLUMN Cajero.rfc IS 'RFC del cajero';
+COMMENT ON COLUMN Cajero.CURP IS 'CURP del cajero';
+COMMENT ON COLUMN Cajero.Nombre IS 'Nombre(s) del cajero';
+COMMENT ON COLUMN Cajero.Paterno IS 'Apellido paterno del cajero';
+COMMENT ON COLUMN Cajero.Materno IS 'Apellido materno del cajero';
+COMMENT ON COLUMN Cajero.FechaNacimiento IS 'Fecha de nacimiento del cajero';
+COMMENT ON COLUMN Cajero.FechaContratacion IS 'Fecha de contratacion del cajero';
+COMMENT ON COLUMN Cajero.Salario IS 'Salario del cajero';
+COMMENT ON COLUMN Cajero.HorarioTrabajo IS 'Horario de trabajo del cajero';
+COMMENT ON COLUMN Cajero.Estatus IS 'Estatus del cajero para borrado logico (Activo, Inactivo, Baja)';
+
+-- Gerente
+COMMENT ON COLUMN Gerente.rfc IS 'RFC del gerente';
+COMMENT ON COLUMN Gerente.CURP IS 'CURP del gerente';
+COMMENT ON COLUMN Gerente.Nombre IS 'Nombre(s) del gerente';
+COMMENT ON COLUMN Gerente.Paterno IS 'Apellido paterno del gerente';
+COMMENT ON COLUMN Gerente.Materno IS 'Apellido materno del gerente';
+COMMENT ON COLUMN Gerente.FechaNacimiento IS 'Fecha de nacimiento del gerente';
+COMMENT ON COLUMN Gerente.FechaContratacion IS 'Fecha de contratacion del gerente';
+COMMENT ON COLUMN Gerente.Salario IS 'Salario del gerente';
+COMMENT ON COLUMN Gerente.idSucursal IS 'Sucursal que administra el gerente';
+COMMENT ON COLUMN Gerente.CedulaProfesional IS 'Cedula profesional del gerente';
+COMMENT ON COLUMN Gerente.Estatus IS 'Estatus del gerente para borrado logico (Activo, Inactivo, Baja)';
+
+-- EncargadoDePremio
+COMMENT ON COLUMN EncargadoDePremio.rfc IS 'RFC del encargado de premio';
+COMMENT ON COLUMN EncargadoDePremio.CURP IS 'CURP del encargado de premio';
+COMMENT ON COLUMN EncargadoDePremio.Nombre IS 'Nombre(s) del encargado de premio';
+COMMENT ON COLUMN EncargadoDePremio.Paterno IS 'Apellido paterno del encargado de premio';
+COMMENT ON COLUMN EncargadoDePremio.Materno IS 'Apellido materno del encargado de premio';
+COMMENT ON COLUMN EncargadoDePremio.FechaNacimiento IS 'Fecha de nacimiento del encargado de premio';
+COMMENT ON COLUMN EncargadoDePremio.FechaContratacion IS 'Fecha de contratacion del encargado de premio';
+COMMENT ON COLUMN EncargadoDePremio.Salario IS 'Salario del encargado de premio';
+COMMENT ON COLUMN EncargadoDePremio.HorarioTrabajo IS 'Horario de trabajo del encargado de premio';
+COMMENT ON COLUMN EncargadoDePremio.Estatus IS 'Estatus del encargado de premio para borrado logico (Activo, Inactivo, Baja)';
+
+-- Tecnico
+COMMENT ON COLUMN Tecnico.rfc IS 'RFC del tecnico';
+COMMENT ON COLUMN Tecnico.CURP IS 'CURP del tecnico';
+COMMENT ON COLUMN Tecnico.Nombre IS 'Nombre(s) del tecnico';
+COMMENT ON COLUMN Tecnico.Paterno IS 'Apellido paterno del tecnico';
+COMMENT ON COLUMN Tecnico.Materno IS 'Apellido materno del tecnico';
+COMMENT ON COLUMN Tecnico.FechaNacimiento IS 'Fecha de nacimiento del tecnico';
+COMMENT ON COLUMN Tecnico.FechaContratacion IS 'Fecha de contratacion del tecnico';
+COMMENT ON COLUMN Tecnico.Salario IS 'Salario del tecnico';
+COMMENT ON COLUMN Tecnico.AreaEspecialidad IS 'Area de especialidad del tecnico';
+COMMENT ON COLUMN Tecnico.Estatus IS 'Estatus del tecnico para borrado logico (Activo, Inactivo, Baja)';
+
+-- Telefonos y correos de subentidades
+COMMENT ON COLUMN CajeroTelefono.rfc IS 'RFC del cajero dueno del telefono';
+COMMENT ON COLUMN CajeroTelefono.telefono IS 'Numero telefonico del cajero';
+COMMENT ON COLUMN CajeroCorreo.rfc IS 'RFC del cajero dueno del correo';
+COMMENT ON COLUMN CajeroCorreo.correo IS 'Correo electronico del cajero';
+
+COMMENT ON COLUMN GerenteTelefono.rfc IS 'RFC del gerente dueno del telefono';
+COMMENT ON COLUMN GerenteTelefono.telefono IS 'Numero telefonico del gerente';
+COMMENT ON COLUMN GerenteCorreo.rfc IS 'RFC del gerente dueno del correo';
+COMMENT ON COLUMN GerenteCorreo.correo IS 'Correo electronico del gerente';
+
+COMMENT ON COLUMN EncargadoDePremioTelefono.rfc IS 'RFC del encargado de premio dueno del telefono';
+COMMENT ON COLUMN EncargadoDePremioTelefono.telefono IS 'Numero telefonico del encargado de premio';
+COMMENT ON COLUMN EncargadoDePremioCorreo.rfc IS 'RFC del encargado de premio dueno del correo';
+COMMENT ON COLUMN EncargadoDePremioCorreo.correo IS 'Correo electronico del encargado de premio';
+
+COMMENT ON COLUMN TecnicoTelefono.rfc IS 'RFC del tecnico dueno del telefono';
+COMMENT ON COLUMN TecnicoTelefono.telefono IS 'Numero telefonico del tecnico';
+COMMENT ON COLUMN TecnicoCorreo.rfc IS 'RFC del tecnico dueno del correo';
+COMMENT ON COLUMN TecnicoCorreo.correo IS 'Correo electronico del tecnico';
+
+-- Certificacion_Tecnico
+COMMENT ON COLUMN Certificacion_Tecnico.rfcTecnico IS 'RFC del tecnico que posee la certificacion';
+COMMENT ON COLUMN Certificacion_Tecnico.certificacion IS 'Nombre de la certificacion';
+
+-- Comentarios de restricciones (PK y UNIQUE)
+
+COMMENT ON CONSTRAINT pk_cliente ON Cliente IS 'Llave primaria de Cliente';
+COMMENT ON CONSTRAINT pk_telefono_cliente ON Telefono_Cliente IS 'Llave primaria compuesta de Telefono_Cliente (cliente, telefono)';
+COMMENT ON CONSTRAINT pk_correo_cliente ON Correo_Cliente IS 'Llave primaria compuesta de Correo_Cliente (cliente, correo)';
+COMMENT ON CONSTRAINT pk_tarjeta ON Tarjeta IS 'Llave primaria compuesta de Tarjeta (cliente, tarjeta)';
+COMMENT ON CONSTRAINT pk_recarga ON Recarga IS 'Llave primaria de Recarga';
+COMMENT ON CONSTRAINT pk_sucursal ON Sucursal IS 'Llave primaria de Sucursal';
+COMMENT ON CONSTRAINT pk_maquina ON Maquina IS 'Llave primaria de Maquina';
+COMMENT ON CONSTRAINT pk_juego ON Juego IS 'Llave primaria de Juego';
+COMMENT ON CONSTRAINT pk_partida ON Partida IS 'Llave primaria de Partida';
+COMMENT ON CONSTRAINT pk_canje ON Canje IS 'Llave primaria de Canje';
+COMMENT ON CONSTRAINT pk_premio ON Premio IS 'Llave primaria de Premio';
+COMMENT ON CONSTRAINT pk_inventario ON Inventario IS 'Llave primaria compuesta de Inventario (sucursal, articulo)';
+COMMENT ON CONSTRAINT pk_mantenimiento ON Mantenimiento IS 'Llave primaria compuesta de Mantenimiento (maquina, mantenimiento)';
+COMMENT ON CONSTRAINT pk_cajero ON Cajero IS 'Llave primaria de Cajero (RFC)';
+COMMENT ON CONSTRAINT pk_gerente ON Gerente IS 'Llave primaria de Gerente (RFC)';
+COMMENT ON CONSTRAINT uq_gerente_sucursal ON Gerente IS 'Restriccion UNIQUE: cada sucursal tiene a lo mas un gerente';
+COMMENT ON CONSTRAINT pk_encargadodepremio ON EncargadoDePremio IS 'Llave primaria de EncargadoDePremio (RFC)';
+COMMENT ON CONSTRAINT pk_tecnico ON Tecnico IS 'Llave primaria de Tecnico (RFC)';
+COMMENT ON CONSTRAINT pk_cajerotelefono ON CajeroTelefono IS 'Llave primaria compuesta de CajeroTelefono (rfc, telefono)';
+COMMENT ON CONSTRAINT pk_cajerocorreo ON CajeroCorreo IS 'Llave primaria compuesta de CajeroCorreo (rfc, correo)';
+COMMENT ON CONSTRAINT pk_gerentetelefono ON GerenteTelefono IS 'Llave primaria compuesta de GerenteTelefono (rfc, telefono)';
+COMMENT ON CONSTRAINT pk_gerentecorreo ON GerenteCorreo IS 'Llave primaria compuesta de GerenteCorreo (rfc, correo)';
+COMMENT ON CONSTRAINT pk_encargadodepremiotelefono ON EncargadoDePremioTelefono IS 'Llave primaria compuesta de EncargadoDePremioTelefono (rfc, telefono)';
+COMMENT ON CONSTRAINT pk_encargadodepremiocorreo ON EncargadoDePremioCorreo IS 'Llave primaria compuesta de EncargadoDePremioCorreo (rfc, correo)';
+COMMENT ON CONSTRAINT pk_tecnicotelefono ON TecnicoTelefono IS 'Llave primaria compuesta de TecnicoTelefono (rfc, telefono)';
+COMMENT ON CONSTRAINT pk_tecnicocorreo ON TecnicoCorreo IS 'Llave primaria compuesta de TecnicoCorreo (rfc, correo)';
+COMMENT ON CONSTRAINT pk_certificacion_tecnico ON Certificacion_Tecnico IS 'Llave primaria compuesta de Certificacion_Tecnico (rfcTecnico, certificacion)';
+
+-- Comentarios de restricciones (FOREIGN KEY)
+
+-- CASCADE (dependencias existenciales)
+COMMENT ON CONSTRAINT fk_telefono_cliente ON Telefono_Cliente IS 'FK a Cliente. ON DELETE CASCADE / ON UPDATE CASCADE: los telefonos no existen sin su cliente';
+COMMENT ON CONSTRAINT fk_correo_cliente ON Correo_Cliente IS 'FK a Cliente. ON DELETE CASCADE / ON UPDATE CASCADE: los correos no existen sin su cliente';
+COMMENT ON CONSTRAINT fk_tarjeta_cliente ON Tarjeta IS 'FK a Cliente. ON DELETE CASCADE / ON UPDATE CASCADE: la tarjeta es entidad debil de Cliente; el borrado se bloquea si hay recargas o partidas historicas';
+COMMENT ON CONSTRAINT fk_inventario_sucursal ON Inventario IS 'FK a Sucursal. ON DELETE CASCADE / ON UPDATE CASCADE: el inventario es entidad debil de Sucursal';
+COMMENT ON CONSTRAINT fk_mantenimiento_maquina ON Mantenimiento IS 'FK a Maquina. ON DELETE CASCADE / ON UPDATE CASCADE: el mantenimiento es entidad debil de Maquina';
+COMMENT ON CONSTRAINT fk_cajerotelefono_cajero ON CajeroTelefono IS 'FK a Cajero. ON DELETE CASCADE / ON UPDATE CASCADE: atributo multivaluado del cajero';
+COMMENT ON CONSTRAINT fk_cajerocorreo_cajero ON CajeroCorreo IS 'FK a Cajero. ON DELETE CASCADE / ON UPDATE CASCADE: atributo multivaluado del cajero';
+COMMENT ON CONSTRAINT fk_gerentetelefono_gerente ON GerenteTelefono IS 'FK a Gerente. ON DELETE CASCADE / ON UPDATE CASCADE: atributo multivaluado del gerente';
+COMMENT ON CONSTRAINT fk_gerentecorreo_gerente ON GerenteCorreo IS 'FK a Gerente. ON DELETE CASCADE / ON UPDATE CASCADE: atributo multivaluado del gerente';
+COMMENT ON CONSTRAINT fk_encargadodepremiotelefono_encargado ON EncargadoDePremioTelefono IS 'FK a EncargadoDePremio. ON DELETE CASCADE / ON UPDATE CASCADE: atributo multivaluado del encargado';
+COMMENT ON CONSTRAINT fk_encargadodepremiocorreo_encargado ON EncargadoDePremioCorreo IS 'FK a EncargadoDePremio. ON DELETE CASCADE / ON UPDATE CASCADE: atributo multivaluado del encargado';
+COMMENT ON CONSTRAINT fk_tecnicotelefono_tecnico ON TecnicoTelefono IS 'FK a Tecnico. ON DELETE CASCADE / ON UPDATE CASCADE: atributo multivaluado del tecnico';
+COMMENT ON CONSTRAINT fk_tecnicocorreo_tecnico ON TecnicoCorreo IS 'FK a Tecnico. ON DELETE CASCADE / ON UPDATE CASCADE: atributo multivaluado del tecnico';
+COMMENT ON CONSTRAINT fk_certificacion_tecnico ON Certificacion_Tecnico IS 'FK a Tecnico. ON DELETE CASCADE / ON UPDATE CASCADE: atributo multivaluado del tecnico';
+
+-- RESTRICT (transacciones y catalogos operativos)
+COMMENT ON CONSTRAINT fk_tarjeta_cajero ON Tarjeta IS 'FK a Cajero. ON DELETE RESTRICT / ON UPDATE CASCADE: no se borra un cajero con tarjetas emitidas';
+COMMENT ON CONSTRAINT fk_recarga_sucursal ON Recarga IS 'FK a Sucursal. ON DELETE RESTRICT / ON UPDATE CASCADE: se conserva el historial de recargas';
+COMMENT ON CONSTRAINT fk_recarga_tarjeta ON Recarga IS 'FK compuesta a Tarjeta (cliente, tarjeta). ON DELETE RESTRICT / ON UPDATE CASCADE: se conserva el historial de recargas';
+COMMENT ON CONSTRAINT fk_recarga_cajero ON Recarga IS 'FK a Cajero. ON DELETE RESTRICT / ON UPDATE CASCADE: no se borra un cajero con recargas registradas';
+COMMENT ON CONSTRAINT fk_maquina_sucursal ON Maquina IS 'FK a Sucursal. ON DELETE RESTRICT / ON UPDATE CASCADE: no se borra una sucursal con maquinas';
+COMMENT ON CONSTRAINT fk_maquina_juego ON Maquina IS 'FK a Juego. ON DELETE RESTRICT / ON UPDATE CASCADE: no se borra un juego con maquinas, en su lugar se usa borrado logico con Juego.Estatus';
+COMMENT ON CONSTRAINT fk_partida_maquina ON Partida IS 'FK a Maquina. ON DELETE RESTRICT / ON UPDATE CASCADE: se conserva el historial de partidas';
+COMMENT ON CONSTRAINT fk_partida_tarjeta ON Partida IS 'FK compuesta a Tarjeta (cliente, tarjeta). ON DELETE RESTRICT / ON UPDATE CASCADE: se conserva el historial de partidas';
+COMMENT ON CONSTRAINT fk_canje_sucursal ON Canje IS 'FK a Sucursal. ON DELETE RESTRICT / ON UPDATE CASCADE: se conserva el historial de canjes';
+COMMENT ON CONSTRAINT fk_canje_cliente ON Canje IS 'FK a Cliente. ON DELETE RESTRICT / ON UPDATE CASCADE: se conserva el historial de canjes';
+COMMENT ON CONSTRAINT fk_canje_premio ON Canje IS 'FK a Premio. ON DELETE RESTRICT / ON UPDATE CASCADE: no se borra un premio con canjes registrados';
+COMMENT ON CONSTRAINT fk_canje_encargado ON Canje IS 'FK a EncargadoDePremio. ON DELETE RESTRICT / ON UPDATE CASCADE: no se borra un encargado con canjes atendidos';
+COMMENT ON CONSTRAINT fk_inventario_premio ON Inventario IS 'FK a Premio. ON DELETE RESTRICT / ON UPDATE CASCADE: no se borra un premio con existencias en inventario';
+COMMENT ON CONSTRAINT fk_mantenimiento_tecnico ON Mantenimiento IS 'FK a Tecnico. ON DELETE RESTRICT / ON UPDATE CASCADE: no se borra un tecnico con mantenimientos realizados';
+COMMENT ON CONSTRAINT fk_gerente_sucursal ON Gerente IS 'FK a Sucursal. ON DELETE RESTRICT / ON UPDATE CASCADE: no se borra una sucursal que tiene gerente asignado';
