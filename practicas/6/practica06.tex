@@ -157,10 +157,10 @@
 \vspace{1cm}
 
 \subsection*{1. ¿Qué es una política de mantenimiento de llaves foráneas?}
-Es una regla o acción referencial (configurada mediante las cláusulas \code{ON DELETE} y \code{ON UPDATE}) que determina el comportamiento que adoptará el motor de base de datos cuando se elimina o se modifica una llave primaria en la tabla principal (referenciada), y existen registros en la tabla referenciante (hija) que apuntan a ella. Su objetivo es definir qué ocurre con las filas hijas para conservar la integridad referencial entre dos tablas relacionadas ante cambios en los registros de la tabla referenciada. En PostgreSQL, estas políticas de mantenimiento abarcan cinco opciones principales: \code{CASCADE}, \code{RESTRICT}, \code{NO ACTION}, \code{SET NULL} y \code{SET DEFAULT} \cite{postgres2026fk}.
+Es una regla o acción referencial (configurada mediante las cláusulas \code{ON DELETE} y \code{ON UPDATE}) que determina el comportamiento que adoptará el motor de base de datos cuando se elimina o se modifica una llave primaria en la tabla principal (referenciada), y existen registros en la tabla referenciante (hija) que apuntan a ella. Su objetivo es definir qué ocurre con las filas hijas para conservar la integridad referencial entre dos tablas relacionadas ante cambios en los registros de la tabla referenciada. En PostgreSQL, estas políticas de mantenimiento abarcan cinco opciones principales: \code{CASCADE}, \code{RESTRICT}, \code{NO ACTION}, \code{SET NULL} y \code{SET DEFAULT} (\cite{postgres2026fk}).
 
 \subsection*{2. Para cada política que investigaron, ¿cómo se indica en SQL?}
-Según la sintaxis oficial \cite{postgres2026fk}, se definen dentro de la declaración de la llave foránea (en \code{CREATE TABLE} o mediante \code{ALTER TABLE}), especificando el evento (\code{ON DELETE} o \code{ON UPDATE}) seguido de la opción correspondiente:
+Según la sintaxis oficial (\cite{postgres2026fk}), se definen dentro de la declaración de la llave foránea (en \code{CREATE TABLE} o mediante \code{ALTER TABLE}), especificando el evento (\code{ON DELETE} o \code{ON UPDATE}) seguido de la opción correspondiente:
 \begin{itemize}
 	\item {\bfseries \code{CASCADE}:} \code{... REFERENCES tabla (columna) ON DELETE CASCADE}
 	\item {\bfseries \code{RESTRICT}:} \code{... REFERENCES tabla (columna) ON DELETE RESTRICT}
@@ -171,7 +171,7 @@ Según la sintaxis oficial \cite{postgres2026fk}, se definen dentro de la declar
 {\itshape Las cinco acciones pueden combinarse con \code{ON UPDATE}; en \code{SET NULL} y \code{SET DEFAULT} no se puede especificar una lista de columnas para \code{ON UPDATE}. \code{NO ACTION} es la acción por defecto y solo puede diferirse si la restricción se declara \code{DEFERRABLE}.}
 
 \subsection*{3. Para cada política que investigaron, ¿cuál es su objeto y su funcionamiento?}
-Con base en la documentación del motor \cite{postgres2026fk}:
+Con base en la documentación del motor (\cite{postgres2026fk}):
 \begin{itemize}
 	\item {\bfseries \code{CASCADE}:} Su objeto es propagar de manera automática los cambios en cascada. Al eliminar o actualizar el registro principal, los registros que lo referencian son automáticamente eliminados o actualizados.
 	\item {\bfseries \code{RESTRICT}:} Su objeto es proteger de forma estricta la integridad de los datos. Impide inmediatamente el borrado o actualización de la fila principal si existen llaves foráneas apuntando hacia ella, sin permitir que la validación sea pospuesta.
@@ -181,7 +181,7 @@ Con base en la documentación del motor \cite{postgres2026fk}:
 \end{itemize}
 
 \subsection*{4. Para cada política que investigaron, ¿cuáles son sus ventajas y desventajas?}
-Según el comportamiento documentado por \cite{postgres2026fk}:
+Según el comportamiento documentado por (\cite{postgres2026fk}):
 \begin{itemize}
 	\item {\bfseries \code{CASCADE}:}
 	      \begin{itemize}
@@ -233,37 +233,38 @@ La Tabla~\ref{tab:restrict} resume las referencias restringidas. La primera colu
 	\small
 	\begin{tabularx}{\linewidth}{@{}l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
 		\toprule
-		\textbf{Tabla con la FK} & \textbf{Referencias con} \sqlkw{RESTRICT}                                        & \textbf{Motivo}                                  \\
+		\textbf{Tabla con la FK} & \textbf{Referencias con} \sqlkw{RESTRICT}                                        & \textbf{Motivo}                    \\
 		\midrule
-		\texttt{Recarga}         & \texttt{Sucursal}, \texttt{Tarjeta}, \texttt{Cajero}                             & Historial de recargas                            \\
-		\texttt{Partida}         & \texttt{Maquina}, \texttt{Tarjeta}                                               & Historial de partidas                            \\
-		\texttt{Canje}           & \texttt{Sucursal}, \texttt{Cliente}, \texttt{Premio}, \texttt{EncargadoDePremio} & Historial de canjes                              \\
-		\texttt{Mantenimiento}   & \texttt{Tecnico}                                                                 & Conserva al técnico que lo realizó              \\
-		\texttt{Tarjeta}         & \texttt{Cajero}                                                                  & Conserva al cajero que la emitió                 \\
-		\texttt{Maquina}         & \texttt{Sucursal}, \texttt{Juego}                                                & Activo operativo con dependencias                \\
-		\texttt{Inventario}      & \texttt{Premio}                                                                  & Referencia al premio en inventario               \\
-		\texttt{Gerente}         & \texttt{Sucursal}                                                                & Asignación del gerente                           \\
+		\texttt{Recarga}         & \texttt{Sucursal}, \texttt{Tarjeta}, \texttt{Cajero}                             & Historial de recargas              \\
+		\texttt{Partida}         & \texttt{Maquina}, \texttt{Tarjeta}                                               & Historial de partidas              \\
+		\texttt{Canje}           & \texttt{Sucursal}, \texttt{Cliente}, \texttt{Premio}, \texttt{EncargadoDePremio} & Historial de canjes                \\
+		\texttt{Mantenimiento}   & \texttt{Tecnico}                                                                 & Conserva al técnico que lo realizó \\
+		\texttt{Tarjeta}         & \texttt{Cajero}                                                                  & Conserva al cajero que la emitió   \\
+		\texttt{Maquina}         & \texttt{Sucursal}, \texttt{Juego}                                                & Activo operativo con dependencias  \\
+		\texttt{Inventario}      & \texttt{Premio}                                                                  & Referencia al premio en inventario \\
+		\texttt{Gerente}         & \texttt{Sucursal}                                                                & Asignación del gerente             \\
 		\bottomrule
 	\end{tabularx}
 	\caption{Referencias restringidas. El resto de las llaves foráneas se elimina en cascada.}
 	\label{tab:restrict}
 \end{table}
 
-\noindent{\bfseries Borrado lógico.}
-Como \sqlkw{RESTRICT} impide borrar un registro con historial, agregamos \code{Estatus} a las entidades que pueden quedar obsoletas: \code{Cliente} (Activo, Inactivo, Bloqueado), \code{Tarjeta} (Activa, Bloqueada, Cancelada), \code{Sucursal} (Activa, Inactiva, Cerrada), \code{Juego} y \code{Premio} (Activo, Descontinuado, Archivado), y \code{Cajero}, \code{Gerente}, \code{EncargadoDePremio} y \code{Tecnico} (Activo, Inactivo, Baja). En \code{Maquina} se reutiliza \code{Estado} (Activa, Mantenimiento, Baja). Retirar un catálogo es un \sqlkw{UPDATE}, no un \sqlkw{DELETE}.
+Como \sqlkw{RESTRICT} impide borrar un registro con historial, agregamos \code{Estatus} a las entidades que pueden quedar obsoletas: \code{Cliente} (Activo, Inactivo, Bloqueado), \code{Tarjeta} (Activa, Bloqueada, Cancelada), \code{Sucursal} (Activa, Inactiva, Cerrada), \code{Juego} y \code{Premio} (Activo, Descontinuado, Archivado), y \code{Cajero}, \code{Gerente}, \code{EncargadoDePremio} y \code{Tecnico} (Activo, Inactivo, Baja). En \code{Maquina} se reutiliza \code{Estado} (Activa, Mantenimiento, Baja).
+
+\vspace{0.5cm}
 
 \noindent{\bfseries Ejemplo de implementación en DDL.}
 \begin{codeblock}
-  -- Borrado lógico del catálogo
-  ALTER TABLE Juego ADD COLUMN Estatus varchar(20) NOT NULL;
-  -- Referencia operativa: no se puede borrar un juego con máquinas
-  ALTER TABLE Maquina ADD CONSTRAINT fk_maquina_juego
-    FOREIGN KEY (idJuego) REFERENCES Juego(idJuego)
-    ON DELETE RESTRICT ON UPDATE CASCADE;
-  -- Referencia histórica: no se puede borrar una máquina con partidas
-  ALTER TABLE Partida ADD CONSTRAINT fk_partida_maquina
-    FOREIGN KEY (idMaquina) REFERENCES Maquina(idMaquina)
-    ON DELETE RESTRICT ON UPDATE CASCADE;
+-- Borrado lógico del catálogo
+ALTER TABLE Juego ADD COLUMN Estatus varchar(20) NOT NULL;
+-- Referencia operativa: no se puede borrar un juego con máquinas
+ALTER TABLE Maquina ADD CONSTRAINT fk_maquina_juego
+FOREIGN KEY (idJuego) REFERENCES Juego(idJuego)
+ON DELETE RESTRICT ON UPDATE CASCADE;
+-- Referencia histórica: no se puede borrar una máquina con partidas
+ALTER TABLE Partida ADD CONSTRAINT fk_partida_maquina
+FOREIGN KEY (idMaquina) REFERENCES Maquina(idMaquina)
+ON DELETE RESTRICT ON UPDATE CASCADE;
 \end{codeblock}
 
 \printbibliography
