@@ -25,9 +25,15 @@
 \usepackage{multicol}
 \usepackage{enumitem}
 \usepackage{listings}
+\usepackage{booktabs}
+\usepackage{tabularx}
 
 %% Paquetes caseros
 \usepackage{customcode}
+
+% Cláusulas SQL de varias palabras: \code (lstinline) no se puede partir
+% entre líneas; esta variante sí respeta los espacios.
+\newcommand{\sqlkw}[1]{\textcolor{pgsqlkw}{\textbf{\texttt{#1}}}}
 
 % ==========================================
 % MARCADO DE PROCEDENCIA DE LAS JUSTIFICACIONES
@@ -92,7 +98,7 @@
 \newcommand{\equipoNombre}{Dobles Comillas}
 
 \newcommand{\integranteUno}{Contreras Morales Román Ismael}
-\newcommand{\integranteDos}{Cornejo de la mora Iñaki}
+\newcommand{\integranteDos}{Cornejo de la Mora Iñaki}
 \newcommand{\integranteTres}{Hipólito Felipe Christopher Guillermo}
 \newcommand{\integranteCuatro}{Ledesma Cuevas Eduardo}
 
@@ -175,7 +181,7 @@ Con base en la documentación del motor \cite{postgres2026fk}:
 \end{itemize}
 
 \subsection*{4. Para cada política que investigaron, ¿cuáles son sus ventajas y desventajas?}
-Según su comportamiento en PostgreSQL \cite{postgres2026fk}:
+Según el comportamiento documentado por \cite{postgres2026fk}:
 \begin{itemize}
     \item {\bfseries \code{CASCADE}:}
     \begin{itemize}
@@ -206,39 +212,65 @@ Según su comportamiento en PostgreSQL \cite{postgres2026fk}:
 
 Además, en PostgreSQL una llave foránea no crea automáticamente un índice en la tabla hija; sin ese índice, cada borrado o actualización del padre puede requerir un escaneo de la tabla referenciante.
 
-\subsection*{5. Con base a lo anterior, ¿cuál política utilizarán para su esquema, y porqué motivo?}
-Con base a lo anterior y al caso de uso, podemos separar el sistema en las siguientes partes: Dependencias existenciales, Transacciones y Catálogos operativos. Para las dependencias existenciales usaremos \code{CASCADE} y para las transacciones y catálogos operativos usaremos \code{RESTRICT}.
+\subsection*{5. Con base en lo anterior, ¿cuál política utilizarán para su esquema, y por qué motivo?}
+
+Clasificamos las relaciones del esquema en tres grupos. En todas las llaves foráneas usamos \sqlkw{ON UPDATE CASCADE}; la acción de borrado es la que cambia según el grupo.
 
 \begin{itemize}
-    \item {\bfseries Uso de \code{CASCADE} (Dependencias existenciales):} Se aplicará estrictamente en todas las tablas de atributos multivaluados (ej. \code{Telefono_Cliente}, \code{CajeroCorreo}) y entidades débiles cuya existencia carece de sentido sin su entidad fuerte dominante (ej. \code{Inventario} respecto a \code{Sucursal}).
-    \begin{itemize}
-        \item \textit{Ejemplo:} Si por políticas de negocio se elimina físicamente el registro de un \code{Cliente}, sus teléfonos asociados deben desaparecer automáticamente de la base de datos para no dejar registros huérfanos ni basura. De igual forma, si se corrige un ID por error de captura, el cambio debe propagarse.
-        \item \textit{Ejemplo de implementación en DDL:}
-\begin{codeblock}
-ALTER TABLE Telefono_Cliente 
-  ADD CONSTRAINT fk_telefono_cliente 
-  FOREIGN KEY (idCliente) REFERENCES Cliente(idCliente) 
-  ON DELETE CASCADE ON UPDATE CASCADE;
-\end{codeblock}
-    \end{itemize}
-    
-    \item {\bfseries Uso de \code{RESTRICT} (Transacciones y Catálogos Operativos):} Se aplicará en todas las entidades transaccionales (\code{Recarga}, \code{Partida}, \code{Canje}) y catálogos base (\code{Cliente}, \code{Juego}, y subentidades de \code{Empleado}).
-    \begin{itemize}
-        \item \textit{Justificación y Ejemplo:} Es vital para evitar la pérdida masiva y accidental de información histórica. Si utilizáramos una política destructiva en estas relaciones, eliminar del catálogo un \code{Juego} obsoleto borraría en cascada las máquinas asociadas y, en consecuencia, todas las partidas (\code{Partida}) que los clientes jugaron en ellas en el pasado, destruyendo el historial de puntos ganados y la contabilidad del negocio. \code{RESTRICT} impide estrictamente que se borre cualquier catálogo si este ya tiene dependencias activas. Al bloquear el borrado físico, el sistema nos obliga a implementar un "borrado lógico" (agregar un atributo de estatus en el catálogo y marcar el juego como 'Descontinuado'), garantizando que nunca borraremos historial de más y preservando la trazabilidad intacta.
-        \item \textit{Ejemplo de implementación en DDL:} Se requiere añadir un campo de estatus en el catálogo y aplicar la política restrictiva en la tabla dependiente:
-\begin{codeblock}
--- 1. Modificación en la tabla referenciada (Catálogo):
-ALTER TABLE Juego 
-  ADD COLUMN estatus varchar(20) DEFAULT 'Activo' NOT NULL;
-
--- 2. Restricción en la tabla que referencia (Máquina):
-ALTER TABLE Maquina 
-  ADD CONSTRAINT fk_maquina_juego 
-  FOREIGN KEY (idJuego) REFERENCES Juego(idJuego) 
-  ON DELETE RESTRICT ON UPDATE CASCADE;
-\end{codeblock}
-    \end{itemize}
+    \item {\bfseries Dependencias existenciales:} la fila hija no tiene sentido sin la fila padre. Usamos \sqlkw{ON DELETE CASCADE} en los atributos multivaluados (\code{Telefono_Cliente}, \code{Correo_Cliente}, los teléfonos y correos de los empleados y \code{Certificacion_Tecnico}), en la entidad débil \code{Tarjeta} respecto a \code{Cliente} y en \code{Inventario} respecto a \code{Sucursal}.
+    \item {\bfseries Historial y operación:} la fila hija registra un evento o una operación que debe conservarse. Usamos \sqlkw{ON DELETE RESTRICT}: el registro padre no se puede borrar mientras tenga historial.
+    \item {\bfseries Catálogos y entidades referenciadas:} no se borran físicamente. Se les agrega \code{Estatus} para retirarlos lógicamente.
 \end{itemize}
+
+El CASCADE de \code{Tarjeta} se detiene si la tarjeta ya tiene \code{Recarga} o \code{Partida}, porque esas llaves foráneas son \code{RESTRICT}. Así, borrar un \code{Cliente} solo arrastra sus tarjetas cuando no hay historial.
+
+\noindent{\bfseries Casos con RESTRICT.}
+La Tabla~\ref{tab:restrict} resume las referencias restringidas. La primera columna indica la tabla que contiene la llave foránea.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Tabla con la FK} & \textbf{Referencias con RESTRICT} & \textbf{Motivo} \\
+\midrule
+\texttt{Recarga} & \texttt{Sucursal}, \texttt{Tarjeta}, \texttt{Cajero} & Historial de recargas \\
+\texttt{Partida} & \texttt{Maquina}, \texttt{Tarjeta} & Historial de partidas \\
+\texttt{Canje} & \texttt{Sucursal}, \texttt{Cliente}, \texttt{Premio}, \texttt{EncargadoDePremio} & Historial de canjes \\
+\texttt{Mantenimiento} & \texttt{Maquina}, \texttt{Tecnico} & Historial de mantenimiento \\
+\texttt{Tarjeta} & \texttt{Cajero} & Conserva al cajero que la emitió \\
+\texttt{Maquina} & \texttt{Sucursal}, \texttt{Juego} & Activo operativo con dependencias \\
+\texttt{Inventario} & \texttt{Premio} & Referencia al premio en inventario \\
+\texttt{Gerente} & \texttt{Sucursal} & Asignación del gerente \\
+\bottomrule
+\end{tabularx}
+\caption{Referencias con RESTRICT; el resto de las llaves foráneas usa CASCADE.}
+\label{tab:restrict}
+\end{table}
+
+\noindent{\bfseries Borrado lógico.}
+Como \code{RESTRICT} impide borrar un registro con historial, agregamos \code{Estatus} a las entidades que pueden quedar obsoletas: \code{Cliente} (Activo, Inactivo, Bloqueado), \code{Tarjeta} (Activa, Bloqueada, Cancelada), \code{Sucursal} (Activa, Inactiva, Cerrada), \code{Juego} y \code{Premio} (Activo, Descontinuado, Archivado), y \code{Cajero}, \code{Gerente}, \code{EncargadoDePremio} y \code{Tecnico} (Activo, Inactivo, Baja). En \code{Maquina} se reutiliza \code{Estado} (Activa, Mantenimiento, Baja). Así, retirar un catálogo es un \code{UPDATE} de su estatus, no un \code{DELETE}. Los valores permitidos se documentan con \code{COMMENT ON COLUMN} en el DDL.
+
+\noindent{\bfseries Ejemplo de implementación en DDL.}
+\begin{codeblock}
+-- 1. Borrado lógico del catálogo
+ALTER TABLE Juego
+  ADD COLUMN Estatus varchar(20) DEFAULT 'Activo' NOT NULL;
+
+-- 2. Referencia operativa: no se puede borrar un juego con máquinas
+ALTER TABLE Maquina
+  DROP CONSTRAINT fk_maquina_juego,
+  ADD CONSTRAINT fk_maquina_juego
+    FOREIGN KEY (idJuego) REFERENCES Juego(idJuego)
+    ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- 3. Referencia histórica: no se puede borrar una máquina con partidas
+ALTER TABLE Partida
+  DROP CONSTRAINT fk_partida_maquina,
+  ADD CONSTRAINT fk_partida_maquina
+    FOREIGN KEY (idMaquina) REFERENCES Maquina(idMaquina)
+    ON DELETE RESTRICT ON UPDATE CASCADE;
+\end{codeblock}
 
 \printbibliography
 
