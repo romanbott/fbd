@@ -151,53 +151,53 @@
 \vspace{1cm}
 
 \subsection*{1. ¿Qué es una política de mantenimiento de llaves foráneas?}
-Es una regla o acción referencial (configurada mediante las cláusulas \texttt{ON DELETE} y \texttt{ON UPDATE}) que determina el comportamiento que adoptará el motor de base de datos cuando se elimina o se modifica una llave primaria en la tabla principal (referenciada), y existen registros en la tabla referenciante (hija) que apuntan a ella. Su objetivo es definir qué ocurre con las filas hijas para conservar la integridad referencial entre dos tablas relacionadas ante cambios en los registros de la tabla referenciada. En PostgreSQL, estas políticas de mantenimiento abarcan cinco opciones principales: \texttt{CASCADE}, \texttt{RESTRICT}, \texttt{NO ACTION}, \texttt{SET NULL} y \texttt{SET DEFAULT} \cite{postgres2026fk}.
+Es una regla o acción referencial (configurada mediante las cláusulas \code{ON DELETE} y \code{ON UPDATE}) que determina el comportamiento que adoptará el motor de base de datos cuando se elimina o se modifica una llave primaria en la tabla principal (referenciada), y existen registros en la tabla referenciante (hija) que apuntan a ella. Su objetivo es definir qué ocurre con las filas hijas para conservar la integridad referencial entre dos tablas relacionadas ante cambios en los registros de la tabla referenciada. En PostgreSQL, estas políticas de mantenimiento abarcan cinco opciones principales: \code{CASCADE}, \code{RESTRICT}, \code{NO ACTION}, \code{SET NULL} y \code{SET DEFAULT} \cite{postgres2026fk}.
 
 \subsection*{2. Para cada política que investigaron, ¿cómo se indica en SQL?}
-Según la sintaxis oficial \cite{postgres2026fk}, se definen dentro de la declaración de la llave foránea (en \texttt{CREATE TABLE} o mediante \texttt{ALTER TABLE}), especificando el evento (\texttt{ON DELETE} o \texttt{ON UPDATE}) seguido de la opción correspondiente:
+Según la sintaxis oficial \cite{postgres2026fk}, se definen dentro de la declaración de la llave foránea (en \code{CREATE TABLE} o mediante \code{ALTER TABLE}), especificando el evento (\code{ON DELETE} o \code{ON UPDATE}) seguido de la opción correspondiente:
 \begin{itemize}
-    \item \textbf{\texttt{CASCADE}:} \texttt{... REFERENCES tabla (columna) ON DELETE CASCADE}
-    \item \textbf{\texttt{RESTRICT}:} \texttt{... REFERENCES tabla (columna) ON DELETE RESTRICT}
-    \item \textbf{\texttt{NO ACTION}:} \texttt{... REFERENCES tabla (columna) ON DELETE NO ACTION} (es el comportamiento por defecto).
-    \item \textbf{\texttt{SET NULL}:} \texttt{... REFERENCES tabla (columna) ON DELETE SET NULL}
-    \item \textbf{\texttt{SET DEFAULT}:} \texttt{... REFERENCES tabla (columna) ON DELETE SET DEFAULT}
+    \item {\bfseries \code{CASCADE}:} \code{... REFERENCES tabla (columna) ON DELETE CASCADE}
+    \item {\bfseries \code{RESTRICT}:} \code{... REFERENCES tabla (columna) ON DELETE RESTRICT}
+    \item {\bfseries \code{NO ACTION}:} \code{... REFERENCES tabla (columna) ON DELETE NO ACTION} (es el comportamiento por defecto).
+    \item {\bfseries \code{SET NULL}:} \code{... REFERENCES tabla (columna) ON DELETE SET NULL}
+    \item {\bfseries \code{SET DEFAULT}:} \code{... REFERENCES tabla (columna) ON DELETE SET DEFAULT}
 \end{itemize}
-\textit{Las cinco acciones pueden combinarse con \texttt{ON UPDATE}; en \texttt{SET NULL} y \texttt{SET DEFAULT} no se puede especificar una lista de columnas para \texttt{ON UPDATE}. \texttt{NO ACTION} es la acción por defecto y solo puede diferirse si la restricción se declara \texttt{DEFERRABLE}.}
+{\itshape Las cinco acciones pueden combinarse con \code{ON UPDATE}; en \code{SET NULL} y \code{SET DEFAULT} no se puede especificar una lista de columnas para \code{ON UPDATE}. \code{NO ACTION} es la acción por defecto y solo puede diferirse si la restricción se declara \code{DEFERRABLE}.}
 
 \subsection*{3. Para cada política que investigaron, ¿cuál es su objeto y su funcionamiento?}
 Con base en la documentación del motor \cite{postgres2026fk}:
 \begin{itemize}
-    \item \textbf{\texttt{CASCADE}:} Su objeto es propagar de manera automática los cambios en cascada. Al eliminar o actualizar el registro principal, los registros que lo referencian son automáticamente eliminados o actualizados.
-    \item \textbf{\texttt{RESTRICT}:} Su objeto es proteger de forma estricta la integridad de los datos. Impide inmediatamente el borrado o actualización de la fila principal si existen llaves foráneas apuntando hacia ella, sin permitir que la validación sea pospuesta.
-    \item \textbf{\texttt{NO ACTION}:} No ejecuta ninguna acción sobre las filas hijas: la sentencia puede continuar, pero la restricción se verifica al final de la sentencia o de la transacción (si se declaró \texttt{DEFERRABLE}). Si no se cumple, la operación se revierte. A diferencia de \texttt{RESTRICT}, permite diferir la verificación.
-    \item \textbf{\texttt{SET NULL}:} Su objeto es desvincular los registros dependientes. Cuando el registro principal desaparece, las columnas de la llave foránea en los registros hijos se configuran con el valor \texttt{NULL}, siempre que esas columnas admitan valores nulos.
-    \item \textbf{\texttt{SET DEFAULT}:} Su objeto es reasignar los registros dependientes. Al afectarse el registro padre, las columnas de la llave foránea adoptan su valor por defecto preestablecido; si ese valor no existe en la tabla padre, la operación falla.
+    \item {\bfseries \code{CASCADE}:} Su objeto es propagar de manera automática los cambios en cascada. Al eliminar o actualizar el registro principal, los registros que lo referencian son automáticamente eliminados o actualizados.
+    \item {\bfseries \code{RESTRICT}:} Su objeto es proteger de forma estricta la integridad de los datos. Impide inmediatamente el borrado o actualización de la fila principal si existen llaves foráneas apuntando hacia ella, sin permitir que la validación sea pospuesta.
+    \item {\bfseries \code{NO ACTION}:} No ejecuta ninguna acción sobre las filas hijas: la sentencia puede continuar, pero la restricción se verifica al final de la sentencia o de la transacción (si se declaró \code{DEFERRABLE}). Si no se cumple, la operación se revierte. A diferencia de \code{RESTRICT}, permite diferir la verificación.
+    \item {\bfseries \code{SET NULL}:} Su objeto es desvincular los registros dependientes. Cuando el registro principal desaparece, las columnas de la llave foránea en los registros hijos se configuran con el valor \code{NULL}, siempre que esas columnas admitan valores nulos.
+    \item {\bfseries \code{SET DEFAULT}:} Su objeto es reasignar los registros dependientes. Al afectarse el registro padre, las columnas de la llave foránea adoptan su valor por defecto preestablecido; si ese valor no existe en la tabla padre, la operación falla.
 \end{itemize}
 
 \subsection*{4. Para cada política que investigaron, ¿cuáles son sus ventajas y desventajas?}
 Según su comportamiento en PostgreSQL \cite{postgres2026fk}:
 \begin{itemize}
-    \item \textbf{\texttt{CASCADE}:} 
+    \item {\bfseries \code{CASCADE}:}
     \begin{itemize}
         \item \textit{Ventaja:} Mantenimiento automático y limpio para entidades que dependen existencialmente de otra.
         \item \textit{Desventaja:} Riesgo de pérdida masiva de datos ante un borrado accidental, con posibilidad de encadenar operaciones en varias tablas y disparar triggers.
     \end{itemize}
-    \item \textbf{\texttt{RESTRICT}:} 
+    \item {\bfseries \code{RESTRICT}:}
     \begin{itemize}
         \item \textit{Ventaja:} Máxima seguridad e inmutabilidad, ideal para catálogos.
         \item \textit{Desventaja:} Rigidez operativa, exige limpiar dependencias manualmente antes de poder borrar.
     \end{itemize}
-    \item \textbf{\texttt{NO ACTION}:} 
+    \item {\bfseries \code{NO ACTION}:}
     \begin{itemize}
-        \item \textit{Ventaja:} Flexibilidad en operaciones complejas al permitir validaciones diferidas, siempre que la restricción sea \texttt{DEFERRABLE}.
+        \item \textit{Ventaja:} Flexibilidad en operaciones complejas al permitir validaciones diferidas, siempre que la restricción sea \code{DEFERRABLE}.
         \item \textit{Desventaja:} Puede ocasionar errores al final de transacciones largas si no se maneja bien el orden de operaciones.
     \end{itemize}
-    \item \textbf{\texttt{SET NULL}:} 
+    \item {\bfseries \code{SET NULL}:}
     \begin{itemize}
         \item \textit{Ventaja:} Permite conservar la entidad dependiente cuando la relación con el padre es opcional.
-        \item \textit{Desventaja:} Requiere permitir valores nulos en el diseño, lo que puede romper reglas de negocio o cláusulas \texttt{NOT NULL}.
+        \item \textit{Desventaja:} Requiere permitir valores nulos en el diseño, lo que puede romper reglas de negocio o cláusulas \code{NOT NULL}.
     \end{itemize}
-    \item \textbf{\texttt{SET DEFAULT}:} 
+    \item {\bfseries \code{SET DEFAULT}:}
     \begin{itemize}
         \item \textit{Ventaja:} Permite reasignar los registros dependientes a un padre genérico sin eliminarlos.
         \item \textit{Desventaja:} Falla si no se ha configurado explícitamente un valor por defecto válido en el esquema.
@@ -207,26 +207,26 @@ Según su comportamiento en PostgreSQL \cite{postgres2026fk}:
 Además, en PostgreSQL una llave foránea no crea automáticamente un índice en la tabla hija; sin ese índice, cada borrado o actualización del padre puede requerir un escaneo de la tabla referenciante.
 
 \subsection*{5. Con base a lo anterior, ¿cuál política utilizarán para su esquema, y porqué motivo?}
-Con base a lo anterior y al caso de uso, podemos separar el sistema en las siguientes partes: Dependencias existenciales, Transacciones y Catálogos operativos. Para las dependencias existenciales usaremos \texttt{CASCADE} y para las transacciones y catálogos operativos usaremos \texttt{RESTRICT}.
+Con base a lo anterior y al caso de uso, podemos separar el sistema en las siguientes partes: Dependencias existenciales, Transacciones y Catálogos operativos. Para las dependencias existenciales usaremos \code{CASCADE} y para las transacciones y catálogos operativos usaremos \code{RESTRICT}.
 
 \begin{itemize}
-    \item \textbf{Uso de \texttt{CASCADE} (Dependencias existenciales):} Se aplicará estrictamente en todas las tablas de atributos multivaluados (ej. \texttt{Telefono\_Cliente}, \texttt{CajeroCorreo}) y entidades débiles cuya existencia carece de sentido sin su entidad fuerte dominante (ej. \texttt{Inventario} respecto a \texttt{Sucursal}).
+    \item {\bfseries Uso de \code{CASCADE} (Dependencias existenciales):} Se aplicará estrictamente en todas las tablas de atributos multivaluados (ej. \code{Telefono_Cliente}, \code{CajeroCorreo}) y entidades débiles cuya existencia carece de sentido sin su entidad fuerte dominante (ej. \code{Inventario} respecto a \code{Sucursal}).
     \begin{itemize}
-        \item \textit{Ejemplo:} Si por políticas de negocio se elimina físicamente el registro de un \texttt{Cliente}, sus teléfonos asociados deben desaparecer automáticamente de la base de datos para no dejar registros huérfanos ni basura. De igual forma, si se corrige un ID por error de captura, el cambio debe propagarse.
+        \item \textit{Ejemplo:} Si por políticas de negocio se elimina físicamente el registro de un \code{Cliente}, sus teléfonos asociados deben desaparecer automáticamente de la base de datos para no dejar registros huérfanos ni basura. De igual forma, si se corrige un ID por error de captura, el cambio debe propagarse.
         \item \textit{Ejemplo de implementación en DDL:}
-\begin{verbatim}
+\begin{codeblock}
 ALTER TABLE Telefono_Cliente 
   ADD CONSTRAINT fk_telefono_cliente 
   FOREIGN KEY (idCliente) REFERENCES Cliente(idCliente) 
   ON DELETE CASCADE ON UPDATE CASCADE;
-\end{verbatim}
+\end{codeblock}
     \end{itemize}
     
-    \item \textbf{Uso de \texttt{RESTRICT} (Transacciones y Catálogos Operativos):} Se aplicará en todas las entidades transaccionales (\texttt{Recarga}, \texttt{Partida}, \texttt{Canje}) y catálogos base (\texttt{Cliente}, \texttt{Juego}, y subentidades de \texttt{Empleado}).
+    \item {\bfseries Uso de \code{RESTRICT} (Transacciones y Catálogos Operativos):} Se aplicará en todas las entidades transaccionales (\code{Recarga}, \code{Partida}, \code{Canje}) y catálogos base (\code{Cliente}, \code{Juego}, y subentidades de \code{Empleado}).
     \begin{itemize}
-        \item \textit{Justificación y Ejemplo:} Es vital para evitar la pérdida masiva y accidental de información histórica. Si utilizáramos una política destructiva en estas relaciones, eliminar del catálogo un \texttt{Juego} obsoleto borraría en cascada las máquinas asociadas y, en consecuencia, todas las partidas (\texttt{Partida}) que los clientes jugaron en ellas en el pasado, destruyendo el historial de puntos ganados y la contabilidad del negocio. \texttt{RESTRICT} impide estrictamente que se borre cualquier catálogo si este ya tiene dependencias activas. Al bloquear el borrado físico, el sistema nos obliga a implementar un "borrado lógico" (agregar un atributo de estatus en el catálogo y marcar el juego como 'Descontinuado'), garantizando que nunca borraremos historial de más y preservando la trazabilidad intacta.
+        \item \textit{Justificación y Ejemplo:} Es vital para evitar la pérdida masiva y accidental de información histórica. Si utilizáramos una política destructiva en estas relaciones, eliminar del catálogo un \code{Juego} obsoleto borraría en cascada las máquinas asociadas y, en consecuencia, todas las partidas (\code{Partida}) que los clientes jugaron en ellas en el pasado, destruyendo el historial de puntos ganados y la contabilidad del negocio. \code{RESTRICT} impide estrictamente que se borre cualquier catálogo si este ya tiene dependencias activas. Al bloquear el borrado físico, el sistema nos obliga a implementar un "borrado lógico" (agregar un atributo de estatus en el catálogo y marcar el juego como 'Descontinuado'), garantizando que nunca borraremos historial de más y preservando la trazabilidad intacta.
         \item \textit{Ejemplo de implementación en DDL:} Se requiere añadir un campo de estatus en el catálogo y aplicar la política restrictiva en la tabla dependiente:
-\begin{verbatim}
+\begin{codeblock}
 -- 1. Modificación en la tabla referenciada (Catálogo):
 ALTER TABLE Juego 
   ADD COLUMN estatus varchar(20) DEFAULT 'Activo' NOT NULL;
@@ -236,7 +236,7 @@ ALTER TABLE Maquina
   ADD CONSTRAINT fk_maquina_juego 
   FOREIGN KEY (idJuego) REFERENCES Juego(idJuego) 
   ON DELETE RESTRICT ON UPDATE CASCADE;
-\end{verbatim}
+\end{codeblock}
     \end{itemize}
 \end{itemize}
 
