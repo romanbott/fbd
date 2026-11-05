@@ -162,52 +162,52 @@ Es una regla o acción referencial (configurada mediante las cláusulas \code{ON
 \subsection*{2. Para cada política que investigaron, ¿cómo se indica en SQL?}
 Según la sintaxis oficial \cite{postgres2026fk}, se definen dentro de la declaración de la llave foránea (en \code{CREATE TABLE} o mediante \code{ALTER TABLE}), especificando el evento (\code{ON DELETE} o \code{ON UPDATE}) seguido de la opción correspondiente:
 \begin{itemize}
-    \item {\bfseries \code{CASCADE}:} \code{... REFERENCES tabla (columna) ON DELETE CASCADE}
-    \item {\bfseries \code{RESTRICT}:} \code{... REFERENCES tabla (columna) ON DELETE RESTRICT}
-    \item {\bfseries \code{NO ACTION}:} \code{... REFERENCES tabla (columna) ON DELETE NO ACTION} (es el comportamiento por defecto).
-    \item {\bfseries \code{SET NULL}:} \code{... REFERENCES tabla (columna) ON DELETE SET NULL}
-    \item {\bfseries \code{SET DEFAULT}:} \code{... REFERENCES tabla (columna) ON DELETE SET DEFAULT}
+	\item {\bfseries \code{CASCADE}:} \code{... REFERENCES tabla (columna) ON DELETE CASCADE}
+	\item {\bfseries \code{RESTRICT}:} \code{... REFERENCES tabla (columna) ON DELETE RESTRICT}
+	\item {\bfseries \code{NO ACTION}:} \code{... REFERENCES tabla (columna) ON DELETE NO ACTION} (es el comportamiento por defecto).
+	\item {\bfseries \code{SET NULL}:} \code{... REFERENCES tabla (columna) ON DELETE SET NULL}
+	\item {\bfseries \code{SET DEFAULT}:} \code{... REFERENCES tabla (columna) ON DELETE SET DEFAULT}
 \end{itemize}
 {\itshape Las cinco acciones pueden combinarse con \code{ON UPDATE}; en \code{SET NULL} y \code{SET DEFAULT} no se puede especificar una lista de columnas para \code{ON UPDATE}. \code{NO ACTION} es la acción por defecto y solo puede diferirse si la restricción se declara \code{DEFERRABLE}.}
 
 \subsection*{3. Para cada política que investigaron, ¿cuál es su objeto y su funcionamiento?}
 Con base en la documentación del motor \cite{postgres2026fk}:
 \begin{itemize}
-    \item {\bfseries \code{CASCADE}:} Su objeto es propagar de manera automática los cambios en cascada. Al eliminar o actualizar el registro principal, los registros que lo referencian son automáticamente eliminados o actualizados.
-    \item {\bfseries \code{RESTRICT}:} Su objeto es proteger de forma estricta la integridad de los datos. Impide inmediatamente el borrado o actualización de la fila principal si existen llaves foráneas apuntando hacia ella, sin permitir que la validación sea pospuesta.
-    \item {\bfseries \code{NO ACTION}:} No ejecuta ninguna acción sobre las filas hijas: la sentencia puede continuar, pero la restricción se verifica al final de la sentencia o de la transacción (si se declaró \code{DEFERRABLE}). Si no se cumple, la operación se revierte. A diferencia de \code{RESTRICT}, permite diferir la verificación.
-    \item {\bfseries \code{SET NULL}:} Su objeto es desvincular los registros dependientes. Cuando el registro principal desaparece, las columnas de la llave foránea en los registros hijos se configuran con el valor \code{NULL}, siempre que esas columnas admitan valores nulos.
-    \item {\bfseries \code{SET DEFAULT}:} Su objeto es reasignar los registros dependientes. Al afectarse el registro padre, las columnas de la llave foránea adoptan su valor por defecto preestablecido; si ese valor no existe en la tabla padre, la operación falla.
+	\item {\bfseries \code{CASCADE}:} Su objeto es propagar de manera automática los cambios en cascada. Al eliminar o actualizar el registro principal, los registros que lo referencian son automáticamente eliminados o actualizados.
+	\item {\bfseries \code{RESTRICT}:} Su objeto es proteger de forma estricta la integridad de los datos. Impide inmediatamente el borrado o actualización de la fila principal si existen llaves foráneas apuntando hacia ella, sin permitir que la validación sea pospuesta.
+	\item {\bfseries \code{NO ACTION}:} No ejecuta ninguna acción sobre las filas hijas: la sentencia puede continuar, pero la restricción se verifica al final de la sentencia o de la transacción (si se declaró \code{DEFERRABLE}). Si no se cumple, la operación se revierte. A diferencia de \code{RESTRICT}, permite diferir la verificación.
+	\item {\bfseries \code{SET NULL}:} Su objeto es desvincular los registros dependientes. Cuando el registro principal desaparece, las columnas de la llave foránea en los registros hijos se configuran con el valor \code{NULL}, siempre que esas columnas admitan valores nulos.
+	\item {\bfseries \code{SET DEFAULT}:} Su objeto es reasignar los registros dependientes. Al afectarse el registro padre, las columnas de la llave foránea adoptan su valor por defecto preestablecido; si ese valor no existe en la tabla padre, la operación falla.
 \end{itemize}
 
 \subsection*{4. Para cada política que investigaron, ¿cuáles son sus ventajas y desventajas?}
 Según el comportamiento documentado por \cite{postgres2026fk}:
 \begin{itemize}
-    \item {\bfseries \code{CASCADE}:}
-    \begin{itemize}
-        \item \textit{Ventaja:} Mantenimiento automático y limpio para entidades que dependen existencialmente de otra.
-        \item \textit{Desventaja:} Riesgo de pérdida masiva de datos ante un borrado accidental, con posibilidad de encadenar operaciones en varias tablas y disparar triggers.
-    \end{itemize}
-    \item {\bfseries \code{RESTRICT}:}
-    \begin{itemize}
-        \item \textit{Ventaja:} Máxima seguridad e inmutabilidad, ideal para catálogos.
-        \item \textit{Desventaja:} Rigidez operativa, exige limpiar dependencias manualmente antes de poder borrar.
-    \end{itemize}
-    \item {\bfseries \code{NO ACTION}:}
-    \begin{itemize}
-        \item \textit{Ventaja:} Flexibilidad en operaciones complejas al permitir validaciones diferidas, siempre que la restricción sea \code{DEFERRABLE}.
-        \item \textit{Desventaja:} Puede ocasionar errores al final de transacciones largas si no se maneja bien el orden de operaciones.
-    \end{itemize}
-    \item {\bfseries \code{SET NULL}:}
-    \begin{itemize}
-        \item \textit{Ventaja:} Permite conservar la entidad dependiente cuando la relación con el padre es opcional.
-        \item \textit{Desventaja:} Requiere permitir valores nulos en el diseño, lo que puede romper reglas de negocio o cláusulas \code{NOT NULL}.
-    \end{itemize}
-    \item {\bfseries \code{SET DEFAULT}:}
-    \begin{itemize}
-        \item \textit{Ventaja:} Permite reasignar los registros dependientes a un padre genérico sin eliminarlos.
-        \item \textit{Desventaja:} Falla si no se ha configurado explícitamente un valor por defecto válido en el esquema.
-    \end{itemize}
+	\item {\bfseries \code{CASCADE}:}
+	      \begin{itemize}
+		      \item \textit{Ventaja:} Mantenimiento automático y limpio para entidades que dependen existencialmente de otra.
+		      \item \textit{Desventaja:} Riesgo de pérdida masiva de datos ante un borrado accidental, con posibilidad de encadenar operaciones en varias tablas y disparar triggers.
+	      \end{itemize}
+	\item {\bfseries \code{RESTRICT}:}
+	      \begin{itemize}
+		      \item \textit{Ventaja:} Máxima seguridad e inmutabilidad, ideal para catálogos.
+		      \item \textit{Desventaja:} Rigidez operativa, exige limpiar dependencias manualmente antes de poder borrar.
+	      \end{itemize}
+	\item {\bfseries \code{NO ACTION}:}
+	      \begin{itemize}
+		      \item \textit{Ventaja:} Flexibilidad en operaciones complejas al permitir validaciones diferidas, siempre que la restricción sea \code{DEFERRABLE}.
+		      \item \textit{Desventaja:} Puede ocasionar errores al final de transacciones largas si no se maneja bien el orden de operaciones.
+	      \end{itemize}
+	\item {\bfseries \code{SET NULL}:}
+	      \begin{itemize}
+		      \item \textit{Ventaja:} Permite conservar la entidad dependiente cuando la relación con el padre es opcional.
+		      \item \textit{Desventaja:} Requiere permitir valores nulos en el diseño, lo que puede romper reglas de negocio o cláusulas \code{NOT NULL}.
+	      \end{itemize}
+	\item {\bfseries \code{SET DEFAULT}:}
+	      \begin{itemize}
+		      \item \textit{Ventaja:} Permite reasignar los registros dependientes a un padre genérico sin eliminarlos.
+		      \item \textit{Desventaja:} Falla si no se ha configurado explícitamente un valor por defecto válido en el esquema.
+	      \end{itemize}
 \end{itemize}
 
 Además, en PostgreSQL una llave foránea no crea automáticamente un índice en la tabla hija; sin ese índice, cada borrado o actualización del padre puede requerir un escaneo de la tabla referenciante.
@@ -217,54 +217,53 @@ Además, en PostgreSQL una llave foránea no crea automáticamente un índice en
 Clasificamos las relaciones del esquema en tres grupos. En todas las llaves foráneas usamos \sqlkw{ON UPDATE CASCADE}; la acción de borrado es la que cambia según el grupo.
 
 \begin{itemize}
-    \item {\bfseries Dependencias existenciales:} la fila hija no tiene sentido sin la fila padre. Usamos \sqlkw{ON DELETE CASCADE} en los atributos multivaluados (\code{Telefono_Cliente}, \code{Correo_Cliente}, los teléfonos y correos de los empleados y \code{Certificacion_Tecnico}), en la entidad débil \code{Tarjeta} respecto a \code{Cliente}, en \code{Inventario} respecto a \code{Sucursal} y en \code{Mantenimiento} respecto a \code{Maquina}.
-    \item {\bfseries Historial y operación:} la fila hija registra un evento o una operación que debe conservarse. Usamos \sqlkw{ON DELETE RESTRICT}: el registro padre no se puede borrar mientras tenga historial.
-    \item {\bfseries Catálogos y entidades referenciadas:} no se borran físicamente. Se les agrega \code{Estatus} para retirarlos lógicamente.
+	\item {\bfseries Dependencias existenciales:} la fila hija no tiene sentido sin la fila padre. Usamos \sqlkw{ON DELETE CASCADE} en los atributos multivaluados (\code{Telefono_Cliente}, \code{Correo_Cliente}, los teléfonos y correos de los empleados y \code{Certificacion_Tecnico}), en la entidad débil \code{Tarjeta} respecto a \code{Cliente}, en \code{Inventario} respecto a \code{Sucursal} y en \code{Mantenimiento} respecto a \code{Maquina}.
+	\item {\bfseries Historial y operación:} la fila hija registra un evento o una operación que debe conservarse como historial. Usamos \sqlkw{ON DELETE RESTRICT}: la fila padre no se puede borrar mientras exista una fila que la referencie.
+	\item {\bfseries Catálogos y entidades referenciadas:} como al menos una de sus referencias usa \sqlkw{ON DELETE RESTRICT}, no se pueden borrar mientras exista una fila que las referencie por esa llave. En su lugar, se les agrega \code{Estatus} para marcarlas como \enquote{eliminadas} (\emph{borrado lógico}).
 \end{itemize}
 
-El CASCADE de \code{Tarjeta} se detiene si la tarjeta ya tiene \code{Recarga} o \code{Partida}, porque esas llaves foráneas son \code{RESTRICT}. Así, borrar un \code{Cliente} solo arrastra sus tarjetas cuando no hay historial. \code{Mantenimiento} es la excepción dentro del historial: se considera entidad débil de \code{Maquina}, por lo que su llave foránea a \code{Maquina} usa CASCADE; su llave foránea a \code{Tecnico} usa RESTRICT para conservar al técnico que realizó el trabajo.
+La acción \sqlkw{CASCADE} de \code{Tarjeta} se detiene si ya tiene \code{Recarga} o \code{Partida}, porque esas llaves son \sqlkw{RESTRICT}. Un \code{Cliente} solo se puede borrar si ninguna de sus tarjetas tiene historial.
+La única excepción es \code{Mantenimiento}: como es entidad débil de \code{Maquina}, su llave a \code{Maquina} usa \sqlkw{CASCADE} y su llave a \code{Tecnico} usa \sqlkw{RESTRICT} para conservar al técnico que lo realizó.
 
-\noindent{\bfseries Casos con RESTRICT.}
+\noindent{\bfseries Casos con \sqlkw{RESTRICT}.}
 La Tabla~\ref{tab:restrict} resume las referencias restringidas. La primera columna indica la tabla que contiene la llave foránea.
 
 \begin{table}[ht]
-\centering
-\small
-\begin{tabularx}{\linewidth}{@{}l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
-\toprule
-\textbf{Tabla con la FK} & \textbf{Referencias con RESTRICT} & \textbf{Motivo} \\
-\midrule
-\texttt{Recarga} & \texttt{Sucursal}, \texttt{Tarjeta}, \texttt{Cajero} & Historial de recargas \\
-\texttt{Partida} & \texttt{Maquina}, \texttt{Tarjeta} & Historial de partidas \\
-\texttt{Canje} & \texttt{Sucursal}, \texttt{Cliente}, \texttt{Premio}, \texttt{EncargadoDePremio} & Historial de canjes \\
-\texttt{Mantenimiento} & \texttt{Tecnico} & Conserva al técnico que realizó el mantenimiento \\
-\texttt{Tarjeta} & \texttt{Cajero} & Conserva al cajero que la emitió \\
-\texttt{Maquina} & \texttt{Sucursal}, \texttt{Juego} & Activo operativo con dependencias \\
-\texttt{Inventario} & \texttt{Premio} & Referencia al premio en inventario \\
-\texttt{Gerente} & \texttt{Sucursal} & Asignación del gerente \\
-\bottomrule
-\end{tabularx}
-\caption{Referencias con RESTRICT; el resto de las llaves foráneas usa CASCADE.}
-\label{tab:restrict}
+	\centering
+	\small
+	\begin{tabularx}{\linewidth}{@{}l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+		\toprule
+		\textbf{Tabla con la FK} & \textbf{Referencias con} \sqlkw{RESTRICT}                                        & \textbf{Motivo}                                  \\
+		\midrule
+		\texttt{Recarga}         & \texttt{Sucursal}, \texttt{Tarjeta}, \texttt{Cajero}                             & Historial de recargas                            \\
+		\texttt{Partida}         & \texttt{Maquina}, \texttt{Tarjeta}                                               & Historial de partidas                            \\
+		\texttt{Canje}           & \texttt{Sucursal}, \texttt{Cliente}, \texttt{Premio}, \texttt{EncargadoDePremio} & Historial de canjes                              \\
+		\texttt{Mantenimiento}   & \texttt{Tecnico}                                                                 & Conserva al técnico que lo realizó              \\
+		\texttt{Tarjeta}         & \texttt{Cajero}                                                                  & Conserva al cajero que la emitió                 \\
+		\texttt{Maquina}         & \texttt{Sucursal}, \texttt{Juego}                                                & Activo operativo con dependencias                \\
+		\texttt{Inventario}      & \texttt{Premio}                                                                  & Referencia al premio en inventario               \\
+		\texttt{Gerente}         & \texttt{Sucursal}                                                                & Asignación del gerente                           \\
+		\bottomrule
+	\end{tabularx}
+	\caption{Referencias restringidas. El resto de las llaves foráneas se elimina en cascada.}
+	\label{tab:restrict}
 \end{table}
 
 \noindent{\bfseries Borrado lógico.}
-Como \code{RESTRICT} impide borrar un registro con historial, agregamos \code{Estatus} a las entidades que pueden quedar obsoletas: \code{Cliente} (Activo, Inactivo, Bloqueado), \code{Tarjeta} (Activa, Bloqueada, Cancelada), \code{Sucursal} (Activa, Inactiva, Cerrada), \code{Juego} y \code{Premio} (Activo, Descontinuado, Archivado), y \code{Cajero}, \code{Gerente}, \code{EncargadoDePremio} y \code{Tecnico} (Activo, Inactivo, Baja). En \code{Maquina} se reutiliza \code{Estado} (Activa, Mantenimiento, Baja). Así, retirar un catálogo es un \code{UPDATE} de su estatus, no un \code{DELETE}. Los valores permitidos se documentan con \code{COMMENT ON COLUMN} en el DDL.
+Como \sqlkw{RESTRICT} impide borrar un registro con historial, agregamos \code{Estatus} a las entidades que pueden quedar obsoletas: \code{Cliente} (Activo, Inactivo, Bloqueado), \code{Tarjeta} (Activa, Bloqueada, Cancelada), \code{Sucursal} (Activa, Inactiva, Cerrada), \code{Juego} y \code{Premio} (Activo, Descontinuado, Archivado), y \code{Cajero}, \code{Gerente}, \code{EncargadoDePremio} y \code{Tecnico} (Activo, Inactivo, Baja). En \code{Maquina} se reutiliza \code{Estado} (Activa, Mantenimiento, Baja). Retirar un catálogo es un \sqlkw{UPDATE}, no un \sqlkw{DELETE}.
 
 \noindent{\bfseries Ejemplo de implementación en DDL.}
 \begin{codeblock}
--- 1. Borrado lógico del catálogo
-ALTER TABLE Juego ADD COLUMN Estatus varchar(20) NOT NULL;
-
--- 2. Referencia operativa: no se puede borrar un juego con máquinas
-ALTER TABLE Maquina ADD CONSTRAINT fk_maquina_juego
-  FOREIGN KEY (idJuego) REFERENCES Juego(idJuego)
-  ON DELETE RESTRICT ON UPDATE CASCADE;
-
--- 3. Referencia histórica: no se puede borrar una máquina con partidas
-ALTER TABLE Partida ADD CONSTRAINT fk_partida_maquina
-  FOREIGN KEY (idMaquina) REFERENCES Maquina(idMaquina)
-  ON DELETE RESTRICT ON UPDATE CASCADE;
+  -- Borrado lógico del catálogo
+  ALTER TABLE Juego ADD COLUMN Estatus varchar(20) NOT NULL;
+  -- Referencia operativa: no se puede borrar un juego con máquinas
+  ALTER TABLE Maquina ADD CONSTRAINT fk_maquina_juego
+    FOREIGN KEY (idJuego) REFERENCES Juego(idJuego)
+    ON DELETE RESTRICT ON UPDATE CASCADE;
+  -- Referencia histórica: no se puede borrar una máquina con partidas
+  ALTER TABLE Partida ADD CONSTRAINT fk_partida_maquina
+    FOREIGN KEY (idMaquina) REFERENCES Maquina(idMaquina)
+    ON DELETE RESTRICT ON UPDATE CASCADE;
 \end{codeblock}
 
 \printbibliography
