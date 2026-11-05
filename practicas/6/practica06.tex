@@ -217,12 +217,12 @@ Además, en PostgreSQL una llave foránea no crea automáticamente un índice en
 Clasificamos las relaciones del esquema en tres grupos. En todas las llaves foráneas usamos \sqlkw{ON UPDATE CASCADE}; la acción de borrado es la que cambia según el grupo.
 
 \begin{itemize}
-    \item {\bfseries Dependencias existenciales:} la fila hija no tiene sentido sin la fila padre. Usamos \sqlkw{ON DELETE CASCADE} en los atributos multivaluados (\code{Telefono_Cliente}, \code{Correo_Cliente}, los teléfonos y correos de los empleados y \code{Certificacion_Tecnico}), en la entidad débil \code{Tarjeta} respecto a \code{Cliente} y en \code{Inventario} respecto a \code{Sucursal}.
+    \item {\bfseries Dependencias existenciales:} la fila hija no tiene sentido sin la fila padre. Usamos \sqlkw{ON DELETE CASCADE} en los atributos multivaluados (\code{Telefono_Cliente}, \code{Correo_Cliente}, los teléfonos y correos de los empleados y \code{Certificacion_Tecnico}), en la entidad débil \code{Tarjeta} respecto a \code{Cliente}, en \code{Inventario} respecto a \code{Sucursal} y en \code{Mantenimiento} respecto a \code{Maquina}.
     \item {\bfseries Historial y operación:} la fila hija registra un evento o una operación que debe conservarse. Usamos \sqlkw{ON DELETE RESTRICT}: el registro padre no se puede borrar mientras tenga historial.
     \item {\bfseries Catálogos y entidades referenciadas:} no se borran físicamente. Se les agrega \code{Estatus} para retirarlos lógicamente.
 \end{itemize}
 
-El CASCADE de \code{Tarjeta} se detiene si la tarjeta ya tiene \code{Recarga} o \code{Partida}, porque esas llaves foráneas son \code{RESTRICT}. Así, borrar un \code{Cliente} solo arrastra sus tarjetas cuando no hay historial.
+El CASCADE de \code{Tarjeta} se detiene si la tarjeta ya tiene \code{Recarga} o \code{Partida}, porque esas llaves foráneas son \code{RESTRICT}. Así, borrar un \code{Cliente} solo arrastra sus tarjetas cuando no hay historial. \code{Mantenimiento} es la excepción dentro del historial: se considera entidad débil de \code{Maquina}, por lo que su llave foránea a \code{Maquina} usa CASCADE; su llave foránea a \code{Tecnico} usa RESTRICT para conservar al técnico que realizó el trabajo.
 
 \noindent{\bfseries Casos con RESTRICT.}
 La Tabla~\ref{tab:restrict} resume las referencias restringidas. La primera columna indica la tabla que contiene la llave foránea.
@@ -237,7 +237,7 @@ La Tabla~\ref{tab:restrict} resume las referencias restringidas. La primera colu
 \texttt{Recarga} & \texttt{Sucursal}, \texttt{Tarjeta}, \texttt{Cajero} & Historial de recargas \\
 \texttt{Partida} & \texttt{Maquina}, \texttt{Tarjeta} & Historial de partidas \\
 \texttt{Canje} & \texttt{Sucursal}, \texttt{Cliente}, \texttt{Premio}, \texttt{EncargadoDePremio} & Historial de canjes \\
-\texttt{Mantenimiento} & \texttt{Maquina}, \texttt{Tecnico} & Historial de mantenimiento \\
+\texttt{Mantenimiento} & \texttt{Tecnico} & Conserva al técnico que realizó el mantenimiento \\
 \texttt{Tarjeta} & \texttt{Cajero} & Conserva al cajero que la emitió \\
 \texttt{Maquina} & \texttt{Sucursal}, \texttt{Juego} & Activo operativo con dependencias \\
 \texttt{Inventario} & \texttt{Premio} & Referencia al premio en inventario \\
@@ -254,22 +254,17 @@ Como \code{RESTRICT} impide borrar un registro con historial, agregamos \code{Es
 \noindent{\bfseries Ejemplo de implementación en DDL.}
 \begin{codeblock}
 -- 1. Borrado lógico del catálogo
-ALTER TABLE Juego
-  ADD COLUMN Estatus varchar(20) DEFAULT 'Activo' NOT NULL;
+ALTER TABLE Juego ADD COLUMN Estatus varchar(20) NOT NULL;
 
 -- 2. Referencia operativa: no se puede borrar un juego con máquinas
-ALTER TABLE Maquina
-  DROP CONSTRAINT fk_maquina_juego,
-  ADD CONSTRAINT fk_maquina_juego
-    FOREIGN KEY (idJuego) REFERENCES Juego(idJuego)
-    ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE Maquina ADD CONSTRAINT fk_maquina_juego
+  FOREIGN KEY (idJuego) REFERENCES Juego(idJuego)
+  ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- 3. Referencia histórica: no se puede borrar una máquina con partidas
-ALTER TABLE Partida
-  DROP CONSTRAINT fk_partida_maquina,
-  ADD CONSTRAINT fk_partida_maquina
-    FOREIGN KEY (idMaquina) REFERENCES Maquina(idMaquina)
-    ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE Partida ADD CONSTRAINT fk_partida_maquina
+  FOREIGN KEY (idMaquina) REFERENCES Maquina(idMaquina)
+  ON DELETE RESTRICT ON UPDATE CASCADE;
 \end{codeblock}
 
 \printbibliography

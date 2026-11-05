@@ -14,10 +14,11 @@ Equipo: **Dobles Comillas**.
 ## Política aplicada
 
 - `ON DELETE CASCADE` en dependencias existenciales: atributos multivaluados,
-  `Tarjeta` respecto a `Cliente` e `Inventario` respecto a `Sucursal`.
+  `Tarjeta` respecto a `Cliente`, `Inventario` respecto a `Sucursal` y
+  `Mantenimiento` respecto a `Maquina`.
 - `ON DELETE RESTRICT` en historial y operación: `Recarga`, `Partida`, `Canje`,
-  `Mantenimiento`, `Maquina`, `Tarjeta → Cajero`, `Inventario → Premio` y
-  `Gerente → Sucursal`.
+  `Mantenimiento → Tecnico`, `Maquina`, `Tarjeta → Cajero`,
+  `Inventario → Premio` y `Gerente → Sucursal`.
 - `ON UPDATE CASCADE` en todas las llaves foráneas.
 - Borrado lógico mediante `Estatus` en `Cliente`, `Tarjeta`, `Sucursal`, `Juego`,
   `Premio` y los subtipos de `Empleado`; en `Maquina` se reutiliza `Estado`.
