@@ -709,7 +709,7 @@ COMMENT ON CONSTRAINT pk_inventario ON Inventario IS 'Llave primaria compuesta d
 COMMENT ON CONSTRAINT pk_mantenimiento ON Mantenimiento IS 'Llave primaria compuesta de Mantenimiento (maquina, mantenimiento)';
 COMMENT ON CONSTRAINT pk_cajero ON Cajero IS 'Llave primaria de Cajero (RFC)';
 COMMENT ON CONSTRAINT pk_gerente ON Gerente IS 'Llave primaria de Gerente (RFC)';
-COMMENT ON CONSTRAINT uq_gerente_sucursal ON Gerente IS 'Restriccion UNIQUE: cada sucursal tiene a lo mas un gerente';
+COMMENT ON CONSTRAINT uq_gerente_sucursal ON Gerente IS 'Cada sucursal tiene a lo más un gerente.';
 COMMENT ON CONSTRAINT pk_encargadodepremio ON EncargadoDePremio IS 'Llave primaria de EncargadoDePremio (RFC)';
 COMMENT ON CONSTRAINT pk_tecnico ON Tecnico IS 'Llave primaria de Tecnico (RFC)';
 COMMENT ON CONSTRAINT pk_cajerotelefono ON CajeroTelefono IS 'Llave primaria compuesta de CajeroTelefono (rfc, telefono)';
@@ -725,34 +725,34 @@ COMMENT ON CONSTRAINT pk_certificacion_tecnico ON Certificacion_Tecnico IS 'Llav
 -- Comentarios de restricciones (FOREIGN KEY)
 
 -- CASCADE (dependencias existenciales)
-COMMENT ON CONSTRAINT fk_telefono_cliente ON Telefono_Cliente IS 'FK a Cliente. ON DELETE CASCADE / ON UPDATE CASCADE: los telefonos no existen sin su cliente';
-COMMENT ON CONSTRAINT fk_correo_cliente ON Correo_Cliente IS 'FK a Cliente. ON DELETE CASCADE / ON UPDATE CASCADE: los correos no existen sin su cliente';
-COMMENT ON CONSTRAINT fk_tarjeta_cliente ON Tarjeta IS 'FK a Cliente. ON DELETE CASCADE / ON UPDATE CASCADE: la tarjeta es entidad debil de Cliente; el borrado se bloquea si hay recargas o partidas historicas';
-COMMENT ON CONSTRAINT fk_inventario_sucursal ON Inventario IS 'FK a Sucursal. ON DELETE CASCADE / ON UPDATE CASCADE: el inventario es entidad debil de Sucursal';
-COMMENT ON CONSTRAINT fk_mantenimiento_maquina ON Mantenimiento IS 'FK a Maquina. ON DELETE CASCADE / ON UPDATE CASCADE: el mantenimiento es entidad debil de Maquina';
-COMMENT ON CONSTRAINT fk_cajerotelefono_cajero ON CajeroTelefono IS 'FK a Cajero. ON DELETE CASCADE / ON UPDATE CASCADE: atributo multivaluado del cajero';
-COMMENT ON CONSTRAINT fk_cajerocorreo_cajero ON CajeroCorreo IS 'FK a Cajero. ON DELETE CASCADE / ON UPDATE CASCADE: atributo multivaluado del cajero';
-COMMENT ON CONSTRAINT fk_gerentetelefono_gerente ON GerenteTelefono IS 'FK a Gerente. ON DELETE CASCADE / ON UPDATE CASCADE: atributo multivaluado del gerente';
-COMMENT ON CONSTRAINT fk_gerentecorreo_gerente ON GerenteCorreo IS 'FK a Gerente. ON DELETE CASCADE / ON UPDATE CASCADE: atributo multivaluado del gerente';
-COMMENT ON CONSTRAINT fk_encargadodepremiotelefono_encargado ON EncargadoDePremioTelefono IS 'FK a EncargadoDePremio. ON DELETE CASCADE / ON UPDATE CASCADE: atributo multivaluado del encargado';
-COMMENT ON CONSTRAINT fk_encargadodepremiocorreo_encargado ON EncargadoDePremioCorreo IS 'FK a EncargadoDePremio. ON DELETE CASCADE / ON UPDATE CASCADE: atributo multivaluado del encargado';
-COMMENT ON CONSTRAINT fk_tecnicotelefono_tecnico ON TecnicoTelefono IS 'FK a Tecnico. ON DELETE CASCADE / ON UPDATE CASCADE: atributo multivaluado del tecnico';
-COMMENT ON CONSTRAINT fk_tecnicocorreo_tecnico ON TecnicoCorreo IS 'FK a Tecnico. ON DELETE CASCADE / ON UPDATE CASCADE: atributo multivaluado del tecnico';
-COMMENT ON CONSTRAINT fk_certificacion_tecnico ON Certificacion_Tecnico IS 'FK a Tecnico. ON DELETE CASCADE / ON UPDATE CASCADE: atributo multivaluado del tecnico';
+COMMENT ON CONSTRAINT fk_telefono_cliente ON Telefono_Cliente IS 'Los teléfonos de un cliente se eliminan con él.';
+COMMENT ON CONSTRAINT fk_correo_cliente ON Correo_Cliente IS 'Los correos de un cliente se eliminan con él.';
+COMMENT ON CONSTRAINT fk_tarjeta_cliente ON Tarjeta IS 'La tarjeta es una entidad débil del cliente; solo se elimina si no tiene historial.';
+COMMENT ON CONSTRAINT fk_inventario_sucursal ON Inventario IS 'El inventario pertenece a la sucursal y se elimina con ella.';
+COMMENT ON CONSTRAINT fk_mantenimiento_maquina ON Mantenimiento IS 'El mantenimiento se elimina con la máquina.';
+COMMENT ON CONSTRAINT fk_cajerotelefono_cajero ON CajeroTelefono IS 'Teléfono multivaluado del cajero; se elimina con él.';
+COMMENT ON CONSTRAINT fk_cajerocorreo_cajero ON CajeroCorreo IS 'Correo multivaluado del cajero; se elimina con él.';
+COMMENT ON CONSTRAINT fk_gerentetelefono_gerente ON GerenteTelefono IS 'Teléfono multivaluado del gerente; se elimina con él.';
+COMMENT ON CONSTRAINT fk_gerentecorreo_gerente ON GerenteCorreo IS 'Correo multivaluado del gerente; se elimina con él.';
+COMMENT ON CONSTRAINT fk_encargadodepremiotelefono_encargado ON EncargadoDePremioTelefono IS 'Teléfono multivaluado del encargado; se elimina con él.';
+COMMENT ON CONSTRAINT fk_encargadodepremiocorreo_encargado ON EncargadoDePremioCorreo IS 'Correo multivaluado del encargado; se elimina con él.';
+COMMENT ON CONSTRAINT fk_tecnicotelefono_tecnico ON TecnicoTelefono IS 'Teléfono multivaluado del técnico; se elimina con él.';
+COMMENT ON CONSTRAINT fk_tecnicocorreo_tecnico ON TecnicoCorreo IS 'Correo multivaluado del técnico; se elimina con él.';
+COMMENT ON CONSTRAINT fk_certificacion_tecnico ON Certificacion_Tecnico IS 'Certificación multivaluada del técnico; se elimina con él.';
 
 -- RESTRICT (transacciones y catalogos operativos)
-COMMENT ON CONSTRAINT fk_tarjeta_cajero ON Tarjeta IS 'FK a Cajero. ON DELETE RESTRICT / ON UPDATE CASCADE: no se borra un cajero con tarjetas emitidas';
-COMMENT ON CONSTRAINT fk_recarga_sucursal ON Recarga IS 'FK a Sucursal. ON DELETE RESTRICT / ON UPDATE CASCADE: se conserva el historial de recargas';
-COMMENT ON CONSTRAINT fk_recarga_tarjeta ON Recarga IS 'FK compuesta a Tarjeta (cliente, tarjeta). ON DELETE RESTRICT / ON UPDATE CASCADE: se conserva el historial de recargas';
-COMMENT ON CONSTRAINT fk_recarga_cajero ON Recarga IS 'FK a Cajero. ON DELETE RESTRICT / ON UPDATE CASCADE: no se borra un cajero con recargas registradas';
-COMMENT ON CONSTRAINT fk_maquina_sucursal ON Maquina IS 'FK a Sucursal. ON DELETE RESTRICT / ON UPDATE CASCADE: no se borra una sucursal con maquinas';
-COMMENT ON CONSTRAINT fk_maquina_juego ON Maquina IS 'FK a Juego. ON DELETE RESTRICT / ON UPDATE CASCADE: no se borra un juego con maquinas, en su lugar se usa borrado logico con Juego.Estatus';
-COMMENT ON CONSTRAINT fk_partida_maquina ON Partida IS 'FK a Maquina. ON DELETE RESTRICT / ON UPDATE CASCADE: se conserva el historial de partidas';
-COMMENT ON CONSTRAINT fk_partida_tarjeta ON Partida IS 'FK compuesta a Tarjeta (cliente, tarjeta). ON DELETE RESTRICT / ON UPDATE CASCADE: se conserva el historial de partidas';
-COMMENT ON CONSTRAINT fk_canje_sucursal ON Canje IS 'FK a Sucursal. ON DELETE RESTRICT / ON UPDATE CASCADE: se conserva el historial de canjes';
-COMMENT ON CONSTRAINT fk_canje_cliente ON Canje IS 'FK a Cliente. ON DELETE RESTRICT / ON UPDATE CASCADE: se conserva el historial de canjes';
-COMMENT ON CONSTRAINT fk_canje_premio ON Canje IS 'FK a Premio. ON DELETE RESTRICT / ON UPDATE CASCADE: no se borra un premio con canjes registrados';
-COMMENT ON CONSTRAINT fk_canje_encargado ON Canje IS 'FK a EncargadoDePremio. ON DELETE RESTRICT / ON UPDATE CASCADE: no se borra un encargado con canjes atendidos';
-COMMENT ON CONSTRAINT fk_inventario_premio ON Inventario IS 'FK a Premio. ON DELETE RESTRICT / ON UPDATE CASCADE: no se borra un premio con existencias en inventario';
-COMMENT ON CONSTRAINT fk_mantenimiento_tecnico ON Mantenimiento IS 'FK a Tecnico. ON DELETE RESTRICT / ON UPDATE CASCADE: no se borra un tecnico con mantenimientos realizados';
-COMMENT ON CONSTRAINT fk_gerente_sucursal ON Gerente IS 'FK a Sucursal. ON DELETE RESTRICT / ON UPDATE CASCADE: no se borra una sucursal que tiene gerente asignado';
+COMMENT ON CONSTRAINT fk_tarjeta_cajero ON Tarjeta IS 'Conserva al cajero que emitió la tarjeta.';
+COMMENT ON CONSTRAINT fk_recarga_sucursal ON Recarga IS 'Conserva el historial de recargas de la sucursal.';
+COMMENT ON CONSTRAINT fk_recarga_tarjeta ON Recarga IS 'Conserva el historial de recargas de la tarjeta.';
+COMMENT ON CONSTRAINT fk_recarga_cajero ON Recarga IS 'Conserva el historial de recargas del cajero.';
+COMMENT ON CONSTRAINT fk_maquina_sucursal ON Maquina IS 'No se puede borrar una sucursal con máquinas.';
+COMMENT ON CONSTRAINT fk_maquina_juego ON Maquina IS 'No se puede borrar un juego con máquinas; se usa Estatus para retirarlo.';
+COMMENT ON CONSTRAINT fk_partida_maquina ON Partida IS 'Conserva el historial de partidas de la máquina.';
+COMMENT ON CONSTRAINT fk_partida_tarjeta ON Partida IS 'Conserva el historial de partidas de la tarjeta.';
+COMMENT ON CONSTRAINT fk_canje_sucursal ON Canje IS 'Conserva el historial de canjes de la sucursal.';
+COMMENT ON CONSTRAINT fk_canje_cliente ON Canje IS 'Conserva el historial de canjes del cliente.';
+COMMENT ON CONSTRAINT fk_canje_premio ON Canje IS 'Conserva el historial de canjes del premio.';
+COMMENT ON CONSTRAINT fk_canje_encargado ON Canje IS 'Conserva el historial de canjes del encargado.';
+COMMENT ON CONSTRAINT fk_inventario_premio ON Inventario IS 'No se puede borrar un premio con inventario; se usa Estatus.';
+COMMENT ON CONSTRAINT fk_mantenimiento_tecnico ON Mantenimiento IS 'No se puede borrar un técnico con mantenimientos registrados.';
+COMMENT ON CONSTRAINT fk_gerente_sucursal ON Gerente IS 'No se puede borrar una sucursal con gerente asignado.';
