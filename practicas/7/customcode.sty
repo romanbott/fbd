@@ -1,0 +1,78 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{customcode}[Pure LaTeX Code Formatting]
+
+\RequirePackage{tcolorbox}
+\tcbuselibrary{listings}
+
+% Colores discretos para el resaltado de SQL de PostgreSQL.
+\definecolor{pgsqlkw}{RGB}{0,70,140}
+\definecolor{pgsqltype}{RGB}{0,110,110}
+\definecolor{pgsqlstr}{RGB}{150,60,40}
+\definecolor{pgsqlcom}{RGB}{105,105,105}
+\definecolor{pgsqlnum}{RGB}{90,60,140}
+
+% El lenguaje SQL de listings ya cubre la sintaxis base; aquí se agregan
+% las palabras reservadas y los tipos propios de PostgreSQL.
+\lstdefinelanguage{PostgreSQL}[]{SQL}{
+	morekeywords={
+			REFERENCES,RETURNING,ILIKE,SIMILAR,CONFLICT,DO,NOTHING,GENERATED,ALWAYS,
+			OVERRIDING,IDENTITY,MATERIALIZED,LATERAL,WINDOW,PARTITION,FILTER,
+			OVER,WITHIN,GROUPING,SETS,ROLLUP,CUBE,REFRESH,CONCURRENTLY,
+			VACUUM,ANALYZE,EXPLAIN,TRUNCATE,SCHEMA,EXTENSION,FUNCTION,
+			PROCEDURE,RETURNS,LANGUAGE,PLPGSQL,DECLARE,RAISE,NOTICE,ELSIF,
+			PERFORM,LOOP,EXCEPTION
+		},
+	morendkeywords={
+			BIGINT,BOOLEAN,BYTEA,JSON,JSONB,MONEY,REAL,SERIAL,BIGSERIAL,
+			SMALLSERIAL,TEXT,TIMESTAMPTZ,UUID,DOUBLE,PRECISION
+		}
+}
+
+% Código en línea con resaltado de sintaxis. Se usa \lstinline porque
+% listings no admite fondos ni marcos en modo inline; por eso el código
+% en línea ya no lleva la caja gris de los bloques.
+% El argumento va entre llaves y es verbatim, así que los guiones bajos
+% y otros caracteres especiales no se escapan.
+% Al ser verbatim, no puede ir dentro del argumento de otro comando
+% (p. ej. \textbf{\code{X}}); en ese caso usar {\bfseries \code{X}}.
+\newcommand{\code}{%
+	\lstinline[
+		language=PostgreSQL,
+		basicstyle=\ttfamily,
+		keywordstyle=\bfseries\color{pgsqlkw},
+		ndkeywordstyle=\color{pgsqltype},
+		commentstyle=\itshape\color{pgsqlcom},
+		stringstyle=\color{pgsqlstr},
+		alsoletter={_},
+		upquote=true,
+		columns=flexible,
+		keepspaces=true,
+		showstringspaces=false
+	]%
+}
+
+% Code blocks are inherently verbatim environments
+\newtcblisting{codeblock}{
+	listing only,
+	colback=gray!8,
+	colframe=gray!8,
+	boxrule=0pt,
+	arc=4pt,
+	left=3mm, right=3mm, top=1.5mm, bottom=1.5mm,
+	before skip=5pt, after skip=5pt,
+	listing options={
+			language=PostgreSQL,
+			basicstyle=\ttfamily\small,
+			keywordstyle=\bfseries\color{pgsqlkw},
+			ndkeywordstyle=\color{pgsqltype},
+			commentstyle=\itshape\color{pgsqlcom},
+			stringstyle=\color{pgsqlstr},
+			numberstyle=\color{pgsqlnum},
+			alsoletter={_},
+			upquote=true,
+			breaklines=true,
+			columns=fullflexible,
+			keepspaces=true,
+			showstringspaces=false
+		}
+}
