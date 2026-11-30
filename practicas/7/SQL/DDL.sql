@@ -91,7 +91,7 @@ CREATE TABLE Premio (
     idPremio int,
     PuntosNecesarios int,
     ValorAprox decimal(8,2),
-    RangoEdad varchar(10),
+    RangoEdad varchar(20),
     Categoria varchar(10),
     Nombre varchar(100)
 );
@@ -376,15 +376,15 @@ ALTER TABLE Certificacion_Tecnico ADD CONSTRAINT pk_certificacion_tecnico PRIMAR
 ALTER TABLE Certificacion_Tecnico ALTER COLUMN certificacion SET NOT NULL;
 
 -- Modificacion para borrado logico
-ALTER TABLE Cliente ADD COLUMN Estatus varchar(20) NOT NULL;
-ALTER TABLE Tarjeta ADD COLUMN Estatus varchar(20) NOT NULL;
-ALTER TABLE Sucursal ADD COLUMN Estatus varchar(20) NOT NULL;
-ALTER TABLE Juego ADD COLUMN Estatus varchar(20) NOT NULL;
-ALTER TABLE Premio ADD COLUMN Estatus varchar(20) NOT NULL;
-ALTER TABLE Cajero ADD COLUMN Estatus varchar(20) NOT NULL;
-ALTER TABLE Gerente ADD COLUMN Estatus varchar(20) NOT NULL;
-ALTER TABLE EncargadoDePremio ADD COLUMN Estatus varchar(20) NOT NULL;
-ALTER TABLE Tecnico ADD COLUMN Estatus varchar(20) NOT NULL;
+ALTER TABLE Cliente ADD COLUMN Estatus varchar(20) DEFAULT 'Activo' NOT NULL;
+ALTER TABLE Tarjeta ADD COLUMN Estatus varchar(20) DEFAULT 'Activo' NOT NULL;
+ALTER TABLE Sucursal ADD COLUMN Estatus varchar(20) DEFAULT 'Activo' NOT NULL;
+ALTER TABLE Juego ADD COLUMN Estatus varchar(20) DEFAULT 'Activo' NOT NULL;
+ALTER TABLE Premio ADD COLUMN Estatus varchar(20) DEFAULT 'Activo' NOT NULL;
+ALTER TABLE Cajero ADD COLUMN Estatus varchar(20) DEFAULT 'Activo' NOT NULL;
+ALTER TABLE Gerente ADD COLUMN Estatus varchar(20) DEFAULT 'Activo' NOT NULL;
+ALTER TABLE EncargadoDePremio ADD COLUMN Estatus varchar(20) DEFAULT 'Activo' NOT NULL;
+ALTER TABLE Tecnico ADD COLUMN Estatus varchar(20) DEFAULT 'Activo' NOT NULL;
 
 -- Restricciones referenciales con politica de mantenimiento
 

@@ -777,13 +777,13 @@ insert into Gerente (idSucursal, Nombre, Paterno, Materno, FechaNacimiento, Fech
 -- Población de tabala EncargadoDePremio
 -- --------------------------------------------------
 
-insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Gabriella', 'Ambroise', 'Dewerson', ''1977-04-12'', ''1997-04-12'', 'AMDG770412001', 'AMDG770412HDFEP001', 11413.55, '13:00 - 21:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Gabriella', 'Ambroise', 'Dewerson', '1977-04-12', '1997-04-12', 'AMDG770412001', 'AMDG770412HDFEP001', 11413.55, '13:00 - 21:00');
 
 -- --------------------------------------------------
 -- Población de tabala Cajero
 -- --------------------------------------------------
 
-insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Victor', 'Inns', 'Iveagh', ''1985-11-18'', ''2005-11-18'', 'INIV851118001', 'INIV851118HDFCP001', 14761.15, '13:00 - 21:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Victor', 'Inns', 'Iveagh', '1985-11-18', '2005-11-18', 'INIV851118001', 'INIV851118HDFCP001', 14761.15, '13:00 - 21:00');
 
 -- --------------------------------------------------
 -- Población de tabala Tarjeta
