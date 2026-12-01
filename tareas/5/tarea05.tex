@@ -1,0 +1,175 @@
+\documentclass[11pt,letterpaper,spanish]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish]{babel}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{multicol}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+\geometry{margin=2cm, top=2.5cm, bottom=2.5cm}
+
+\definecolor{headergray}{gray}{0.3}
+
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.5pt}
+\fancyhead[L]{\small\textcolor{headergray}{UNIVERSIDAD NACIONAL AUTÓNOMA DE MÉXICO}}
+\fancyhead[R]{\small\textcolor{headergray}{\documentoTitulo}}
+\fancyfoot[L]{\small\textcolor{headergray}{FACULTAD DE CIENCIAS, 2027-I}}
+\fancyfoot[C]{\small\textcolor{headergray}{\thepage}}
+\fancyfoot[R]{\small\textcolor{headergray}{FUNDAMENTOS DE BASES DE DATOS}}
+
+% ==========================================
+% DATOS DE LA ENTREGA
+% ==========================================
+\newcommand{\documentoTitulo}{Tarea 05}
+\newcommand{\documentoSubtitulo}{Dependencias funcionales y normalización}
+\newcommand{\documentoExamen}{Examen 3}
+
+\newcommand{\profesorNombre}{Gerardo Avilés Rosas}
+
+\newcommand{\ayudanteTeoriaUno}{Oscar Daniel Flores Linares}
+\newcommand{\ayudanteTeoriaDos}{Claudia Itzel Gutiérrez Sánchez}
+
+\newcommand{\ayudanteLabUno}{Ricardo Badillo Macías}
+\newcommand{\ayudanteLabDos}{Rocío Aylin Huerta González}
+
+\newcommand{\equipoNombre}{Dobles Comillas}
+
+\newcommand{\integranteUno}{Contreras Morales Román Ismael}
+\newcommand{\integranteDos}{Cornejo de la mora Iñaki}
+\newcommand{\integranteTres}{Hipólito Felipe Christopher Guillermo}
+\newcommand{\integranteCuatro}{Ledesma Cuevas Eduardo}
+
+% ==========================================
+% NOTACIÓN
+% ==========================================
+\newcommand{\fd}[2]{\ensuremath{#1 \to #2}}
+\newcommand{\mvd}[2]{\ensuremath{#1 \twoheadrightarrow #2}}
+\newcommand{\cl}[1]{\ensuremath{#1^{+}}}
+\newcommand{\R}{\ensuremath{\mathcal{R}}}
+\newcommand{\FDset}{\ensuremath{\mathcal{F}}}
+\newcommand{\attr}[1]{\text{\textsf{#1}}}
+\newcommand{\superllave}{\text{superllave}}
+\newcommand{\llave}{\text{llave candidata}}
+\newcommand{\set}[1]{\ensuremath{\{#1\}}}
+
+\newtcolorbox{resultado}{
+	colback=gray!5,
+	colframe=gray!5,
+	boxrule=0pt,
+	arc=2pt,
+	left=4pt, right=4pt, top=3pt, bottom=3pt,
+	breakable
+}
+
+\begin{document}
+
+\thispagestyle{empty}
+
+\begin{center}
+	\vspace*{1cm}
+
+	\begin{tabular}{cc}
+		\includegraphics[width=3cm]{escudos/unam_seal.pdf} & \includegraphics[width=3cm]{escudos/fc_seal.pdf}
+	\end{tabular}
+
+	\vspace{0.8cm}
+	{\LARGE\bfseries UNIVERSIDAD NACIONAL AUTÓNOMA DE MÉXICO}\\[0.3cm]
+	{\large FACULTAD DE CIENCIAS, 2027-I}\\[0.3cm]
+	{\large\bfseries FUNDAMENTOS DE BASES DE DATOS}
+
+	\vspace{1.2cm}
+	{\huge\bfseries \documentoTitulo:}\\[0.3cm]
+	{\Large \documentoSubtitulo}\\[0.25cm]
+	{\large \documentoExamen}
+
+	\vspace{1.5cm}
+\end{center}
+
+\begin{multicols}{2}
+	\raggedcolumns
+
+	\textbf{PROFESOR:}\\
+	\profesorNombre\\[1.2cm]
+
+	\textbf{AYUDANTES DE TEORÍA:}\\
+	\ayudanteTeoriaUno\\
+	\ayudanteTeoriaDos\\[1.2cm]
+
+	\textbf{AYUDANTES DE LABORATORIO:}\\
+	\ayudanteLabUno\\
+	\ayudanteLabDos\\[1.2cm]
+
+	\columnbreak
+
+	\textbf{EQUIPO:}\\
+	\equipoNombre\\[1.2cm]
+
+	\textbf{INTEGRANTES DEL EQUIPO:}\\
+	\integranteUno\\
+	\integranteDos\\
+	\integranteTres\\
+	\integranteCuatro
+
+\end{multicols}
+
+\vspace{1cm}
+
+\section*{1. Preguntas de repaso}
+\input{Respuesta/1}
+
+\section*{2. Reglas no válidas}
+\input{Respuesta/2}
+
+\newpage
+\section*{3. Relación Pedido}
+\input{Respuesta/3}
+
+\newpage
+\section*{4. Citas dentales}
+\input{Respuesta/4}
+
+\newpage
+\section*{5. Cerraduras y llaves candidatas}
+\input{Respuesta/5}
+
+\newpage
+\section*{6. Formulario de medicación}
+\input{Respuesta/6}
+
+\newpage
+\section*{7. Normalización a BCNF}
+\input{Respuesta/7}
+
+\newpage
+\section*{8. Normalización a 3NF}
+\input{Respuesta/8}
+
+\newpage
+\section*{9. Normalización a 4NF}
+\input{Respuesta/9}
+
+\newpage
+\section*{10. Relación del hospital}
+\input{Respuesta/10}
+
+\end{document}

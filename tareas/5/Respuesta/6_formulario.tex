@@ -1,0 +1,30 @@
+\begin{tcolorbox}[
+	colback=blue!3!white,
+	colframe=blue!35!black,
+	boxrule=0.5pt,
+	arc=2pt,
+	left=4pt, right=4pt, top=4pt, bottom=4pt,
+	title={\textbf{Wellmeadows Hospital --- Patient Medication Form}},
+	breakable
+]
+	\small
+	\begin{tabularx}{\linewidth}{@{}l X l X@{}}
+		\textbf{Patient Number:} & P10034 & \textbf{Ward Number:} & Ward 11 \\
+		\textbf{Full Name:} & Robert MacDonald & \textbf{Ward Name:} & Orthopaedic \\
+		\textbf{Bed Number:} & 84 & & \\
+	\end{tabularx}
+
+	\vspace{0.3cm}
+	\renewcommand{\arraystretch}{1.15}
+	\begin{tabularx}{\linewidth}{@{}l l l l l l l l@{}}
+		\toprule
+		\textbf{Drug} & \textbf{Name} & \textbf{Description} & \textbf{Dosage} &
+		\textbf{Method} & \textbf{Units} & \textbf{Start} & \textbf{Finish} \\
+		\textbf{Number} & & & & \textbf{of Admin} & \textbf{per Day} & \textbf{Date} & \textbf{Date} \\
+		\midrule
+		10223 & Morphine     & Pain Killer & 10mg/ml  & Oral & 50 & 24/03/13 & 24/04/14 \\
+		10334 & Tetracycline & Antibiotic  & 0.5mg/ml & IV   & 10 & 24/03/13 & 17/04/13 \\
+		10223 & Morphine     & Pain Killer & 10mg/ml  & Oral & 10 & 25/04/14 & 02/05/15 \\
+		\bottomrule
+	\end{tabularx}
+\end{tcolorbox}
