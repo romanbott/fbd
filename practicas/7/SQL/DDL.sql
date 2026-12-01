@@ -377,14 +377,117 @@ ALTER TABLE Certificacion_Tecnico ALTER COLUMN certificacion SET NOT NULL;
 
 -- Modificacion para borrado logico
 ALTER TABLE Cliente ADD COLUMN Estatus varchar(20) DEFAULT 'Activo' NOT NULL;
-ALTER TABLE Tarjeta ADD COLUMN Estatus varchar(20) DEFAULT 'Activo' NOT NULL;
-ALTER TABLE Sucursal ADD COLUMN Estatus varchar(20) DEFAULT 'Activo' NOT NULL;
+ALTER TABLE Tarjeta ADD COLUMN Estatus varchar(20) DEFAULT 'Activa' NOT NULL;
+ALTER TABLE Sucursal ADD COLUMN Estatus varchar(20) DEFAULT 'Activa' NOT NULL;
 ALTER TABLE Juego ADD COLUMN Estatus varchar(20) DEFAULT 'Activo' NOT NULL;
 ALTER TABLE Premio ADD COLUMN Estatus varchar(20) DEFAULT 'Activo' NOT NULL;
 ALTER TABLE Cajero ADD COLUMN Estatus varchar(20) DEFAULT 'Activo' NOT NULL;
 ALTER TABLE Gerente ADD COLUMN Estatus varchar(20) DEFAULT 'Activo' NOT NULL;
 ALTER TABLE EncargadoDePremio ADD COLUMN Estatus varchar(20) DEFAULT 'Activo' NOT NULL;
 ALTER TABLE Tecnico ADD COLUMN Estatus varchar(20) DEFAULT 'Activo' NOT NULL;
+
+-- Restricciones de dominio
+
+-- Cliente
+ALTER TABLE Cliente ADD CONSTRAINT ck_cliente_nombre CHECK (Nombre <> '');
+ALTER TABLE Cliente ADD CONSTRAINT ck_cliente_paterno CHECK (Paterno <> '');
+ALTER TABLE Cliente ADD CONSTRAINT ck_cliente_sexo CHECK (Sexo IN ('Male', 'Female'));
+ALTER TABLE Cliente ADD CONSTRAINT ck_cliente_estatus CHECK (Estatus IN ('Activo', 'Inactivo', 'Bloqueado'));
+
+-- Telefonos y correos de clientes
+ALTER TABLE Telefono_Cliente ADD CONSTRAINT ck_telefono_cliente CHECK (telefono <> '');
+ALTER TABLE Correo_Cliente ADD CONSTRAINT ck_correo_cliente CHECK (correo <> '');
+
+-- Tarjeta
+ALTER TABLE Tarjeta ADD CONSTRAINT ck_tarjeta_saldo CHECK (Saldo >= 0);
+ALTER TABLE Tarjeta ADD CONSTRAINT ck_tarjeta_estatus CHECK (Estatus IN ('Activa', 'Bloqueada', 'Cancelada'));
+
+-- Recarga
+ALTER TABLE Recarga ADD CONSTRAINT ck_recarga_monto CHECK (MontoAbonar > 0);
+ALTER TABLE Recarga ADD CONSTRAINT ck_recarga_metodo CHECK (
+    MetodoPago IN ('Efectivo', 'Tarjeta Debito', 'Tarjeta Credito', 'Transferencia')
+);
+
+-- Sucursal
+ALTER TABLE Sucursal ADD CONSTRAINT ck_sucursal_campos CHECK (
+    Nombre <> '' AND Horario <> '' AND Telefono <> ''
+    AND Calle <> '' AND NumExterior <> '' AND NumInterior <> ''
+    AND Colonia <> '' AND Estado <> ''
+);
+ALTER TABLE Sucursal ADD CONSTRAINT ck_sucursal_estatus CHECK (Estatus IN ('Activa', 'Inactiva', 'Cerrada'));
+
+-- Maquina
+ALTER TABLE Maquina ADD CONSTRAINT ck_maquina_estado CHECK (Estado IN ('Activa', 'Mantenimiento', 'Baja'));
+
+-- Juego
+ALTER TABLE Juego ADD CONSTRAINT ck_juego_nombre CHECK (Nombre <> '');
+ALTER TABLE Juego ADD CONSTRAINT ck_juego_tipo CHECK (Tipo IN ('destreza', 'velocidad', 'disparos', 'ritmo'));
+ALTER TABLE Juego ADD CONSTRAINT ck_juego_costo CHECK (Costo > 0);
+ALTER TABLE Juego ADD CONSTRAINT ck_juego_estatus CHECK (Estatus IN ('Activo', 'Descontinuado', 'Archivado'));
+
+-- Partida
+ALTER TABLE Partida ADD CONSTRAINT ck_partida_puntaje CHECK (Puntaje >= 0 AND PuntosGanados >= 0);
+
+-- Canje
+ALTER TABLE Canje ADD CONSTRAINT ck_canje_puntos CHECK (PuntosUtilizados > 0);
+ALTER TABLE Canje ADD CONSTRAINT ck_canje_cantidad CHECK (CantidadPremiosObtenidos BETWEEN 1 AND 5);
+
+-- Premio
+ALTER TABLE Premio ADD CONSTRAINT ck_premio_puntos CHECK (PuntosNecesarios >= 0 AND ValorAprox >= 0);
+ALTER TABLE Premio ADD CONSTRAINT ck_premio_rango CHECK (RangoEdad IN ('3-12 Infantil', '3-17 Juvenil', '18+ Adulto'));
+ALTER TABLE Premio ADD CONSTRAINT ck_premio_categoria CHECK (Categoria IN ('Bajo', 'Medio', 'Grande'));
+ALTER TABLE Premio ADD CONSTRAINT ck_premio_nombre CHECK (Nombre <> '');
+ALTER TABLE Premio ADD CONSTRAINT ck_premio_estatus CHECK (Estatus IN ('Activo', 'Descontinuado', 'Archivado'));
+
+-- Inventario
+ALTER TABLE Inventario ADD CONSTRAINT ck_inventario_cantidad CHECK (CantidadDisponible >= 0);
+
+-- Mantenimiento
+ALTER TABLE Mantenimiento ADD CONSTRAINT ck_mantenimiento_campos CHECK (
+    Tipo <> '' AND DescripcionProblema <> ''
+);
+
+-- Empleados
+ALTER TABLE Cajero ADD CONSTRAINT ck_cajero_campos CHECK (
+    rfc <> '' AND CURP <> '' AND Nombre <> ''
+    AND Paterno <> '' AND HorarioTrabajo <> ''
+);
+ALTER TABLE Cajero ADD CONSTRAINT ck_cajero_salario CHECK (Salario > 0);
+ALTER TABLE Cajero ADD CONSTRAINT ck_cajero_estatus CHECK (Estatus IN ('Activo', 'Inactivo', 'Baja'));
+
+ALTER TABLE Gerente ADD CONSTRAINT ck_gerente_campos CHECK (
+    rfc <> '' AND CURP <> '' AND Nombre <> ''
+    AND Paterno <> '' AND CedulaProfesional <> ''
+);
+ALTER TABLE Gerente ADD CONSTRAINT ck_gerente_salario CHECK (Salario > 0);
+ALTER TABLE Gerente ADD CONSTRAINT ck_gerente_estatus CHECK (Estatus IN ('Activo', 'Inactivo', 'Baja'));
+
+ALTER TABLE EncargadoDePremio ADD CONSTRAINT ck_encargado_campos CHECK (
+    rfc <> '' AND CURP <> '' AND Nombre <> ''
+    AND Paterno <> '' AND HorarioTrabajo <> ''
+);
+ALTER TABLE EncargadoDePremio ADD CONSTRAINT ck_encargado_salario CHECK (Salario > 0);
+ALTER TABLE EncargadoDePremio ADD CONSTRAINT ck_encargado_estatus CHECK (Estatus IN ('Activo', 'Inactivo', 'Baja'));
+
+ALTER TABLE Tecnico ADD CONSTRAINT ck_tecnico_campos CHECK (
+    rfc <> '' AND CURP <> '' AND Nombre <> ''
+    AND Paterno <> '' AND AreaEspecialidad <> ''
+);
+ALTER TABLE Tecnico ADD CONSTRAINT ck_tecnico_salario CHECK (Salario > 0);
+ALTER TABLE Tecnico ADD CONSTRAINT ck_tecnico_estatus CHECK (Estatus IN ('Activo', 'Inactivo', 'Baja'));
+
+-- Contactos de empleados
+ALTER TABLE CajeroTelefono ADD CONSTRAINT ck_cajerotelefono CHECK (telefono <> '');
+ALTER TABLE CajeroCorreo ADD CONSTRAINT ck_cajerocorreo CHECK (correo <> '');
+ALTER TABLE GerenteTelefono ADD CONSTRAINT ck_gerentetelefono CHECK (telefono <> '');
+ALTER TABLE GerenteCorreo ADD CONSTRAINT ck_gerentecorreo CHECK (correo <> '');
+ALTER TABLE EncargadoDePremioTelefono ADD CONSTRAINT ck_encargadotelefono CHECK (telefono <> '');
+ALTER TABLE EncargadoDePremioCorreo ADD CONSTRAINT ck_encargadocorreo CHECK (correo <> '');
+ALTER TABLE TecnicoTelefono ADD CONSTRAINT ck_tecnicotelefono CHECK (telefono <> '');
+ALTER TABLE TecnicoCorreo ADD CONSTRAINT ck_tecnicocorreo CHECK (correo <> '');
+
+-- Certificacion
+ALTER TABLE Certificacion_Tecnico ADD CONSTRAINT ck_certificacion CHECK (certificacion <> '');
 
 -- Restricciones referenciales con politica de mantenimiento
 
