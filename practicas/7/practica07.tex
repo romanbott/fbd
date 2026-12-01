@@ -155,125 +155,206 @@
 
 \subsection*{Reporte}
 
-La herramienta utilizada fue \textbf{Mackaroo}. Primero se decidió poblar las tablas: \textit{Cliente}, \textit{Canje}, \textit{Gerente}, \textit{Premio} y \textit{Recarga} para poder cumplir con las consultas solicitadas. También \textit{Sucursal} (pues tiene una relación $1:1$ con \textit{Gerente}), \textit{Tarjeta} (pues \textit{Recarga} tiene su llave primaria como llave foránea con restricción NOT NULL), \textit{Cajero} (pues \textit{Tarjeta} tiene su llave primaria como atributo NOT NULL), \textit{EncargadoDePremio} (pues \textit{Canje} tiene su llave primaria como atributo NOT NULL) y \textit{Correo\_Cliente} para cumplir con la solicitud de una poblar una tabla con llave compuesta.
+La herramienta utilizada fue \textbf{Mockaroo}. Primero se decidió poblar las tablas: \code{Cliente}, \code{Canje}, \code{Gerente}, \code{Premio} y \code{Recarga} para poder cumplir con las consultas solicitadas. También \code{Sucursal} (pues tiene una relación $1:1$ con \code{Gerente}), \code{Tarjeta} (pues \code{Recarga} tiene su llave primaria como llave foránea con restricción NOT NULL), \code{Cajero} (pues \code{Tarjeta} tiene su llave primaria como atributo NOT NULL), \code{EncargadoDePremio} (pues \code{Canje} tiene su llave primaria como atributo NOT NULL) y \code{Correo_Cliente} para cumplir con la solicitud de una poblar una tabla con llave compuesta.
 
 \begin{itemize}
-    \item Primero, para todas las llaves primarias (excepto las tablas \textit{Cajero}, \textit{Gerente} y \textit{EncargadoDePremio} cuya llave primaria es \textit{rfc}) de las tablas pobladas, se pusieron el número de filas (\textit{Row Number}) para más facilidad.
+	\item Primero, para todas las llaves primarias (excepto las tablas \code{Cajero}, \code{Gerente} y \code{EncargadoDePremio} cuya llave primaria es \code{rfc}) de las tablas pobladas, se pusieron el número de filas (\code{Row Number}) para más facilidad.
 
-    \item  Para todas las fechas solicitadas se considero el formato \textit{'YYYY-MM-DD'} y se usó una formula para dar una fecha aleatoria, la cual varia según la fecha solicitada (nacimiento o contratación).
+	\item  Para todas las fechas solicitadas se considero el formato \code{'YYYY-MM-DD'} y se usó una formula para dar una fecha aleatoria, la cual varia según la fecha solicitada (nacimiento o contratación).
 
-    \item Para nombres de personas físicas se uso la opción \textit{First Name} para su \textit{Nombre} y la opción \textit{Last Name} para sus apellidos (\textit{Paterno, Materno}).
+	\item Para nombres de personas físicas se uso la opción \code{First Name} para su \code{Nombre} y la opción \code{Last Name} para su apellidos \code{Paterno}.
 
-    \item Para las llaves en las que se uso \textit{Row Number}, en la tabla donde son llaves foraneas también se usó \textit{Row Number} para evitar problemas con las relaciones $1:1$ como \textit{Tarjeta} con \textit{Cliente} y \textit{Gerente} con \textit{Sucursal}. Excepto en la población de la tabla \textit{Recarga} y \textit{Canje}, pues no tiene una relación $1:1$, entonces se pudo utilizar una fomrula con \textit{random(1,150)}.
+	\item Para las llaves en las que se uso \code{Row Number}, en la tabla donde son llaves foraneas también se usó \code{Row Number} para evitar problemas con las relaciones $1:1$ como \code{Tarjeta} con \code{Cliente} y \code{Gerente} con \code{Sucursal}. Excepto en la población de la tabla \code{Recarga} y \code{Canje}, pues no tiene una relación $1:1$, entonces se pudo utilizar una fomrula con \code{random(1,150)}.
 \end{itemize}
 
 \subsection*{Cliente:} 150 Registros por solicitud de la practica.
 
 \begin{itemize}
-    \item Para \textit{Nombre} se usó la opción \textit{First Name}
-    \item Para \textit{Paterno} se usó la opción \textit{Last Name}
-    \item Para \textit{Sexo} se usó la opción \textit{Gender Binary} la cual solo pone una opción aleatoria entre \textit{Male} y \textit{Female}
+	\item Para \code{Nombre} se usó la opción \code{First Name}
+	\item Para \code{Paterno} se usó la opción \code{Last Name}
+	\item Para \code{Sexo} se usó la opción \code{Gender Binary} la cual solo pone una opción aleatoria entre \code{Male} y \code{Female}
 \end{itemize}
 
-\subsection*{Correo\_Cliente:} 150 Registros para cada cliente.
+\subsection*{Correo\_Cliente:} 150 Registros en total, uno por cliente.
 \begin{itemize}
-    \item Para \textit{idCliente} solo se usó de nuevo \textit{Row Number} como en la tabla \textit{Cliente}
+	\item Para \code{idCliente} solo se usó de nuevo \code{Row Number} como en la tabla \code{Cliente}
 
-    \item Para \textit{Correo} se uso una formula que crea un correo con \textit{idCliente} para evitar que dos clientes aparezcan con el mismo correo y con un número aleatorio.
+	\item Para \code{Correo} se uso una formula que crea un correo con \code{idCliente} para evitar que dos clientes aparezcan con el mismo correo y con un número aleatorio.
 \end{itemize}
 
 \subsection*{Premio:} 150 Registros por solicitud de la practica.
 \begin{itemize}
-    \item Para \textit{PuntosNecesarios} se uso la opción \textit{Number} con un mínimo de $20$ y un máximo de $20000$ (pues en el Caso de Uso hay premios de más de $10000$ puntos) puntos con $0$ décimales. 
+	\item Para \code{PuntosNecesarios} se uso la opción \code{Number} con un mínimo de $20$ y un máximo de $20000$ (pues en el Caso de Uso hay premios de más de $10000$ puntos) puntos con $0$ décimales.
 
-    \item Para \textit{ValorAprox} se usó también \textit{Number} pero con un mínimo de $20$, un máximo de $1000$ y con $2$ décimales.
+	\item Para \code{ValorAprox} se usó también \code{Number} pero con un mínimo de $20$, un máximo de $1000$ y con $2$ décimales.
 
-    \item Para el rango de edad se usó una \textit{Custom List}, la cual tiene los 3 rangos que vienen en el Caso de Uso (Infantil, Juvenil y Adulto).
+	\item Para el rango de edad se usó una \code{Custom List}, la cual tiene los 3 rangos que vienen en el Caso de Uso (Infantil, Juvenil y Adulto).
 
-    \item Para \textit{Categoria} se usó una \textit{Formula} la cual tiene if-else para decidir cual es la categoria del premio.
+	\item Para \code{Categoria} se usó una \code{Formula} la cual tiene if-else para decidir cual es la categoria del premio.
 
-    \item Para \textit{Nombre} se usó una formula la cual tiene "Premio" + un número aleatorio entre $1$ y $999999$.
+	\item Para \code{Nombre} se usó una formula la cual tiene "Premio" + un número aleatorio entre $1$ y $999999$.
 \end{itemize}
 
-\subsection*{Sucursal:} 150 Registros por relación $1:1$ con \textit{Gerente}
+\subsection*{Sucursal:} 150 Registros por relación $1:1$ con \code{Gerente}
 \begin{itemize}
-    \item Para \textit{Colonia} se usó una \textit{Formula} la cual elegía una opción de la lista dada aleatoriamente: \textit{['Lindavista', 'Del Valle', 'Narvarte', 'Roma Norte', 'Condesa', 'Coyoacan', 'Satelite', 'Polanco', 'Santa Fe', 'Coapa'][random(0, 9)]}
+	\item Para \code{Colonia} se usó una \code{Formula} la cual elegía una opción de la lista dada aleatoriamente:
+	      \begin{codeblock}
+		      ['Lindavista', 'Del Valle', 'Narvarte', 'Roma Norte', 'Condesa', 'Coyoacan', 'Satelite', 'Polanco', 'Santa Fe', 'Coapa'][random(0, 9)]
+	      \end{codeblock}
 
-    \item Para \textit{Estado} se usó la siguiente formula \textit{concat(["Ciudad de Mexico", "Estado de Mexico", "Jalisco", "Nuevo Leon", "Puebla", "Queretaro"][random(0, 5)])}
 
-    \item Para el \textit{Nombre} se usó una formula que combina \textit{"PuellaGame + nombre de la Colonia"}
+	\item Para \code{Estado} se usó la siguiente formula
+	      \begin{codeblock}
+		      concat(["Ciudad de Mexico", "Estado de Mexico", "Jalisco", "Nuevo Leon", "Puebla", "Queretaro"][random(0, 5)])
+	      \end{codeblock}
 
-    \item Para el \textit{Horario} se usó una formula con: \textit{['10:00 - 22:00', '09:00 - 21:00', '11:00 - 23:00'][random(0, 2)]}
 
-    \item Para \textit{Telefono} se usó una formula con concat("55", random(10000000, 99999999))
+	\item Para el \code{Nombre} se usó una formula que combina \textit{"PuellaGame + nombre de la Colonia"}
 
-    \item Para \textit{Calle} se usó la opción \textit{Street Name}
+	\item Para el \code{Horario} se usó una formula con:
+	      \begin{codeblock}
+		      ['10:00 - 22:00', '09:00 - 21:00', '11:00 - 23:00'][random(0, 2)]
+	      \end{codeblock}
 
-    \item Para \textit{NumExterior} se uso una formula con \textit{concat(random(1, 2500))}
 
-    \item Para \textit{NumInterioir} se uso una formula con \textit{if random(1, 10) <= 5 then "N/A" else concat("Local ", random(1, 50)) end}
+	\item Para \code{Telefono} se usó una formula con \code{concat("55", random(10000000, 99999999))}
+
+	\item Para \code{Calle} se usó la opción \code{Street Name}
+
+	\item Para \code{NumExterior} se uso una formula con \code{concat(random(1, 2500))}
+
+	\item Para \code{NumInterioir} se uso una formula con
+	      \begin{codeblock}
+		      if random(1, 10) <= 5 then "N/A" else concat("Local ", random(1, 50)) end
+	      \end{codeblock}
+
 \end{itemize}
 
 \subsection*{Gerente:} 150 Registros por peticicón de la practica.
 \begin{itemize}
-    \item Para \textit{FechaNacimiento} se usó la siguiente formula: \textit{if field("idSucursal") <= 10 then date(concat("11/", random(1, 28), "/", random(1975, 1998))) else date(concat(random(1, 12), "/", random(1, 28), "/", random(1975, 1998))) end} para poder cumplir con los $5$ registros que nacieron en el mes de noviembre.
+	\item Para \code{FechaNacimiento} se usó la siguiente formula:
+	      \begin{codeblock}
+		      if field("idSucursal") <= 10 then date(concat("11/", random(1, 28), "/", random(1975, 1998))) else date(concat(random(1, 12), "/", random(1, 28), "/", random(1975, 1998))) end
+	      \end{codeblock}
+	      para poder cumplir con que hubieran al menos $5$ registros que nacieron en el mes de noviembre.
 
-    \item Para \textit{rfc} se uso la siguiente formula: \textit{concat(upper(field("Paterno")[0,2]), upper(field("Materno")[0,1]), upper(field("Nombre")[0,1]), year(field("FechaNacimiento")).to_s[2,2], month(field("FechaNacimiento"), true), day(field("FechaNacimiento"), true), pad(field("idSucursal"), 3, "0", "left"))} para seguir el formato de un $rfc$.
+	\item Para \code{rfc} se uso la siguiente formula:
+	      \begin{codeblock}
+		      concat(upper(field("Paterno")[0,2]), upper(field("Materno")[0,1]), upper(field("Nombre")[0,1]), year(field("FechaNacimiento")).to_s[2,2], month(field("FechaNacimiento"), true), day(field("FechaNacimiento"), true), pad(field("idSucursal"), 3, "0", "left"))
+	      \end{codeblock}
+	      para seguir el formato de un \code{rfc}.
 
-    \item El \textit{CURP} se uso la siguiente formula: \textit{concat(field("rfc")[0,10], "HDFRR", pad(field("idSucursal"), 3, "0", "left"))}
+	\item El \code{CURP} se uso la siguiente formula:
+	      \begin{codeblock}
+		      concat(field("rfc")[0,10], "HDFRR", pad(field("idSucursal"), 3, "0", "left"))
+	      \end{codeblock}
 
-    \item Para el \textit{Salario} se uso la opción \textit{Number} con 2 décimales
 
-    \item Para la \textit{CedulaProfesional} se uso la siguiente formula: \textit{concat("10", pad(field("idSucursal"), 6, "0", "left"))}
+	\item Para el \code{Salario} se uso la opción \code{Number} con 2 décimales
+
+	\item Para la \code{CedulaProfesional} se uso la siguiente formula:
+	      \begin{codeblock}
+		      concat("10", pad(field("idSucursal"), 6, "0", "left"))
+	      \end{codeblock}
 \end{itemize}
 
-\subsection*{EncargadoDePremio:} 1 Registros pues uno solo puede realizar varios canjes.
+\subsection*{EncargadoDePremio:} 1 Registro pues uno solo puede realizar varios canjes.
 \begin{itemize}
-    \item Para \textit{rfc} se uso la siguiente formula: \textit{concat(upper(field("Paterno")[0,2]), upper(field("Materno")[0,1]), upper(field("Nombre")[0,1]), year(field("FechaNacimiento")).to\_s[2,2], month(field("FechaNacimiento"), true), day(field("FechaNacimiento"), true), pad(\_\_num, 3, "0", "left"))[0, 13]}
+	\item Para \code{rfc} se uso la siguiente formula:
+	      \begin{codeblock}
+		      concat(upper(field("Paterno")[0,2]), upper(field("Materno")[0,1]), upper(field("Nombre")[0,1]), year(field("FechaNacimiento")).to_s[2,2], month(field("FechaNacimiento"), true), day(field("FechaNacimiento"), true), pad(__num, 3, "0", "left"))[0, 13]
+	      \end{codeblock}
 
-    \item Para \textit{CURP} se uso la siguiente formula: \textit{concat(field("rfc")[0,10], "HDFEP", pad(\_\_num, 3, "0", "left"))}
 
-    \item Para el \textit{Salario} se usó la opción \textit{Number} con $2$ décimales
+	\item Para \code{CURP} se uso la siguiente formula:
+	      \begin{codeblock}
+		      concat(field("rfc")[0,10], "HDFEP", pad(__num, 3, "0", "left"))
+	      \end{codeblock}
 
-    \item Para el \textit{HorarioTrabajo} se uso la siguiente formula: \textit{["09:00 - 17:00", "13:00 - 21:00", "10:00 - 18:00", "14:00 - 22:00"][random(0, 3)]}
+
+	\item Para el \code{Salario} se usó la opción \code{Number} con $2$ décimales
+
+	\item Para el \code{HorarioTrabajo} se uso la siguiente formula:
+	      \begin{codeblock}
+		      ["09:00 - 17:00", "13:00 - 21:00", "10:00 - 18:00", "14:00 - 22:00"][random(0, 3)]
+	      \end{codeblock}
+
 \end{itemize}
 
-\subsection*{Cajero:} 1 Registros pues un solo cajero puede emitir varias tarjetas y procesar varias recargas.
+\subsection*{Cajero:} 1 Registro pues un solo cajero puede emitir varias tarjetas y procesar varias recargas.
 \begin{itemize}
-    \item Para \textit{Cajero} se siguio lo mismo que con \textit{EncargadoDePremio}, pero en su CURP se cambio el sufijo a \textit{HDFC}
+	\item Para \code{Cajero} se siguio lo mismo que con \code{EncargadoDePremio}, pero en su CURP se cambio el sufijo a \code{HDFC}
 \end{itemize}
 
-\subsection*{Tarjeta:} 150 Registros por relación $1:1$ con \textit{Cliente}
+\subsection*{Tarjeta:} 150 Registros por relación $1:1$ con \code{Cliente}
 \begin{itemize}
-    \item Para \textit{rfc\_cajero} se uso el \textit{rfc} del único cajero registrado.
+	\item Para \code{rfc_cajero} se uso el \code{rfc} del único cajero registrado.
 
-    \item Para \textit{Saldo} se uso la opción \textit{Number} con un mínimo de $0$, un máximo de $5000$ y con $2$ decimales.
+	\item Para \code{Saldo} se uso la opción \code{Number} con un mínimo de $0$, un máximo de $5000$ y con $2$ decimales.
 \end{itemize}
 
 \subsection*{Recarga:} 150 Registros
 \begin{itemize}
-    \item Para \textit{rfc\_cajero} se usó el \textit{rfc} del único cajero registrado. 
+	\item Para \code{rfc_cajero} se usó el \code{rfc} del único cajero registrado.
 
-    \item Para la \textit{hora} se uso la formula: \textit{concat(pad(random(9, 21), 2, "0", "left"), ":", pad(random(0, 59), 2, "0", "left"), ":00")} para obtener formato de hora \textit{'HH:MM:SS'}
+	\item Para la \code{hora} se uso la formula:
+	      \begin{codeblock}
+		      concat(pad(random(9, 21), 2, "0", "left"), ":", pad(random(0, 59), 2, "0", "left"), ":00")
+	      \end{codeblock}
+	      para obtener formato de hora \code{'HH:MM:SS'}
 
-    \item Para \textit{MontoAbonar} se uso la opción \textit{Number} con un mínimo de $20$, un máximo de $2000$ y con $0$ decimales
+	\item Para \code{MontoAbonar} se uso la opción \code{Number} con un mínimo de $20$, un máximo de $2000$ y con $0$ decimales
 
-    \item Para \textit{MetodoPago} se uso la formula: \textit{["Efectivo", "Tarjeta Debito", "Tarjeta Credito", "Transferencia"][random(0, 3)]}
-    
+	\item Para \code{MetodoPago} se uso la formula:
+	      \begin{codeblock}
+		      ["Efectivo", "Tarjeta Debito", "Tarjeta Credito", "Transferencia"][random(0, 3)]
+	      \end{codeblock}
+
+
 \end{itemize}
 
 \subsection*{Canje:} 150 Registros
 \begin{itemize}
-    \item Para \textit{rfc\_EncargadoDePremio} se uso el \textit{rfc} del único encargado que se registro
+	\item Para \code{rfc_EncargadoDePremio} se uso el \code{rfc} del único encargado que se registro
 
-    \item Para la \textit{hora} se uso la formula \textit{concat(pad(random(9, 21), 2, "0", "left"), ":", pad(random(0, 59), 2, "0", "left"), ":00")}
+	\item Para la \code{hora} se uso la formula
+	      \begin{codeblock}
+		      concat(pad(random(9, 21), 2, "0", "left"), ":", pad(random(0, 59), 2, "0", "left"), ":00")
+	      \end{codeblock}
 
-    \item Para \textit{PuntosUtilizados} se uso la opción \textit{Number} con un mínimo de $20$, un máximo de $20000$ (pues ese es el precio máximo de un premio) y con $0$ decimales
 
-    \item Para \textit{CantidadPremiosObtenidos} se uso la opción \textit{Number} con un mínimo de $1$, un máximo de $5$ y $0$ decimales.
+	\item Para \code{PuntosUtilizados} se uso la opción \code{Number} con un mínimo de $20$, un máximo de $20000$ (pues ese es el precio máximo de un premio) y con $0$ decimales
+
+	\item Para \code{CantidadPremiosObtenidos} se uso la opción \code{Number} con un mínimo de $1$, un máximo de $5$ y $0$ decimales.
 \end{itemize}
 
 \printbibliography
+
+\clearpage
+\pdfpagewidth=35cm
+\pdfpageheight=33cm
+\setlength{\textwidth}{34cm}
+\setlength{\hsize}{34cm}
+\setlength{\oddsidemargin}{\dimexpr(\pdfpagewidth-\textwidth)/2 - 1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\textheight}{32cm}
+\setlength{\vsize}{32cm}
+\setlength{\headheight}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\topmargin}{\dimexpr(\pdfpageheight-\textheight)/2 - 1in\relax}
+\thispagestyle{empty}
+\vspace*{0.2cm}
+\begin{center}
+	{\large\bfseries Apéndice. Modelo relacional}\\[0.3cm]
+	\includegraphics[width=\textwidth,height=0.90\textheight,keepaspectratio]{figuras/RelacionalDoblesComillas.pdf}\\[0.3cm]
+	\begin{minipage}{0.9\textwidth}
+		\small Se agregaron las columnas \code{Estatus: varchar(20)} a \code{Cliente}, \code{Tarjeta}, \code{Sucursal}, \code{Juego}, \code{Premio}, \code{Cajero}, \code{Gerente}, \code{EncargadoDePremio} y \code{Tecnico}. El resto del modelo no cambió.
+	\end{minipage}
+\end{center}
+\clearpage
+\restoregeometry
+\pdfpagewidth=\paperwidth
+\pdfpageheight=\paperheight
 
 \end{document}
 
