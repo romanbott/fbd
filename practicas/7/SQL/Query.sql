@@ -1,5 +1,5 @@
 -- Clientes cuyo nombre empiece con la letra R
-SELECT from cliente WHERE nombre LIKE 'R%';
+SELECT * from cliente WHERE nombre LIKE 'R%';
 
 -- Canjes que se hayan realizado después del 1 de octubre del 2026 pero antes
 -- del 3 de noviembre del 2026
