@@ -11,10 +11,55 @@
 \]
 
 \paragraph{Llave candidata.}
-\textit{Pendiente para cada esquema.}
+\paragraph{Esquema 7.1.}
+$AB$ por dependencias $AB \to C,\; AB \to F,\; A \to D,\; A \to E,\; B \to G$
+
+\paragraph{Esquema 7.a.}
+$CF$ por dependencias $CF \to B,\; BC \to AD,\; D \to E$.
 
 \paragraph{Violaciones a BCNF.}
-\textit{Pendiente para cada esquema.}
+\paragraph{Esquema 7.1.}\mbox{}\par
+\noindent$A \to DE,\; B \to G$\\
+$\set{A}^+ = \set{A,D,E}$\\
+$\set{B}^+ = \set{B,G}$
+
+\paragraph{Esquema 7.a.}\mbox{}\par
+\noindent$AB \to C,\; BC \to AD,\; D \to E$\\
+$\set{AB}^+ = \set{A,B,C,D,E}$\\
+$\set{BC}^+ = \set{A,B,C,D,E}$\\
+$\set{D}^+ = \set{D,E}$
 
 \paragraph{Descomposición en BCNF.}
-\textit{Pendiente: relaciones resultantes con sus dependencias funcionales.}
+\paragraph{Esquema 7.1.}\mbox{}\par
+
+\noindent Dividimos $R$ en dos relaciones de acuerdo a la violación $A \to DE$\\
+$S(A, D, E)$ con $A \to DE$, $A$ es llave\\
+$T(A, B, C, F, G)$ con $B \to G$, $B$ no es llave, pues $\set{B}^+ = \set{B,G}$ por lo tanto es una violación\\
+
+\noindent Descomponemos $T$ en dos relaciones\\
+$U(B,G)$ con $B \to G$, $B$ es llave\\
+$V(A,B,C,F)$ con $AB \to CF$, $AB$ es llave\\
+\noindent Ambas relaciones están en BCNF\\
+
+\noindent Relaciones finales:\\
+$S(A, D, E)$ con $A \to DE$, $A$ es llave\\
+$U(B,G)$ con $B \to G$, $B$ es llave\\
+$V(A,B,C,F)$ con $AB \to CF$, $AB$ es llave\\
+
+\paragraph{Esquema 7.a.}\mbox{}\par
+
+\noindent Dividimos $R$ en dos relaciones de acuerdo a la violación $D \to E$\\
+$S(D,E)$ con $D\to E$, $D$ es llave\\
+$T(A,B,C,D,F)$ tenemos dos violaciones, $AB \to C$ y $BC \to AD$, con $\set{AB}^+ = \set{A,B,C,D}$ y $\set{BC}^+ = \set{A,B,C,D}$ porque no contienen $F$.\\
+
+\noindent Dividimos $T$ en dos relaciones de acuerdo a la violación $BC \to AD$\\
+$U(A,B,C,D)$ con $AB \to C$ y $BC \to AD$, $AB$ y $BC$ son llaves\\
+$V(B,C,F)$ con $CF \to B$, $CF$ es llave\\
+\noindent Ambas relaciones están en BCNF\\
+
+\noindent Relaciones finales:\\
+$S(D,E)$ con $D\to E$, $D$ es llave\\
+$U(A,B,C,D)$ con $AB \to C$ y $BC \to AD$, $AB$ y $BC$ son llaves\\
+$V(B,C,F)$ con $CF \to B$, $CF$ es llave\\
+
+\noindent Ambas descomposiciones son sin pérdida y preservan todas las dependencias funcionales.
