@@ -1,8 +1,11 @@
 \paragraph{a. Si $\fd{A}{B}$, ¿se cumple $\fd{B}{A}$?}
-\textit{Contraejemplo pendiente.}
+
+No necesariamente. Sabemos que la dependencia funcional no es simétrica y podemos tomar como ejemplo el CURP ($CURP$) y los nombres propios ($NP$) donde se cumple la dependencia $\fd{CURP}{NP}$. Con el CURP de alguien se puede determinar su nombre completo de forma única mientras que sabiendo el nombre de una persona no se puede determinar su CURP, ya que existen muchas personas con nombres idénticos mientras que el CURP es único. Por lo tanto no se cumple $\fd{NP}{CURP}$.
 
 \paragraph{b. Si $\fd{AB}{C}$, ¿se cumplen $\fd{A}{C}$ y $\fd{B}{C}$?}
-\textit{Contraejemplo pendiente.}
+
+No necesariamente. Esto es similar a la regla de descomposición de Armstrong (donde $\fd{X}{YZ} \Rightarrow \fd{X}{Y}$ y $\fd{X}{Z}$), pero podemos ver que no aplica para el lado izquierdo de la DF. Tomemos como ejemplo un alumno de Ciencias con su número de cuenta ($CTA$) y una clave de grupo dentro de un semestre ($GRP$). Con estos dos atributos podemos determinar su calificación en la materia ($CAL$), generando la DF $\fd{CTA, GRP}{CAL}$. Por otro lado, sabiendo nada más el número de cuenta no podemos determinar una sola calificación porque un alumno puede meter múltiples materias, y sabiendo la clave del grupo tampoco ya que los grupos siempre tienen más de un alumno, por lo tanto no se cumple $\fd{CTA}{CAL}$ ni $\fd{GRP}{CAL}$.
 
 \paragraph{c. Si $\fd{AB}{C}$ y $\fd{A}{C}$, ¿se cumple $\fd{B}{C}$?}
-\textit{Contraejemplo pendiente.}
+
+No necesariamente. Sabiendo que $\fd{A}{C}$ podemos obtener $\fd{AB}{C}$ directamente usando la regla del aumento de Armstrong ($\fd{A}{C} \Rightarrow \fd{AB}{CB}$) y luego descomposición ($\fd{AB}{CB} \Rightarrow \fd{AB}{C}$). Eso nos lleva a pensar que en esta última dependencia funcional $B$ no necesariamente es relevante. Veamos como ejemplo el registro de ventas de una tienda donde el número de artículo ($ART$) y el id del cliente ($CLI$) que compró el producto nos permite determinar el precio unitario de este ($PRE$), teniendo $\fd{ART, CLI}{PRE}$. Por sí solo, el número de artículo es suficiente para determinar su precio ($\fd{ART}{PRE}$), además, sólo saber el id del cliente no nos permite saber el precio de un artículo ya que el cliente pudo haber comprado artículos distintos de diferentes precios, por lo tanto no se cumple $\fd{CLI}{PRE}$.
