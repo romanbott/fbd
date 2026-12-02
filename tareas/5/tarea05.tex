@@ -1,5 +1,7 @@
 \documentclass[11pt,letterpaper,spanish]{article}
 
+\usepackage{caption}
+
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
@@ -21,6 +23,13 @@
 \usepackage{multicol}
 \usepackage{graphicx}
 \usepackage{hyperref}
+
+% Required by biblatex-apa for context-sensitive quotes
+\usepackage{csquotes}
+
+% Load biblatex with official APA 7th edition style
+\usepackage[style=apa, backend=biber]{biblatex}
+\addbibresource{referencias.bib}
 
 \geometry{margin=2cm, top=2.5cm, bottom=2.5cm}
 
@@ -171,5 +180,7 @@
 \newpage
 \section*{10. Relación del hospital}
 \input{Respuesta/10}
+
+\printbibliography
 
 \end{document}

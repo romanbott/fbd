@@ -5,25 +5,21 @@ Una descomposición de $R$ en $R_1,\dots,R_n$ es \emph{sin pérdida de informaci
 \[
 	R = \pi_{R_1}(R) \bowtie \cdots \bowtie \pi_{R_n}(R).
 \]
-Es decir, no se pierde ninguna tupla original y tampoco aparecen tuplas nuevas que no existieran en $R$. Para una descomposición en dos relaciones $R_1$ y $R_2$, basta con que se cumpla
-\[
-	(R_1 \cap R_2) \to R_1 \quad \text{o} \quad (R_1 \cap R_2) \to R_2
-\]
-en $F^+$; si no se cumple ninguna de las dos, la descomposición es con pérdida.
+Es decir, no se pierde ninguna tupla original y tampoco aparecen tuplas nuevas que no existieran en $R$.
+% Para una descomposición en dos relaciones $R_1$ y $R_2$, basta con que se cumpla
+% \[
+% 	(R_1 \cap R_2) \to R_1 \quad \text{o} \quad (R_1 \cap R_2) \to R_2
+% \]
+% en $F^+$; si no se cumple ninguna de las dos, la descomposición es con pérdida.
 
-Que se preserven las dependencias funcionales significa que cada dependencia original se puede verificar dentro de alguna de las relaciones resultantes, sin tener que hacer un \emph{join}.
-Formalmente, si $\pi_{R_i}(F)$ es el conjunto de dependencias funcionales proyectadas sobre $R_i$, se pide que
-\[
-	F \subseteq \bigl(\pi_{R_1}(F) \cup \cdots \cup \pi_{R_n}(F)\bigr)^+.
-\]
-En la práctica, esto quiere decir que las dependencias originales no se “reparten” entre varias relaciones de modo que para comprobarlas haya que reunirlas otra vez.
+Que se preserven las dependencias funcionales significa que cualquier restricción de la relación original se puede imponer en alguna de las relaciones más pequeñas, de manera que no es necesario tomar el \emph{join} para verificar si se viola una restricción en la relación original.
+
+En otras palabras, las dependencias que se cumplen en las relaciones resultantes deben implicar, en conjunto, a las dependencias originales. Si una dependencia $X \to Y$ de $R$ queda contenida en una relación $R_i$ porque $R_i$ incluye tanto a $X$ como a $Y$, entonces se puede verificar directamente en $R_i$. Si $X$ y $Y$ quedan separados, la descomposición solo preserva la dependencia si esta se deduce de las dependencias que sí quedaron en las relaciones resultantes. En caso contrario, para comprobarla habría que hacer un \emph{join}, y la dependencia no se preservaría.
 
 \paragraph{¿Qué es una dependencia funcional y cómo se define?}
 
-Una dependencia funcional $X \to Y$ sobre una relación $R$ es una restricción que se cumple en \emph{toda} instancia válida de $R$: para cualesquiera dos tuplas $t_1$ y $t_2$,
-\[
-	\text{si } t_1[X] = t_2[X], \quad \text{entonces } t_1[Y] = t_2[Y].
-\]
+Sea $R(A_1, A_2, \dots, A_n)$ un esquema de relación. Una dependencia funcional se denota $X \to Y$, donde $X$ y $Y$ son subconjuntos de $\{A_1, A_2, \dots, A_n\}$. La dependencia expresa que los valores de $Y$ en una tupla quedan determinados por los valores de $X$. Es decir, no puede haber dos tuplas de $R$ que coincidan en $X$ y difieran en $Y$.
+
 Aquí $X$ es el determinante y $Y$ el conjunto de atributos determinados. Si $Y \subseteq X$, la dependencia es \emph{trivial} y siempre se cumple.
 En caso contrario, decimos que la dependencia es \emph{no trivial}.
 
@@ -70,3 +66,5 @@ Es decir, presenta el problema de que para verificarlas habría que hacer un \em
 Por otro lado, 3NF permite que el lado derecho de una dependencia funcional no trivial sea un atributo primo, aunque el determinante no sea superllave.
 Gracias a esto se puede construir una descomposición que sea sin pérdida y que además preserve las dependencias, a cambio de permitir algo de redundancia.
 Por eso 3NF se prefiere cuando es más importante poder verificar las dependencias directamente en las relaciones resultantes y BCNF se elige cuando se quiere eliminar toda la redundancia posible debida a dependencias funcionales y se acepta que para comprobar algunas de estas se requerirán \emph{joins}.
+
+Las definiciones usadas en esta pregunta están basadas en las notas de normalización del curso \parencite{aviles2026normalizacion} y en \textcite{silberschatz2006}.

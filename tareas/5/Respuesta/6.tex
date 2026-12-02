@@ -81,7 +81,8 @@ Sí. En cada relación, el determinante de toda dependencia funcional no trivial
 	      \]
 	      Aquí $\attr{NumMedicamento}$ es la llave. El nombre puede repetirse, pero no determina a los demás atributos.
 
-	\item En $\attr{Paciente}$, la única dependencia no trivial es $\attr{NumPaciente} \to \attr{Nombre}, \attr{NumAla}, \attr{NumCama}$ y $\attr{NumPaciente}$ es la llave. No existe $\attr{NumCama} \to \attr{NumAla}$ porque los números de cama son únicos solo dentro de un ala.
+	\item En $\attr{Paciente}$, la única dependencia no trivial es $\attr{NumPaciente} \to \attr{Nombre}, \attr{NumAla}, \attr{NumCama}$ y $\attr{NumPaciente}$ es la llave.
+	      No existe $\attr{NumCama} \to \attr{NumAla}$ porque los números de cama se pueden repetir de un ala a otra, por lo que el solo número no determina el ala.
 
 	\item En $\attr{Administracion}$, la llave $(\attr{NumPaciente}, \attr{NumMedicamento}, \attr{FechaInicio})$ determina a $\attr{UnidadesPorDia}$ y $\attr{FechaFin}$. No hay una dependencia con un determinante menor que esa llave, porque un paciente puede tener varios medicamentos el mismo día y el mismo medicamento puede tener varias rondas en fechas distintas.
 \end{itemize}

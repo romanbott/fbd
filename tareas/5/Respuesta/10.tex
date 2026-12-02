@@ -1,17 +1,157 @@
+
 \[
 	\begin{aligned}
 		\R( & \attr{idEnfermo}, \attr{idCirujano}, \attr{fechaCirugía},
-		\attr{nombreEnfermo}, \attr{direcciónEnfermo}, \\
+		\attr{nombreEnfermo}, \attr{direcciónEnfermo},                  \\
 		    & \attr{nombreCirujano}, \attr{nombreCirugía},
 		\attr{medicinaSuministrada}, \attr{efectosSecundarios})
 	\end{aligned}
 \]
 
-\paragraph{a. Restricciones expresadas como dependencias funcionales.}
-\textit{Pendiente: una DF por cada enunciado en español.}
+\paragraph{a. Restricciones del enunciado como dependencias funcionales.}
+
+El enunciado da tres restricciones. Su traducción directa es la siguiente.
+
+\begin{itemize}
+	\item ``A un enfermo sólo se le da una medicina después de la operación.''
+	      Para una operación dada, se suministra una sola medicina:
+	      \[
+		      (\attr{idEnfermo}, \attr{fechaCirugía}) \to \attr{medicinaSuministrada}.
+	      \]
+
+	\item ``Si existen efectos secundarios, estos dependen sólo de la medicina
+	      suministrada.'' Los efectos quedan determinados por la medicina:
+	      \[
+		      \attr{medicinaSuministrada} \to \attr{efectosSecundarios}.
+	      \]
+
+	\item ``Sólo puede existir un efecto secundario por medicamento.''
+	      Esta frase confirma que la dependencia anterior es funcional. Si un
+	      medicamento pudiera tener varios efectos, la dependencia sería
+	      multivaluada,
+	      \[
+		      \attr{medicinaSuministrada} \twoheadrightarrow \attr{efectosSecundarios},
+	      \]
+	      pero el enunciado excluye ese caso.
+\end{itemize}
 
 \paragraph{b. Otras dependencias funcionales o multivaluadas.}
-\textit{Pendiente: por cada dependencia, incluir su enunciado en español.}
+
+La relación también debe cumplir las siguientes dependencias. Cada una se
+enuncia en español, igual que en el inciso anterior.
+
+\begin{itemize}
+	\item ``Cada enfermo tiene un solo nombre y una sola dirección.''
+	      \[
+		      \attr{idEnfermo} \to \attr{nombreEnfermo}, \attr{direcciónEnfermo}.
+	      \]
+
+	\item ``Cada cirujano tiene un solo nombre.''
+	      \[
+		      \attr{idCirujano} \to \attr{nombreCirujano}.
+	      \]
+
+	\item ``Cada cirugía de un enfermo tiene un solo cirujano y un solo nombre
+	      de cirugía.''
+	      \[
+		      (\attr{idEnfermo}, \attr{fechaCirugía}) \to
+		      \attr{idCirujano}, \attr{nombreCirugía}.
+	      \]
+\end{itemize}
+
+Para que estas dependencias se cumplan se agregan las siguientes suposiciones
+al modelo.
+
+\begin{itemize}
+	\item Cada enfermo tiene a lo más una cirugía por fecha. Por eso la pareja
+	      $(\attr{idEnfermo}, \attr{fechaCirugía})$ identifica la cirugía y no
+	      hace falta incluir al cirujano en la llave.
+
+	\item Un cirujano puede realizar varias cirugías el mismo día. Por eso
+	      $(\attr{idCirujano}, \attr{fechaCirugía})$ no identifica una cirugía.
+
+	\item El nombre de la medicina identifica de manera única al medicamento.
+
+	\item Cada medicina tiene a lo más un efecto secundario.
+
+	\item Un enfermo puede recibir la misma medicina en cirugías distintas, pero
+	      no puede recibirla dos veces en la misma cirugía.
+\end{itemize}
+
+No hay dependencias multivaluadas no triviales. La regla de un solo efecto por
+medicina es funcional. La repetición de una medicina en cirugías distintas
+tampoco genera una dependencia multivaluada, porque cada suministro está atado
+a una cirugía concreta y se representa con una tupla distinta.
 
 \paragraph{c. Normalización.}
-\textit{Pendiente: aplicar el conjunto de dependencias y mostrar las relaciones resultantes.}
+
+El conjunto de dependencias que se usa es la unión de las de los dos incisos
+anteriores.
+
+\[
+	\begin{aligned}
+		\attr{idEnfermo}                        & \to \attr{nombreEnfermo}, \attr{direcciónEnfermo} \\
+		\attr{idCirujano}                       & \to \attr{nombreCirujano}                         \\
+		(\attr{idEnfermo}, \attr{fechaCirugía}) & \to
+		\attr{idCirujano}, \attr{nombreCirugía}, \attr{medicinaSuministrada}                        \\
+		\attr{medicinaSuministrada}             & \to \attr{efectosSecundarios}
+	\end{aligned}
+\]
+
+La relación se descompone en cuatro relaciones.
+
+\begin{itemize}
+	\item $\attr{Enfermo}(\attr{idEnfermo}, \attr{nombreEnfermo}, \attr{direcciónEnfermo})$.
+	\item $\attr{Cirujano}(\attr{idCirujano}, \attr{nombreCirujano})$.
+	\item $\attr{Cirugía}(\attr{idEnfermo}, \attr{fechaCirugía}, \attr{idCirujano}, \attr{nombreCirugía}, \attr{medicinaSuministrada})$.
+	\item $\attr{Medicina}(\attr{medicinaSuministrada}, \attr{efectosSecundarios})$.
+\end{itemize}
+
+Las llaves son las siguientes.
+
+\begin{itemize}
+	\item $\attr{Enfermo}$ tiene como llave a $\attr{idEnfermo}$.
+	\item $\attr{Cirujano}$ tiene como llave a $\attr{idCirujano}$.
+	\item $\attr{Cirugía}$ tiene como llave a $(\attr{idEnfermo}, \attr{fechaCirugía})$.
+	\item $\attr{Medicina}$ tiene como llave a $\attr{medicinaSuministrada}$.
+\end{itemize}
+
+Las llaves foráneas son las siguientes.
+
+\begin{itemize}
+	\item $\attr{Cirugía}.\attr{idEnfermo}$ hacia $\attr{Enfermo}.\attr{idEnfermo}$.
+	\item $\attr{Cirugía}.\attr{idCirujano}$ hacia $\attr{Cirujano}.\attr{idCirujano}$.
+	\item $\attr{Cirugía}.\attr{medicinaSuministrada}$ hacia $\attr{Medicina}.\attr{medicinaSuministrada}$.
+\end{itemize}
+
+La descomposición es sin pérdida porque cada relación conserva la llave de la
+relación de la que depende. También preserva las dependencias porque cada
+dependencia funcional queda dentro de una sola relación.
+
+Las cuatro relaciones están en BCNF.
+
+Para verificar esto notemos:
+\begin{itemize}
+	\item En $\attr{Enfermo}$, la única dependencia
+	      no trivial es $\attr{idEnfermo} \to \attr{nombreEnfermo}, \attr{direcciónEnfermo}$
+	      y $\attr{idEnfermo}$ es la llave.
+
+	\item  En $\attr{Cirujano}$, la única dependencia no
+	      trivial es $\attr{idCirujano} \to \attr{nombreCirujano}$ y $\attr{idCirujano}$
+	      es la llave.
+	\item En $\attr{Medicina}$, la única dependencia no trivial es
+	      $\attr{medicinaSuministrada} \to \attr{efectosSecundarios}$ y
+	      $\attr{medicinaSuministrada}$ es la llave.
+
+	\item
+	      En $\attr{Cirugía}$, la llave $(\attr{idEnfermo}, \attr{fechaCirugía})$
+	      determina al cirujano, al nombre de la cirugía y a la medicina. No hay una
+	      dependencia con un determinante menor porque un enfermo tiene a lo más una
+	      cirugía por fecha y una cirugía tiene un solo cirujano. Tampoco existe
+	      $\attr{idCirujano} \to \attr{nombreCirugía}$ porque un cirujano puede realizar
+	      cirugías distintas el mismo día.
+\end{itemize}
+
+
+Como no hay dependencias multivaluadas no triviales, las relaciones también
+están en 4NF.
