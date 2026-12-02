@@ -5,17 +5,17 @@
 		\toprule
 		\textbf{No.} & \textbf{Sentencia} & \textbf{V} & \textbf{F} & \textbf{Justificación} \\
 		\midrule
-		1 & La cerradura de $BC$ es $\set{A,D,E,G}$ & $\square$ & $\square$ & \\
+		1 & La cerradura de $BC$ es $\set{A,D,E,G}$ & $\square$ & $\boxtimes$ & La cerradura de $BC$ es $\set{A,B,C,D,E,G}$. Por regla de la reflexividad, $BC$ debe pertenecer a la cerradura, pero es omitida en el conjunto dado.\\
 		\midrule
-		2 & Todos los atributos de $R$ están en la cerradura de $BC$ & $\square$ & $\square$ & \\
+		2 & Todos los atributos de $R$ están en la cerradura de $BC$ & $\boxtimes$ & $\square$ & \\
 		\midrule
-		3 & La cerradura de $AC$ es $\set{A,C}$ & $\square$ & $\square$ & \\
+		3 & La cerradura de $AC$ es $\set{A,C}$ & $\boxtimes$ & $\square$ & \\
 		\midrule
-		4 & $ABC$ es una superllave de $R$ & $\square$ & $\square$ & \\
+		4 & $ABC$ es una superllave de $R$ & $\boxtimes$ & $\square$ & \\
 		\midrule
-		5 & $ABC$ es una llave candidata de $R$ & $\square$ & $\square$ & \\
+		5 & $ABC$ es una llave candidata de $R$ & $\square$ & $\boxtimes$ & Una llave candidata debe cumplir con la propiedad de no redundancia, misma que no se cumple, pues por el inciso 2 sabemos que la cerradura de $BC = R$, por lo tanto, podemos eliminar $A$ y la propiedad de identificación única se mantiene. \\
 		\midrule
-		6 & $BC$ es la única llave candidata de $R$ & $\square$ & $\square$ & \\
+		6 & $BC$ es la única llave candidata de $R$ & $\square$ & $\boxtimes$ & $AB$ también es llave candidata, por $AB \to C \to A, BC \to D \to EG$.\\
 		\bottomrule
 	\end{tabularx}
 \end{center}
