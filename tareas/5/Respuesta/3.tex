@@ -18,11 +18,11 @@
 
         \textbf{ID\_Cliente $\rightarrow$ Nombre\_Cliente}
 
-        \item Como los pedidos de un mismo día se combinan, solo hay un pedido de cliente por día y un pedido de un cliente en un día determinado puede constar de varios productos, entonces para saber la cantidad de productos comprados en un pedido tenemos:
+        \item Como los pedidos de un mismo día se combinan, solo hay un pedido por cliente y por día, y ese pedido puede constar de varios productos, la cantidad comprada corresponde a un producto dentro del pedido de un cliente en un día. Por eso tenemos:
 
-        \textbf{ID\_Cliente, Fecha\_Pedido, ID\_Pedido $\rightarrow$ Cantidad\_Articulos}
+        \textbf{ID\_Cliente, Fecha\_Pedido, ID\_Producto $\rightarrow$ Cantidad\_Articulos}
 
-        \item Como el total neto es la multiplicación de del precio del articulo por la cantidad de ese articulo tenemos:
+        \item Como el total neto es la multiplicación del precio del artículo por la cantidad de ese artículo tenemos:
 
         \textbf{Precio\_Articulo, Cantidad\_Articulos $\rightarrow$ Total\_Neto}
 
@@ -38,7 +38,7 @@ Los atributos que deben estar en cualquier llave candidata son:
     
     \{\textbf{ID\_Producto, ID\_Cliente, Fecha\_Pedido}\} = $K_{1}$
 
-    Pues ninguno de esos atributos se pueden obtener mediante las DFs.
+    Pues ninguno de esos atributos se puede obtener mediante las DFs.
 
     Calculemos $K_{1}^+$.
 
@@ -51,7 +51,7 @@ Los atributos que deben estar en cualquier llave candidata son:
 
         $K_{1}^+ = $ \{ ID\_Producto, \textit{ID\_Cliente}, Fecha\_Pedido, Nombre\_Producto, Precio\_Articulo, IVA, \textbf{\textit{Nombre\_Cliente}} \}
 
-        \item Tomando en cuenta a \{\textit{ID\_Cliente, Fecha\_Pedido, ID\_Pedido}\}
+        \item Tomando en cuenta a \{\textit{ID\_Cliente, Fecha\_Pedido, ID\_Producto}\}:
 
         $K_{1}^+ = $ \{ \textit{ID\_Producto, ID\_Cliente, Fecha\_Pedido}, Nombre\_Producto, Precio\_Articulo, IVA, Nombre\_Cliente, \textbf{\textit{Cantidad\_Articulos}} \}
 
@@ -59,7 +59,7 @@ Los atributos que deben estar en cualquier llave candidata son:
 
         $K_{1}^+ = $ \{ID\_Producto, ID\_Cliente, Fecha\_Pedido, Nombre\_Producto, \textit{Precio\_Articulo}, IVA, Nombre\_Cliente, \textit{Cantidad\_Articulos}, \textbf{\textit{Total\_Neto}}\}
 
-        \item Tomando en cuanta \{\textit{Total\_Neto, IVA}\}:
+        \item Tomando en cuenta \{\textit{Total\_Neto, IVA}\}:
 
         $K_{1}^+ = $ \{ID\_Producto, ID\_Cliente, Fecha\_Pedido, Nombre\_Producto, Precio\_Articulo, \textit{IVA}, Nombre\_Cliente, Cantidad\_Articulos, \textit{Total\_Neto}, \textbf{\textit{Total\_Bruto}}\}
 
