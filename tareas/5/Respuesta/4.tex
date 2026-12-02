@@ -1,10 +1,88 @@
-\input{Respuesta/4_tabla}
-
 \paragraph{a. Anomalías de inserción, eliminación y actualización.}
-\textit{Pendiente.}
+
+\begin{itemize}
+    \item \textbf{Anomalía de inserción:} No es posible registrar a un nuevo dentista (con su \texttt{staffNo} y \texttt{dentistName}) ni a un nuevo paciente (con su \texttt{patNo} y \texttt{patName}) si todavía no tienen una cita agendada, ya que los atributos de la cita forman parte de la llave primaria y no pueden quedar nulos.
+
+    \item \textbf{Anomalía de eliminación:} Si se cancela y elimina la última cita del paciente \texttt{P110} (\textit{John Walker}, el 15-Sep-13 a las 18:00), se perderá por completo toda la información de ese paciente y la existencia del consultorio \texttt{S13}, ya que esa tupla es el único lugar donde aparecen registrados.
+
+    \item \textbf{Anomalía de actualización:} El nombre de un dentista o de un paciente se repite cada vez que tiene una cita (por ejemplo, \texttt{S1011} -- \textit{Tony Smith} aparece dos veces y \texttt{P105} -- \textit{Jill Bell} también). Si \textit{Tony Smith} cambia su nombre y solo se actualiza una de las filas, se generará una inconsistencia en la base de datos.
+\end{itemize}
 
 \paragraph{b. Dependencias funcionales y suposiciones.}
-\textit{Pendiente.}
+
+A partir de los datos de la tabla y la semántica del problema (un consultorio dental), asumimos las siguientes reglas de negocio para determinar las dependencias funcionales:
+\begin{itemize}
+    \item Cada dentista y cada paciente tienen un identificador único ($\fd{\text{staffNo}}{\text{dentistName}}$ y $\fd{\text{patNo}}{\text{patName}}$).
+    \item Un dentista solo puede atender a un paciente a la vez en una fecha y hora determinadas, y siempre lo hace en un único consultorio ($\fd{\text{staffNo, date, time}}{\text{patNo, surgeryNo}}$).
+    \item Un paciente no puede estar en dos citas al mismo tiempo ($\fd{\text{patNo, date, time}}{\text{staffNo, surgeryNo}}$).
+    \item Cada dentista tiene asignado un único consultorio fijo por día ($\fd{\text{staffNo, date}}{\text{surgeryNo}}$). \textit{(Nota: como se observa en los datos, S1011 usa S15 el 12-Sep, S1024 usa S10 el 12-Sep y el 14-Sep, y S1032 usa S15 el 14-Sep y S13 el 15-Sep; es decir, un mismo consultorio puede ser usado por distintos dentistas en diferentes días, pero un dentista no cambia de consultorio en el mismo día)}.
+    \item Un consultorio solo puede albergar una cita en una fecha y hora determinadas ($\fd{\text{surgeryNo, date, time}}{\text{staffNo, patNo}}$).
+\end{itemize}
+
+Con estas consideraciones el conjunto de dependencias funcionales $F$ queda definido como:
+\begin{align*}
+    &\fd{\text{staffNo}}{\text{dentistName}} \\
+    &\fd{\text{patNo}}{\text{patName}} \\
+    &\fd{\text{staffNo, date}}{\text{surgeryNo}} \\
+    &\fd{\text{staffNo, date, time}}{\text{patNo}} \\
+    &\fd{\text{patNo, date, time}}{\text{staffNo}} \\
+    &\fd{\text{surgeryNo, date, time}}{\text{staffNo, patNo}}
+\end{align*}
+
+\texttt{surgeryNo} no aparece en el lado derecho de las dependencias con determinantes $\{\text{staffNo, date, time}\}$ y $\{\text{patNo, date, time}\}$ porque se deduce de $\fd{\text{staffNo, date}}{\text{surgeryNo}}$.
 
 \paragraph{c. Normalización a 3NF.}
-\textit{Pendiente: llave candidata, violaciones a 3NF, conjunto mínimo y relaciones resultantes.}
+
+\textbf{1. Llaves candidatas:} \\
+
+Calculando la cerradura de los determinantes de $F$, encontramos tres llaves candidatas que determinan todos los atributos de la relación (ningún subconjunto propio lo logra):
+\begin{itemize}
+    \item $K_1 = \{\text{staffNo, date, time}\}$
+    \item $K_2 = \{\text{patNo, date, time}\}$
+    \item $K_3 = \{\text{surgeryNo, date, time}\}$
+\end{itemize}
+
+Por ejemplo, $\{\text{staffNo, date, time}\}^+ = \{\text{staffNo, date, time, dentistName, surgeryNo, patNo, patName}\}$. Los atributos \texttt{date} y \texttt{time} nunca aparecen en el lado derecho de $F$, por lo que forman parte de toda llave. Tomaremos a $K_1$ como llave primaria.
+
+\textbf{2. Violaciones a las formas normales:} \\
+
+Una relación está en 3NF si para toda DF no trivial $\fd{X}{Y}$, $X$ es una superllave o $Y$ forma parte de alguna llave candidata. En nuestra relación original:
+\begin{itemize}
+    \item $\fd{\text{staffNo}}{\text{dentistName}}$: viola 2NF porque es una dependencia parcial respecto a $K_1$, y viola 3NF porque \texttt{staffNo} no es superllave y \texttt{dentistName} no es atributo primo.
+
+    \item $\fd{\text{patNo}}{\text{patName}}$: viola 3NF porque \texttt{patNo} no es superllave y \texttt{patName} no es atributo primo. Respecto a $K_1$ es una dependencia transitiva ($K_1 \to \text{patNo} \to \text{patName}$) y respecto a $K_2$ es parcial.
+
+    \item $\fd{\text{staffNo, date}}{\text{surgeryNo}}$: es una dependencia parcial respecto a $K_1$ (no necesita \texttt{time}), pero \textbf{no viola 3NF} porque \texttt{surgeryNo} es atributo primo (pertenece a $K_3$). Sí viola BCNF, ya que $\{\text{staffNo, date}\}$ no es superllave.
+\end{itemize}
+
+\textbf{3. Conjunto mínimo ($F_{min}$):} \\
+
+Descomponemos los lados derechos en atributos simples y eliminamos dependencias redundantes (por ejemplo, $\fd{\text{surgeryNo, date, time}}{\text{patNo}}$ se deduce por pseudo-transitividad de $\fd{\text{surgeryNo, date, time}}{\text{staffNo}}$ y $\fd{\text{staffNo, date, time}}{\text{patNo}}$). El conjunto mínimo queda así:
+\begin{align*}
+    &\fd{\text{staffNo}}{\text{dentistName}} \\
+    &\fd{\text{patNo}}{\text{patName}} \\
+    &\fd{\text{staffNo, date}}{\text{surgeryNo}} \\
+    &\fd{\text{staffNo, date, time}}{\text{patNo}} \\
+    &\fd{\text{patNo, date, time}}{\text{staffNo}} \\
+    &\fd{\text{surgeryNo, date, time}}{\text{staffNo}}
+\end{align*}
+
+\textbf{4. Relaciones resultantes en 3NF:} \\
+Siguiendo el algoritmo de 3NF, creamos una relación por cada DF de $F_{min}$:
+\begin{itemize}
+    \item $R_1(\text{staffNo, dentistName})$
+    \item $R_2(\text{patNo, patName})$
+    \item $R_3(\text{staffNo, date, surgeryNo})$
+    \item $R_4(\text{staffNo, date, time, patNo})$
+    \item $R_5(\text{patNo, date, time, staffNo})$
+    \item $R_6(\text{surgeryNo, date, time, staffNo})$
+\end{itemize}
+
+Eliminamos $R_3$ por ser subconjunto de $R_6$, y como $R_4$ y $R_5$ tienen los mismos atributos, las fusionamos. Como $R_4$ contiene a la llave candidata $K_1$, no es necesario agregar otra relación. El esquema normalizado, sin pérdida de información y preservando todas las dependencias, es:
+
+\begin{itemize}
+    \item \textbf{Dentista}(\underline{\texttt{staffNo}}, \texttt{dentistName})
+    \item \textbf{Paciente}(\underline{\texttt{patNo}}, \texttt{patName})
+    \item \textbf{Cita}(\underline{\texttt{staffNo, date, time}}, \texttt{patNo})
+    \item \textbf{CitaConsultorio}(\underline{\texttt{staffNo, date, time}}, \texttt{surgeryNo})
+\end{itemize}
