@@ -8,7 +8,64 @@
 \]
 
 \paragraph{a. Dependencias funcionales.}
-\textit{Pendiente.}
+
+\begin{itemize}
+        \item Como el $IVA$ depende del producto, entonces tenemos:
+    
+        \textbf{ID\_Producto $\rightarrow$ Nombre\_Producto, Precio\_Articulo, IVA}
+
+        \item Para identificar al cliente:
+
+        \textbf{ID\_Cliente $\rightarrow$ Nombre\_Cliente}
+
+        \item Como los pedidos de un mismo día se combinan, solo hay un pedido de cliente por día y un pedido de un cliente en un día determinado puede constar de varios productos, entonces para saber la cantidad de productos comprados en un pedido tenemos:
+
+        \textbf{ID\_Cliente, Fecha\_Pedido, ID\_Pedido $\rightarrow$ Cantidad\_Articulos}
+
+        \item Como el total neto es la multiplicación de del precio del articulo por la cantidad de ese articulo tenemos:
+
+        \textbf{Precio\_Articulo, Cantidad\_Articulos $\rightarrow$ Total\_Neto}
+
+        \item Como el total bruto es el total neto más el IVA entonces:
+
+        \textbf{Total\_Neto, IVA $\rightarrow$ Total\_Bruto}
+    \end{itemize}
 
 \paragraph{b. Llaves candidatas.}
-\textit{Pendiente.}
+
+
+Los atributos que deben estar en cualquier llave candidata son:
+    
+    \{\textbf{ID\_Producto, ID\_Cliente, Fecha\_Pedido}\} = $K_{1}$
+
+    Pues ninguno de esos atributos se pueden obtener mediante las DFs.
+
+    Calculemos $K_{1}^+$.
+
+    \begin{itemize}
+        \item Tomando en cuenta a \textit{ID\_Producto}:
+
+        $K_{1}^+ = $ \{ {\textit{ID\_Producto}, ID\_Cliente, Fecha\_Pedido, \textbf{\textit{Nombre\_Producto, Precio\_Articulo, IVA}}} \}
+
+        \item Tomando en cuenta a \textit{ID\_Cliente}:
+
+        $K_{1}^+ = $ \{ ID\_Producto, \textit{ID\_Cliente}, Fecha\_Pedido, Nombre\_Producto, Precio\_Articulo, IVA, \textbf{\textit{Nombre\_Cliente}} \}
+
+        \item Tomando en cuenta a \{\textit{ID\_Cliente, Fecha\_Pedido, ID\_Pedido}\}
+
+        $K_{1}^+ = $ \{ \textit{ID\_Producto, ID\_Cliente, Fecha\_Pedido}, Nombre\_Producto, Precio\_Articulo, IVA, Nombre\_Cliente, \textbf{\textit{Cantidad\_Articulos}} \}
+
+        \item Tomando en cuenta \{\textit{Precio\_Articulo, Cantidad\_Articulos}\}:
+
+        $K_{1}^+ = $ \{ID\_Producto, ID\_Cliente, Fecha\_Pedido, Nombre\_Producto, \textit{Precio\_Articulo}, IVA, Nombre\_Cliente, \textit{Cantidad\_Articulos}, \textbf{\textit{Total\_Neto}}\}
+
+        \item Tomando en cuanta \{\textit{Total\_Neto, IVA}\}:
+
+        $K_{1}^+ = $ \{ID\_Producto, ID\_Cliente, Fecha\_Pedido, Nombre\_Producto, Precio\_Articulo, \textit{IVA}, Nombre\_Cliente, Cantidad\_Articulos, \textit{Total\_Neto}, \textbf{\textit{Total\_Bruto}}\}
+
+        
+    \end{itemize}
+
+    Con eso, ya agregamos todos los atributos posibles, entonces \{ID\_Producto, ID\_Cliente, Fecha\_Pedido\} es una \textit{Llave Candidata}.
+
+    Además, si agregamos algún otro atributo a $K_{1}$ no será minimal, entonces no serían llaves candidatas y como esos 3 atributos deben estar en cualquier llave candidata, entonces $K_{1}$ es la única llave candidata.

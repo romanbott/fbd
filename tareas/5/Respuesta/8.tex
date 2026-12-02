@@ -4,20 +4,202 @@
 	\FDset = \{AB \to C,\; AB \to F,\; A \to D,\; A \to E,\; B \to G\}
 \]
 
+\begin{itemize}
+        \item Llave para R:
+
+        $\{AB\}^+ = \{A,B,C,F,D,E,G\}$
+
+        Como $\{A\}^+ = \{A,D,E\}$ y $\{B\}^+ = \{B,G\}$, entonces $AB$ es una y la única llave candidata.
+
+        \item Violaciones a 3NF:
+
+        $A \rightarrow D$: Pues $A$ no es llave y $D$ no esta en ninguna llave candidata.
+
+        $A \rightarrow E$: Pues $A$ no es llave y $E$ no esta en ninguna llave candidata.
+
+        $B \rightarrow G$: Pues $B$ no es llave y $G$ no esta en ninguna llave candidata.
+
+        \item Conjunto mínimo:
+
+        1. Aplicando la regla de la unión tenemos:
+
+        $$F = \{AB \rightarrow CF, A \rightarrow DE, B\rightarrow G\}$$
+
+        2. Atributos superfluos por la izquierda:
+
+        Tomamos $AB \rightarrow CF$
+
+        \begin{enumerate}
+            \item ¿$A$ es superfluo? Supongamos que si $\implies$  $B \rightarrow CF$. 
+
+            Calculamos: $\{B\}^+ = \{B,G\}$.
+
+            Como $C,F \notin \{B\}^+ \implies $ A no es superfluo. 
+
+            \item ¿$B$ es superfluo? Supongamos que si $\implies$  $A \rightarrow CF$. 
+
+            Calculamos: $\{A\}^+ = \{A,D,E\}$.
+
+            Como $C,F \notin \{A\}^+ \implies $ B no es superfluo. 
+        \end{enumerate}
+
+        3. Atributos superfluos por la derecha:
+
+        Tomamos $AB \rightarrow CF$
+
+        \begin{enumerate}
+            \item ¿$C$ es superfluo? Supongamos que si $\implies AB \rightarrow F$
+            
+            $\implies F'= \{AB \rightarrow F, A \rightarrow DE, B \rightarrow G\}$
+
+            Calculamos $\{AB\}^+$ en $F'$: $\{AB\}^+ = \{A,B,F,D,E,G\}$
+
+            Como $C \notin \{AB\}^+ \implies $ C no es superfluo.
+
+            \item ¿$F$ es superfluo? Supongamos que si $\implies AB \rightarrow C$
+            
+            $\implies F'= \{AB \rightarrow C, A \rightarrow DE, B \rightarrow G\}$
+
+            Calculamos $\{AB\}^+$ en $F'$: $\{AB\}^+ = \{A,B,C,D,E,G\}$
+
+            Como $F \notin \{AB\}^+ \implies $ F no es superfluo.
+        \end{enumerate}
+
+        Tomamos $A \rightarrow DE$:
+
+        \begin{enumerate}
+            \item ¿$D$ es superfluo? Supongamos que si $\implies A \rightarrow E$
+            
+            $\implies F'= \{AB \rightarrow CF, A \rightarrow E, B \rightarrow G\}$
+
+            Calculamos $\{A\}^+$ en $F'$: $\{A\}^+ = \{A,E\}$
+
+            Como $D \notin \{A\}^+ \implies $ D no es superfluo.
+
+            \item ¿$E$ es superfluo? Supongamos que si $\implies A \rightarrow D$
+            
+            $\implies F'= \{AB \rightarrow CF, A \rightarrow D, B \rightarrow G\}$
+
+            Calculamos $\{A\}^+$ en $F'$: $\{A\}^+ = \{A,D\}$
+
+            Como $E \notin \{A\}^+ \implies $ E no es superfluo.
+        \end{enumerate}
+
+        Entonces $$F_{min} = \{AB \rightarrow CF, A \rightarrow DE, B \rightarrow G\}$$
+
+        \item Normalización:
+
+        \begin{itemize}
+            \item $R1(A,B,C,F)$ con $AB \rightarrow CF$
+
+            \item $R2(A,D,E)$ con $A \rightarrow DE$
+
+            \item $R3(B,G)$ con $B \rightarrow G$
+        \end{itemize}
+        
+    \end{itemize}
+
 \paragraph{Esquema 8.b.}
 \[
 	\R(A,B,C,D,E,F,G), \qquad
 	\FDset = \{A \to B,\; CD \to FG,\; G \to E,\; B \to D,\; A \to C,\; E \to A\}
 \]
 
-\paragraph{Llave candidata.}
-\textit{Pendiente para cada esquema.}
+\begin{itemize}
+        \item Llave para R:
 
-\paragraph{Violaciones a 3NF.}
-\textit{Pendiente para cada esquema.}
+        $\{A\}^+ = \{A,B,C,D,F,G,E\}$
 
-\paragraph{Conjunto mínimo de dependencias funcionales.}
-\textit{Pendiente para cada esquema.}
+        Entonces $A$ es una llave candidata de R.
 
-\paragraph{Descomposición en 3NF.}
-\textit{Pendiente: relaciones resultantes y dependencias funcionales que se cumplen en cada una.}
+        \item Violaciones a 3NF:
+
+        Como $E$ y $G$ tienen forma de llegar a $A$ (pues existe $E \rightarrow A$ y $G \rightarrow E$), entonces también son llaves para R. 
+
+        $CD$ también es llave pues$\{CD\}^+ = \{C,D,F,G,E,A,B\}$. Por otro lado, $D$ esta en la llave $CD$, entonces no hay ninguna violación a 3FN
+
+
+        \item Conjunto mínimo:
+
+        1. Aplicando la regla de la unión tenemos:
+
+        $$F = \{A \rightarrow BC, CD \rightarrow FG, G \rightarrow E, B \rightarrow D, E \rightarrow A \}$$
+
+        2. Atributos superfluos por la izquierda:
+
+        Tomamos $CD \rightarrow FG$
+
+        \begin{enumerate}
+            \item ¿$C$ es superfluo? Supongamos que si $\implies$  $D \rightarrow FG$. 
+
+            Calculamos: $\{D\}^+ = \{D\}$.
+
+            Como $F,G \notin \{D\}^+ \implies $ C no es superfluo. 
+
+            \item ¿$D$ es superfluo? Supongamos que si $\implies$  $C \rightarrow FG$. 
+
+            Calculamos: $\{C\}^+ = \{C\}$.
+
+            Como $F,G \notin \{C\}^+ \implies $ D no es superfluo.  
+        \end{enumerate}
+
+        3. Atributos superfluos por la derecha:
+
+        Tomamos $A \rightarrow BC$
+
+        \begin{enumerate}
+            \item ¿$B$ es superfluo? Supongamos que si $\implies A \rightarrow C$
+            
+            $\implies F'= \{A \rightarrow C, CD \rightarrow FG, G \rightarrow E, B \rightarrow D, E \rightarrow A\}$
+
+            Calculamos $\{A\}^+$ en $F'$: $\{A\}^+ = \{A,C\}$
+
+            Como $B \notin \{A\}^+ \implies $ B no es superfluo.
+
+            \item ¿$C$ es superfluo? Supongamos que si $\implies A \rightarrow B$
+            
+            $\implies F'= \{A \rightarrow B, CD \rightarrow FG, G \rightarrow E, B \rightarrow D, E \rightarrow A\}$
+
+            Calculamos $\{A\}^+$ en $F'$: $\{A\}^+ = \{A,B,D\}$
+
+            Como $C \notin \{A\}^+ \implies $ C no es superfluo.
+        \end{enumerate}
+
+        Tomamos $CD \rightarrow FG$:
+
+        \begin{enumerate}
+            \item ¿$F$ es superfluo? Supongamos que si $\implies CD \rightarrow G$
+            
+            $\implies F'= \{A \rightarrow BC, CD \rightarrow G, G \rightarrow E, B \rightarrow D, E \rightarrow A \}$
+
+            Calculamos $\{CD\}^+$ en $F'$: $\{CD\}^+ = \{C,D,G,E,A,B\}$
+
+            Como $F \notin \{CD\}^+ \implies $ F no es superfluo.
+
+            \item ¿$G$ es superfluo? Supongamos que si $\implies CD \rightarrow F$
+            
+            $\implies F'= \{A \rightarrow BC, CD \rightarrow F, G \rightarrow E, B \rightarrow D, E \rightarrow A \}$
+
+            Calculamos $\{CD\}^+$ en $F'$: $\{CD\}^+ = \{C,D,F\}$
+
+            Como $G \notin \{CD\}^+ \implies $ G no es superfluo.
+        \end{enumerate}
+
+        Entonces $$F_{min} = \{A \rightarrow BC, CD \rightarrow FG, G \rightarrow E, B \rightarrow D, E \rightarrow A\}$$
+
+        \item Normalización:
+
+        \begin{itemize}
+            \item $R1(A,B,C)$ con $A \rightarrow BC$
+
+            \item $R2(C,D,F,G)$ con $CD \rightarrow FG$
+
+            \item $R3(G, E)$ con $G \rightarrow E$
+
+            \item $R4(B,D)$ con $B \rightarrow D$
+
+            \item $R5(E, A)$ con $E \rightarrow A$
+        \end{itemize}
+        
+    \end{itemize}
+
