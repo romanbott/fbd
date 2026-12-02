@@ -11,7 +11,37 @@
 \]
 
 \paragraph{Violaciones a 4NF.}
-\textit{Pendiente para cada esquema.}
+\paragraph{Esquema 9.a.}\mbox{}\par
+\noindent$AB \twoheadrightarrow C,\; B \to D$\\
+$\set{AB}^+ = \set{A,B,D}$\\
+$\set{B}^+ = \set{B,D}$
+
+\paragraph{Esquema 9.b.}\mbox{}\par
+\noindent$A \twoheadrightarrow B,\; A \to D$\\
+$\set{A}^+ = \set{A,D}$
 
 \paragraph{Descomposición en 4NF.}
-\textit{Pendiente: relaciones resultantes y dependencias que se cumplen.}
+\paragraph{Esquema 9.a.}\mbox{}\par
+\noindent Dividimos $R$ en dos relaciones de acuerdo a la violación $B \to D$\\
+$S(B,D)$ con $B \to D$, $B$ es llave\\
+$T(A,B,C)$ con $AB \twoheadrightarrow C$, $AB$ es llave\\
+\noindent Ambas relaciones están en 4NF\\
+
+\noindent Relaciones finales:\\
+$S(B,D)$ con $B \to D$, $B$ es llave\\
+$T(A,B,C)$ con $AB \twoheadrightarrow C$, $AB$ es llave
+
+\paragraph{Esquema 9.b.}\mbox{}\par
+\noindent Dividimos $R$ en dos relaciones de acuerdo a la violación $A \twoheadrightarrow B$\\
+$S(A,B)$ con $A\twoheadrightarrow B$, $A$ es llave\\
+$T(A,C,D,E)$ con $A \to D$, $A$ no es llave, pues $\set{A}^+ = \set{A,D}$\\
+
+\noindent Dividimos $T$ en dos relaciones de acuerdo a la violación $A \to D$\\
+$U(A,D)$ con $A \to D$, $A$ es llave\\
+$V(A,C,E)$ una llave para $V$ es $ACE$.\\
+
+\noindent Relaciones finales:\\
+$S(A,B)$ con $A\twoheadrightarrow B$, $A$ es llave\\
+$U(A,D)$ con con $A \to D$, $A$ es llave\\
+$V(A,C,E)$ una llave para $V$ es $ACE$\\
+Perdemos $AB \to C$ y $AB \to E$
