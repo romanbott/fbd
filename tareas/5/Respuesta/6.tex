@@ -1,13 +1,87 @@
 \input{Respuesta/6_formulario}
 
 \paragraph{Problemas al almacenar los datos del formulario.}
-\textit{Pendiente: anomalías de inserción, eliminación y actualización.}
+
+El formulario mezcla dos tipos de información. En la parte superior aparecen los datos del paciente, del ala y de la cama. En la parte inferior aparece un renglón por cada medicamento. Si todo se guarda en una sola relación, los datos del paciente, del ala y del medicamento se repiten en cada renglón.
+
+Esa repetición produce tres tipos de anomalías.
+
+\begin{itemize}
+	\item \textbf{Inserción.} No se puede registrar un medicamento nuevo si ningún paciente lo ha recibido, porque el medicamento solo existe dentro de un renglón de administración. Tampoco se puede registrar un ala nueva si todavía no tiene pacientes.
+
+	\item \textbf{Eliminación.} Si se borra el último renglón de un paciente, se pierde la información del medicamento y del ala cuando ya no aparecen en otro renglón. También se pierde el historial de medicamentos del paciente.
+
+	\item \textbf{Actualización.} Si cambia la descripción, la dosis o el método de administración de un medicamento, hay que modificar todos los renglones donde aparece. Si se olvida uno, el mismo medicamento queda con dos descripciones o dos dosis distintas. Lo mismo ocurre si cambia el nombre de un ala.
+\end{itemize}
 
 \paragraph{Dependencias funcionales y suposiciones.}
-\textit{Pendiente.}
+
+Para normalizar el formulario se necesitan varias suposiciones.
+
+\begin{itemize}
+	\item El formulario representa el estado actual del paciente. Cada paciente tiene un solo nombre, está siendo atendido en una sola ala y en una sola cama.
+	      No se modela el historial de traslados.
+
+	\item El número de ala determina el nombre del ala.
+
+	\item El número de medicamento identifica una presentación completa. Esa presentación incluye el principio activo, la dosis y el método de administración. Si cambia la presentación (oral, inyectable, etc), se considera un medicamento distinto y se le asigna otro número. Por eso el nombre puede repetirse entre números distintos y no se usa como llave.
+
+	\item Las unidades por día y la fecha de término se fijan al iniciar el tratamiento. Por eso el paciente, el medicamento y la fecha de inicio determinan ambos valores.
+
+	\item Un paciente puede iniciar varios medicamentos el mismo día.
+
+	\item Un paciente puede repetir el mismo medicamento en periodos distintos, pero no puede tener dos tratamientos del mismo medicamento con la misma fecha de inicio.
+
+	\item Los números de cama son únicos solo dentro de un ala. Por eso el número de cama no determina el número de ala.
+\end{itemize}
+
+Con estas suposiciones, las dependencias funcionales son:
+
+\[
+	\begin{aligned}
+		\attr{NumPaciente}                                              & \to \attr{Nombre}, \attr{NumAla}, \attr{NumCama}                           \\
+		\attr{NumAla}                                                   & \to \attr{NombreAla}                                                       \\
+		\attr{NumMedicamento}                                           & \to \attr{NombreMed}, \attr{Descripcion}, \attr{Dosis}, \attr{MetodoAdmin} \\
+		(\attr{NumPaciente}, \attr{NumMedicamento}, \attr{FechaInicio}) & \to \attr{UnidadesPorDia}, \attr{FechaFin}
+	\end{aligned}
+\]
+
+La forma se puede guardar en cuatro relaciones.
+
+\begin{itemize}
+	\item $\attr{Paciente}(\attr{NumPaciente}, \attr{Nombre}, \attr{NumAla}, \attr{NumCama})$.
+	\item $\attr{Ala}(\attr{NumAla}, \attr{NombreAla})$.
+	\item $\attr{Medicamento}(\attr{NumMedicamento}, \attr{NombreMed}, \attr{Descripcion}, \attr{Dosis}, \attr{MetodoAdmin})$.
+	\item $\attr{Administracion}(\attr{NumPaciente}, \attr{NumMedicamento}, \attr{FechaInicio}, \attr{UnidadesPorDia}, \attr{FechaFin})$.
+\end{itemize}
+
+En $\attr{Paciente}$, $\attr{NumAla}$ es una llave foránea hacia $\attr{Ala}$. En $\attr{Administracion}$, $\attr{NumPaciente}$ es una llave foránea hacia $\attr{Paciente}$ y $\attr{NumMedicamento}$ es una llave foránea hacia $\attr{Medicamento}$.
 
 \paragraph{Llave o llaves de las relaciones planteadas.}
-\textit{Pendiente.}
+
+La relación $\attr{Paciente}$ tiene como llave a $\attr{NumPaciente}$. Ese atributo determina el nombre del paciente, el ala y la cama. No hay otra llave candidata.
+
+La relación $\attr{Ala}$ tiene como llave a $\attr{NumAla}$. Ese atributo determina el nombre del ala.
+
+La relación $\attr{Medicamento}$ tiene como llave a $\attr{NumMedicamento}$. El nombre del medicamento no es llave porque puede repetirse entre presentaciones distintas.
+
+La relación $\attr{Administracion}$ tiene como llave a $(\attr{NumPaciente}, \attr{NumMedicamento}, \attr{FechaInicio})$. El paciente y la fecha de inicio no bastan porque un paciente puede iniciar varios medicamentos el mismo día. El paciente y el medicamento tampoco bastan porque el mismo medicamento puede tener varias rondas en fechas distintas. La fecha de fin no forma parte de la llave porque queda determinada por el paciente, el medicamento y la fecha de inicio.
 
 \paragraph{¿Las relaciones planteadas cumplen con BCNF?}
-\textit{Pendiente.}
+
+Sí. En cada relación, el determinante de toda dependencia funcional no trivial es una superllave.
+
+\begin{itemize}
+	\item En $\attr{Ala}$, la única dependencia no trivial es $\attr{NumAla} \to \attr{NombreAla}$ y $\attr{NumAla}$ es la llave.
+
+	\item En $\attr{Medicamento}$, la única dependencia no trivial es
+	      \[
+		      \attr{NumMedicamento} \to
+		      \attr{NombreMed}, \attr{Descripcion}, \attr{Dosis}, \attr{MetodoAdmin}.
+	      \]
+	      Aquí $\attr{NumMedicamento}$ es la llave. El nombre puede repetirse, pero no determina a los demás atributos.
+
+	\item En $\attr{Paciente}$, la única dependencia no trivial es $\attr{NumPaciente} \to \attr{Nombre}, \attr{NumAla}, \attr{NumCama}$ y $\attr{NumPaciente}$ es la llave. No existe $\attr{NumCama} \to \attr{NumAla}$ porque los números de cama son únicos solo dentro de un ala.
+
+	\item En $\attr{Administracion}$, la llave $(\attr{NumPaciente}, \attr{NumMedicamento}, \attr{FechaInicio})$ determina a $\attr{UnidadesPorDia}$ y $\attr{FechaFin}$. No hay una dependencia con un determinante menor que esa llave, porque un paciente puede tener varios medicamentos el mismo día y el mismo medicamento puede tener varias rondas en fechas distintas.
+\end{itemize}
