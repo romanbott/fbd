@@ -1,0 +1,202 @@
+\documentclass[11pt,letterpaper,spanish]{article}
+
+\usepackage{caption}
+\usepackage{booktabs}   % Para \toprule, \midrule, \bottomrule
+\usepackage{amsmath}    % Para entornos matemáticos avanzados
+\usepackage{amssymb}    % Para símbolos como \bowtie, etc.
+\usepackage{array}      % Para el manejo de columnas en tablas
+
+\usepackage{iftex}
+\ifPDFTeX
+  % --- Setup for pdfLaTeX ---
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+\else
+  % --- Setup for XeLaTeX & LuaLaTeX ---
+  \usepackage{fontspec}
+  \setmainfont{Latin Modern Roman}
+\fi
+
+
+\usepackage[spanish]{babel}
+
+\usepackage{url}
+\usepackage{hyperref}
+\usepackage{geometry}
+\usepackage{svg}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{multicol}
+\usepackage{enumitem}
+
+%% Paquetes caseros
+\usepackage{customcode}
+
+% ==========================================
+% MARCADO DE PROCEDENCIA DE LAS JUSTIFICACIONES
+% (permite distinguir lo tomado de Explicación.pdf
+%  de las propuestas de mejora para poder depurarlas)
+% ==========================================
+\definecolor{propcolor}{RGB}{0,90,160}
+
+\tcbuselibrary{breakable}
+
+\newcommand{\marcaOriginal}{}
+\newcommand{\marcaPropuesta}{\textnormal{\small\textcolor{propcolor}{(propuesta)}}}
+
+\newtcolorbox{cajapropuesta}{
+	colback=propcolor!4,
+	colframe=propcolor,
+	boxrule=0.5pt,
+	arc=2pt,
+	left=5pt, right=5pt, top=5pt, bottom=5pt,
+	breakable
+}
+
+
+
+% Required by biblatex-apa for context-sensitive quotes
+\usepackage{csquotes}
+
+% Load biblatex with official APA 7th edition style
+\usepackage[style=apa, backend=biber]{biblatex}
+\addbibresource{referencias.bib}
+
+
+\geometry{margin=2cm, top=2.5cm, bottom=2.5cm}
+
+\definecolor{headergray}{gray}{0.3}
+\definecolor{rulecolor}{gray}{0.6}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.5pt}
+\fancyhead[L]{\small\textcolor{headergray}{UNIVERSIDAD NACIONAL AUTÓNOMA DE MÉXICO}}
+\fancyhead[R]{\small\textcolor{headergray}{\documentoTitulo}}
+\fancyfoot[L]{\small\textcolor{headergray}{FACULTAD DE CIENCIAS, 2027-I}}
+\fancyfoot[C]{\small\textcolor{headergray}{\thepage}}
+\fancyfoot[R]{\small\textcolor{headergray}{FUNDAMENTOS DE BASES DE DATOS}}
+
+% ==========================================
+% CONFIGURACIÓN DE VARIABLES (EDITAR AQUÍ)
+% ==========================================
+\newcommand{\documentoTitulo}{Practica 08}
+\newcommand{\documentoSubtitulo}{DML. Consultas (Básicas y Avanzadas)}
+
+\newcommand{\profesorNombre}{Gerardo Avilés Rosas}
+
+\newcommand{\ayudanteTeoriaUno}{Oscar Daniel Flores Linares}
+\newcommand{\ayudanteTeoriaDos}{Claudia Itzel Gutiérrez Sánchez}
+
+\newcommand{\ayudanteLabUno}{Ricardo Badillo Macías}
+\newcommand{\ayudanteLabDos}{Rocío Aylin Huerta González}
+
+\newcommand{\equipoNombre}{Dobles Comillas}
+
+\newcommand{\integranteUno}{Contreras Morales Román Ismael}
+\newcommand{\integranteDos}{Cornejo de la mora Iñaki}
+\newcommand{\integranteTres}{Hipólito Felipe Christopher Guillermo}
+\newcommand{\integranteCuatro}{Ledesma Cuevas Eduardo}
+
+% ==========================================
+
+\begin{document}
+
+\thispagestyle{empty}
+
+\begin{center}
+	\vspace*{1cm}
+
+	\begin{tabular}{cc}
+		\includegraphics[width=3cm]{escudos/unam_seal.pdf} & \includegraphics[width=3cm]{escudos/fc_seal.pdf}
+	\end{tabular}
+
+	\vspace{0.8cm}
+	{\LARGE\bfseries UNIVERSIDAD NACIONAL AUTÓNOMA DE MÉXICO}\\[0.3cm]
+	{\large FACULTAD DE CIENCIAS, 2027-I}\\[0.3cm]
+	{\large\bfseries FUNDAMENTOS DE BASES DE DATOS}
+
+	\vspace{1.2cm}
+	{\huge\bfseries \documentoTitulo:}\\[0.3cm]
+	{\Large \documentoSubtitulo}
+
+	\vspace{1.5cm}
+\end{center}
+
+\begin{multicols}{2}
+	\raggedcolumns
+
+	\textbf{PROFESOR:}\\
+	\profesorNombre\\[1.2cm]
+
+	\textbf{AYUDANTES DE TEORÍA:}\\
+	\ayudanteTeoriaUno\\
+	\ayudanteTeoriaDos\\[1.2cm]
+
+	\textbf{AYUDANTES DE LABORATORIO:}\\
+	\ayudanteLabUno\\
+	\ayudanteLabDos\\[1.2cm]
+
+	\columnbreak
+
+	\textbf{EQUIPO:}\\
+	\equipoNombre\\[1.2cm]
+
+	\textbf{INTEGRANTES DEL EQUIPO:}\\
+	\integranteUno\\
+	\integranteDos\\
+	\integranteTres\\
+	\integranteCuatro
+
+\end{multicols}
+
+\vspace{1cm}
+\subsection*{Consulta i}
+Obtener todos los juegos de ritmo y velocidad cuyo costo sea menor o igual a $\$30MXN$. Se debe ordenar los resultados de menor a mayor costo, y si se tiene igual precio por nombre.
+\input{Respuesta/i}
+
+\subsection*{Consulta ii}
+Obtener todos los premios correspondientes al rango de edad adulto, pertenecientes a la categoría de premios medios. Se debe mostrar el nombre, valor aproximado y puntos necesarios, estos valores deberan ser renombrados a valor\_monetario y puntos\_requeridos.
+\input{Respuesta/ii}
+
+\subsection*{Consulta iii}
+Necesitamos saber todas las máquinas que se encuentran en mantenimiento o fuera de servicio en las diferente
+sucursales.
+
+\subsection*{Consulta iv}
+Necesitamos averiguar el inventario de premios de todas las sucursales, incluyendo aquellas que todavía no tienen
+premios registrados en su inventario.
+
+\subsection*{Consulta v}
+Se debe conocer a los cajeros y los encargados de premios de todas las sucursales, deberá aparecer el RFC, nombre, apellido paterno, apellido materno y horario de trabajo.
+
+\subsection*{Consulta vi}
+Se desea identificar a los clientes que han realizado al menos una recarga y que además han realizado al menos un canje de premios.
+
+\subsection*{Consulta vii}
+Debemos conocer a todos los clientes que nunca han realizado un canje.
+
+\subsection*{Consulta viii}
+Se debe calcular el numero de máquinas activas que se tiene en cada sucursal.
+
+\subsection*{Consulta ix}
+Obtener el rendimiento de los jugadores en los diferentes juegos. Para cada juego que se tenga al menos una partida registrada se deberá mostrar, el nombre del juego, tipo de juego, cantidad mínima de puntos obtenidos, cantidad máxima de puntos obtenidos, y el promedio de puntos obtenidos. Se deberá ordenar de mayor a menor promedio de puntos obtenidos.
+
+\subsection*{Consulta x}
+Calcular el dinero obtenido mediante las recargas realizadas durante el mes de noviembre del 2026.
+
+\subsection*{Consulta xi}
+Obtener los premios que han tenido mayor demanda entre los clientes. Se debe conocer el nombre, categoría y cantidad de unidades canjeadas considerando todas las sucursales. Se debe mostrar aquellos premios de los cuales se hayan canjeado al menos 10 unidades. Y mostrar la información ordenada de mayor a menor cantidad de unidades canjeadas.
+
+\subsection*{Consulta xii}
+Identificar a los empleados cuyo salario sea superior al salario promedio de todos los empleados de PuellaGame.(*)
+
+\subsection*{Consulta xiii}
+Identificar todos los juegos que estén en al menos una máquina activa, pero que nunca hayan registrado alguna partida en ninguna de sus máquinas. (*)
+
+\printbibliography
+
+\end{document}
+
+
