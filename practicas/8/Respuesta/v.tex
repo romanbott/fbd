@@ -1,0 +1,29 @@
+\begin{verbatim}
+SELECT
+    rfc,
+    nombre,
+    paterno,
+    materno,
+    horariotrabajo,
+    'Cajero' AS puesto
+    FROM cajero
+
+UNION ALL
+
+SELECT
+    rfc,
+    nombre,
+    paterno,
+    materno,
+    horariotrabajo,
+    'Encargado de premios' AS puesto
+    FROM encargadodepremio
+
+ORDER BY paterno ASC, nombre ASC;
+\end{verbatim}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.7\textwidth]{figuras/v.png}
+    \caption{Consulta v}
+\end{figure}
