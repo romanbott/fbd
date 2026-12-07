@@ -668,7 +668,7 @@ COMMENT ON COLUMN Sucursal.Estatus IS 'Estatus de la sucursal para borrado logic
 COMMENT ON COLUMN Maquina.idMaquina IS 'Identificador de la maquina';
 COMMENT ON COLUMN Maquina.idSucursal IS 'Sucursal donde se encuentra la maquina';
 COMMENT ON COLUMN Maquina.idJuego IS 'Juego que ejecuta la maquina';
-COMMENT ON COLUMN Maquina.Estado IS 'Estado operativo de la maquina';
+COMMENT ON COLUMN Maquina.Estado IS 'Estado operativo de la maquina (Activa, Mantemiento, Baja)';
 
 -- Juego
 COMMENT ON COLUMN Juego.idJuego IS 'Identificador del juego';

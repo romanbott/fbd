@@ -1,5 +1,5 @@
 -- --------------------------------------------------
--- Población de tabala CLiente
+-- Población de tabla CLiente
 -- --------------------------------------------------
 
 insert into Cliente (idCliente, Nombre, Paterno, FechaNacimiento, Sexo) values (1, 'Andrus', 'Gianulli', '1986-08-09', 'Male');
@@ -10,7 +10,7 @@ insert into Cliente (idCliente, Nombre, Paterno, FechaNacimiento, Sexo) values (
 insert into Cliente (idCliente, Nombre, Paterno, FechaNacimiento, Sexo) values (6, 'Franny', 'McCrae', '1978-04-04', 'Male');
 insert into Cliente (idCliente, Nombre, Paterno, FechaNacimiento, Sexo) values (7, 'Ellene', 'Chamberlaine', '1998-07-10', 'Male');
 insert into Cliente (idCliente, Nombre, Paterno, FechaNacimiento, Sexo) values (8, 'Dina', 'Bartlosz', '1970-12-31', 'Female');
-insert into Cliente (idCliente, Nombre, Paterno, FechaNacimiento, Sexo) values (9, 'Joane', 'O''Kane', '1997-04-11', 'Bigender');
+insert into Cliente (idCliente, Nombre, Paterno, FechaNacimiento, Sexo) values (9, 'Joane', 'O''Kane', '1997-04-11', 'Female');
 insert into Cliente (idCliente, Nombre, Paterno, FechaNacimiento, Sexo) values (10, 'Augy', 'Dabnor', '2004-07-08', 'Male');
 insert into Cliente (idCliente, Nombre, Paterno, FechaNacimiento, Sexo) values (11, 'Adelheid', 'Mulcock', '1989-08-17', 'Female');
 insert into Cliente (idCliente, Nombre, Paterno, FechaNacimiento, Sexo) values (12, 'Welbie', 'Abbotson', '1969-06-09', 'Male');
@@ -154,7 +154,7 @@ insert into Cliente (idCliente, Nombre, Paterno, FechaNacimiento, Sexo) values (
 insert into Cliente (idCliente, Nombre, Paterno, FechaNacimiento, Sexo) values (150, 'Stephanie', 'Moorcroft', '1980-05-16', 'Female');
 
 -- --------------------------------------------------
--- Población de tabala Correo_CLiente
+-- Población de tabla Correo_CLiente
 -- --------------------------------------------------
 
 insert into Correo_Cliente (idCliente, correo) values (1, 'cliente.1.425344@puelagame.mx');
@@ -309,7 +309,7 @@ insert into Correo_Cliente (idCliente, correo) values (149, 'cliente.149.63433@p
 insert into Correo_Cliente (idCliente, correo) values (150, 'cliente.150.647199@puelagame.mx');
 
 -- --------------------------------------------------
--- Población de tabala Premio
+-- Población de tabla Premio
 -- --------------------------------------------------
 
 insert into Premio (idPremio, PuntosNecesarios, ValorAprox, RangoEdad, Categoria, Nombre) values (1, 10634, 768.88, '3-12 Infantil', 'Grande', 'Premio 257648');
@@ -464,7 +464,7 @@ insert into Premio (idPremio, PuntosNecesarios, ValorAprox, RangoEdad, Categoria
 insert into Premio (idPremio, PuntosNecesarios, ValorAprox, RangoEdad, Categoria, Nombre) values (150, 1558, 720.31, '18+ Adulto', 'Medio', 'Premio 811660');
 
 -- --------------------------------------------------
--- Población de tabala Sucursal
+-- Población de tabla Sucursal
 -- --------------------------------------------------
 
 insert into Sucursal (idSucursal, Colonia, Estado, Nombre, Horario, Telefono, Calle, NumExterior, NumInterior) values (1, 'Lindavista', 'Ciudad de Mexico', 'PuellaGame Lindavista', '11:00 - 23:00', '5572592830', 'Iowa', '592', 'N/A');
@@ -619,7 +619,7 @@ insert into Sucursal (idSucursal, Colonia, Estado, Nombre, Horario, Telefono, Ca
 insert into Sucursal (idSucursal, Colonia, Estado, Nombre, Horario, Telefono, Calle, NumExterior, NumInterior) values (150, 'Coapa', 'Puebla', 'PuellaGame Coapa', '10:00 - 22:00', '5562395740', 'Logan', '1128', 'N/A');
 
 -- --------------------------------------------------
--- Población de tabala Gerente
+-- Población de tabla Gerente
 -- --------------------------------------------------
 
 insert into Gerente (idSucursal, Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, CedulaProfesional) values (1, 'Denise', 'Corteney', 'Mellings', '1985-11-28', '2009-11-28', 'COMD851128001', 'COMD851128HDFRR001', 29115.18, '10000001');
@@ -774,19 +774,317 @@ insert into Gerente (idSucursal, Nombre, Paterno, Materno, FechaNacimiento, Fech
 insert into Gerente (idSucursal, Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, CedulaProfesional) values (150, 'Eryn', 'Mattsson', 'Yakob', '1996-12-28', '2022-12-28', 'MAYE961228150', 'MAYE961228HDFRR150', 31452.03, '10000150');
 
 -- --------------------------------------------------
--- Población de tabala EncargadoDePremio
+-- Población de tabla EncargadoDePremio
 -- --------------------------------------------------
 
 insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Gabriella', 'Ambroise', 'Dewerson', '1977-04-12', '1997-04-12', 'AMDG770412001', 'AMDG770412HDFEP001', 11413.55, '13:00 - 21:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Brew', 'Harpham', 'Stanborough', '1998-04-18', '2021-07-08', 'HASB980418398', 'HASB980418HDFRR713', 20807.87, '14:00 - 22:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Lilli', 'Gittings', 'Cominello', '1984-11-09', '2026-05-19', 'GICL841109411', 'GICL841109HDFRR899', 24736.74, '09:00 - 17:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Maxy', 'Wickwar', 'Geraldo', '2000-09-21', '2023-03-17', 'WIGM000921908', 'WIGM000921HDFRR295', 19922.09, '09:00 - 17:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Dickie', 'Horsefield', 'Sawney', '1989-06-01', '2021-06-01', 'HOSD890601150', 'HOSD890601HDFRR356', 15118.32, '14:00 - 22:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Othelia', 'Bould', 'Keynes', '1979-04-11', '2018-02-10', 'BOKO790411427', 'BOKO790411HDFRR729', 20829.49, '13:00 - 21:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Lucias', 'Arnaldy', 'Serjeantson', '1997-07-04', '2018-02-10', 'ARSL970704827', 'ARSL970704HDFRR490', 27785.2, '14:00 - 22:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Cob', 'Goodreid', 'Sahnow', '1989-02-16', '2024-03-06', 'GOSC890216251', 'GOSC890216HDFRR879', 11015.81, '14:00 - 22:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('De', 'Le Marchand', 'D''Antonio', '1977-05-10', '2021-04-14', 'LEDD770510534', 'LEDD770510HDFRR521', 21556.46, '13:00 - 21:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Adriana', 'Bronger', 'Patise', '1989-01-23', '2023-05-19', 'BRPA890123682', 'BRPA890123HDFRR534', 29554.96, '13:00 - 21:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Jamil', 'Dainton', 'Nisius', '1990-05-05', '2021-04-08', 'DANJ900505230', 'DANJ900505HDFRR392', 29954.54, '13:00 - 21:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Dian', 'Lake', 'Cattini', '1980-07-26', '2018-09-17', 'LACD800726127', 'LACD800726HDFRR598', 19219.78, '14:00 - 22:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Georgeanna', 'Gisbey', 'Plevin', '1987-05-18', '2025-09-12', 'GIPG870518598', 'GIPG870518HDFRR648', 18565.49, '10:00 - 18:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Evaleen', 'McVeighty', 'Spaduzza', '1977-06-08', '2018-03-06', 'MCSE770608449', 'MCSE770608HDFRR826', 28969.19, '13:00 - 21:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Liva', 'Heinsen', 'Antowski', '1983-04-09', '2026-12-17', 'HEAL830409373', 'HEAL830409HDFRR972', 22433.04, '09:00 - 17:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Hillard', 'Kneale', 'Franken', '1983-12-05', '2022-04-22', 'KNFH831205476', 'KNFH831205HDFRR327', 18644.35, '14:00 - 22:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Aeriell', 'Dmisek', 'Lane', '1977-05-25', '2016-06-15', 'DMLA770525110', 'DMLA770525HDFRR986', 23726.27, '14:00 - 22:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Jeni', 'McKenny', 'Borkin', '1981-02-23', '2021-09-20', 'MCBJ810223277', 'MCBJ810223HDFRR303', 29633.97, '10:00 - 18:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Gothart', 'Westfield', 'Yukhnin', '1983-07-25', '2025-08-18', 'WEYG830725257', 'WEYG830725HDFRR611', 29890.94, '10:00 - 18:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Joy', 'Sapena', 'Kybert', '1998-12-16', '2020-04-25', 'SAKJ981216621', 'SAKJ981216HDFRR706', 29905.31, '09:00 - 17:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Ennis', 'Bennet', 'Rape', '1980-08-02', '2025-07-07', 'BERE800802802', 'BERE800802HDFRR962', 24551.39, '13:00 - 21:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Gillie', 'Abeau', 'Checketts', '1999-07-22', '2019-06-05', 'ABCG990722380', 'ABCG990722HDFRR848', 13532.84, '09:00 - 17:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Puff', 'Ings', 'Scrine', '1999-05-27', '2023-08-18', 'INSP990527371', 'INSP990527HDFRR312', 29687.47, '14:00 - 22:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Katina', 'Mullaly', 'Curd', '2000-01-26', '2023-07-05', 'MUCK000126828', 'MUCK000126HDFRR822', 27986.91, '09:00 - 17:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Harley', 'Sibbald', 'Magee', '1984-01-11', '2025-11-21', 'SIMH840111968', 'SIMH840111HDFRR671', 15470.77, '14:00 - 22:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Franz', 'Blampey', 'Colbertson', '1992-07-22', '2018-09-13', 'BLCF920722487', 'BLCF920722HDFRR947', 12141.63, '14:00 - 22:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Casey', 'Ranklin', 'Bigglestone', '1975-11-26', '2024-01-28', 'RABC751126374', 'RABC751126HDFRR831', 27636.2, '09:00 - 17:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Ibrahim', 'Shotboult', 'Tallboy', '1996-01-01', '2016-11-10', 'SHTI960101401', 'SHTI960101HDFRR687', 26719.93, '14:00 - 22:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Merry', 'Bergin', 'Liley', '1982-04-26', '2021-05-13', 'BELM820426474', 'BELM820426HDFRR285', 19850.37, '13:00 - 21:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Etty', 'Ackenson', 'Speechley', '1987-04-01', '2019-01-06', 'ACSE870401816', 'ACSE870401HDFRR931', 19868.78, '13:00 - 21:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Zerk', 'McCrillis', 'Dealey', '1975-02-28', '2023-03-20', 'MCDZ750228205', 'MCDZ750228HDFRR100', 12974.46, '10:00 - 18:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Prent', 'Bamber', 'Biasio', '1989-06-03', '2021-08-07', 'BABP890603483', 'BABP890603HDFRR762', 10575.92, '13:00 - 21:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Raimundo', 'Haily', 'Andover', '1983-01-11', '2024-08-17', 'HAAR830111488', 'HAAR830111HDFRR472', 21170.45, '13:00 - 21:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Maryl', 'Walczak', 'Mabb', '1989-07-14', '2024-08-28', 'WAMM890714697', 'WAMM890714HDFRR994', 13703.24, '13:00 - 21:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Cairistiona', 'Shwenn', 'Seymer', '1990-12-28', '2025-06-08', 'SHSC901228305', 'SHSC901228HDFRR129', 29034.39, '14:00 - 22:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Rosanna', 'Barabisch', 'Claffey', '2000-04-04', '2022-01-12', 'BACR000404546', 'BACR000404HDFRR428', 10586.58, '10:00 - 18:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Hendrika', 'Lieb', 'Velten', '1988-12-06', '2017-10-11', 'LIVH881206924', 'LIVH881206HDFRR708', 27474.89, '10:00 - 18:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Aleen', 'Rudeforth', 'Fiddler', '1975-08-20', '2019-02-15', 'RUFA750820310', 'RUFA750820HDFRR829', 20105.54, '10:00 - 18:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Jennee', 'Orehead', 'Mawdsley', '1980-03-05', '2025-07-17', 'ORMJ800305862', 'ORMJ800305HDFRR276', 20374.97, '10:00 - 18:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Heath', 'Brockway', 'Hargreaves', '1996-11-02', '2023-10-04', 'BRHH961102334', 'BRHH961102HDFRR247', 24630.81, '13:00 - 21:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Wilone', 'Gerry', 'Shervil', '1995-12-24', '2020-01-18', 'GESW951224192', 'GESW951224HDFRR362', 24191.03, '13:00 - 21:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Callie', 'Pranger', 'Newcomen', '1993-12-26', '2019-07-21', 'PRNC931226284', 'PRNC931226HDFRR934', 10038.97, '14:00 - 22:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Lion', 'Holdron', 'Treves', '1986-10-13', '2025-09-19', 'HOTL861013493', 'HOTL861013HDFRR441', 20478.69, '09:00 - 17:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Rayner', 'Simnel', 'Medina', '1975-03-23', '2023-09-17', 'SIMR750323371', 'SIMR750323HDFRR585', 15998.39, '13:00 - 21:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Leon', 'Blodgett', 'Childs', '1987-02-04', '2022-03-10', 'BLCL870204464', 'BLCL870204HDFRR168', 10729.15, '14:00 - 22:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Ludvig', 'Spring', 'Jurczik', '1979-11-21', '2020-12-05', 'SPJL791121125', 'SPJL791121HDFRR680', 22604.81, '09:00 - 17:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Georgy', 'Ellum', 'Sayse', '1992-07-25', '2017-03-25', 'ELSG920725230', 'ELSG920725HDFRR208', 27411.52, '14:00 - 22:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Merna', 'Bramwich', 'Vaughan', '1978-11-16', '2018-03-14', 'BRVM781116715', 'BRVM781116HDFRR469', 12389.7, '14:00 - 22:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Tamqrah', 'Hannond', 'Bollin', '1986-02-06', '2022-02-24', 'HABT860206413', 'HABT860206HDFRR948', 28650.73, '13:00 - 21:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Sherlocke', 'McInulty', 'Plummer', '1999-04-14', '2023-11-01', 'MCPS990414784', 'MCPS990414HDFRR419', 14192.81, '13:00 - 21:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Adina', 'McDonogh', 'Doidge', '1985-04-01', '2016-10-11', 'MCDA850401857', 'MCDA850401HDFRR994', 12618.21, '10:00 - 18:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Selie', 'Sweetlove', 'Bagehot', '1994-01-23', '2018-11-08', 'SWBS940123705', 'SWBS940123HDFRR214', 21128.4, '14:00 - 22:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Tore', 'Waliszewski', 'Martensen', '1986-10-01', '2018-12-12', 'WAMT861001907', 'WAMT861001HDFRR685', 26663.64, '13:00 - 21:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Eartha', 'Draper', 'Bascombe', '1975-10-07', '2024-05-26', 'DRBE751007243', 'DRBE751007HDFRR351', 21826.82, '14:00 - 22:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Giffard', 'Puckinghorne', 'Brumbye', '1977-12-21', '2021-06-11', 'PUBG771221554', 'PUBG771221HDFRR694', 14650.84, '14:00 - 22:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Langston', 'Bonhill', 'Kuhnhardt', '1985-02-22', '2021-11-02', 'BOKL850222517', 'BOKL850222HDFRR596', 22617.98, '13:00 - 21:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Robb', 'Pegden', 'Amberger', '1980-03-19', '2021-01-09', 'PEAR800319498', 'PEAR800319HDFRR772', 14119.38, '10:00 - 18:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Mickey', 'Bullas', 'Cleghorn', '1993-09-08', '2017-04-04', 'BUCM930908234', 'BUCM930908HDFRR613', 25547.03, '09:00 - 17:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Lezley', 'Brenstuhl', 'Plait', '1985-04-27', '2026-10-20', 'BRPL850427402', 'BRPL850427HDFRR116', 16700.17, '13:00 - 21:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Ardyce', 'Dungey', 'MacRedmond', '1990-10-19', '2022-12-16', 'DUMA901019688', 'DUMA901019HDFRR922', 19219.55, '09:00 - 17:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Keelia', 'Bruce', 'Bridges', '1986-09-13', '2020-05-12', 'BRBK860913151', 'BRBK860913HDFRR631', 20847.5, '14:00 - 22:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Charissa', 'Cuskery', 'Tedorenko', '1995-05-22', '2019-05-01', 'CUTC950522240', 'CUTC950522HDFRR156', 18006.5, '14:00 - 22:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Josephine', 'Macenzy', 'Stent', '1999-11-10', '2021-08-01', 'MASJ991110657', 'MASJ991110HDFRR305', 26691.08, '09:00 - 17:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Elysee', 'Jankowski', 'Essel', '1983-12-26', '2023-08-27', 'JAEE831226422', 'JAEE831226HDFRR140', 20923.49, '10:00 - 18:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Whit', 'Franzewitch', 'Varns', '1975-06-12', '2026-10-04', 'FRVW750612380', 'FRVW750612HDFRR510', 29668.37, '10:00 - 18:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Donica', 'Denisyuk', 'Stonall', '1992-10-04', '2019-10-02', 'DESD921004358', 'DESD921004HDFRR325', 14049.81, '13:00 - 21:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Harlie', 'Pantling', 'Bardsley', '1981-06-09', '2026-04-27', 'PABH810609406', 'PABH810609HDFRR317', 25828.27, '09:00 - 17:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Lyda', 'Duncanson', 'Anwyl', '1978-09-23', '2025-12-16', 'DUAL780923938', 'DUAL780923HDFRR974', 25490.06, '14:00 - 22:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Franni', 'Schwartz', 'Varden', '1991-01-14', '2017-05-12', 'SCVF910114740', 'SCVF910114HDFRR330', 11227.06, '13:00 - 21:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Jeni', 'Burling', 'Hurtado', '1989-03-14', '2020-01-24', 'BUHJ890314979', 'BUHJ890314HDFRR602', 20379.52, '14:00 - 22:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Brade', 'Vedenisov', 'Euler', '2000-09-14', '2019-05-06', 'VEEB000914489', 'VEEB000914HDFRR896', 24102.18, '14:00 - 22:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Ruperto', 'Sherrard', 'Insoll', '1981-11-14', '2024-05-04', 'SHIR811114277', 'SHIR811114HDFRR547', 12475.56, '14:00 - 22:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Ricky', 'Brunker', 'Hurdiss', '1980-03-09', '2026-02-16', 'BRHR800309558', 'BRHR800309HDFRR791', 20542.58, '09:00 - 17:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Emilie', 'Pepperrall', 'Byk', '1993-02-15', '2024-11-10', 'PEBE930215524', 'PEBE930215HDFRR608', 24954.68, '13:00 - 21:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Glori', 'Yandle', 'Jemison', '1988-08-04', '2023-03-07', 'YAJG880804100', 'YAJG880804HDFRR773', 25018.45, '14:00 - 22:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Chelsey', 'Storry', 'Musker', '1987-11-06', '2019-06-21', 'STMC871106114', 'STMC871106HDFRR398', 20456.07, '09:00 - 17:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Jeffy', 'Moscone', 'Antecki', '2000-02-17', '2017-03-24', 'MOAJ000217528', 'MOAJ000217HDFRR599', 12066.62, '10:00 - 18:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Inesita', 'Manz', 'Davie', '1986-12-03', '2026-10-07', 'MADI861203461', 'MADI861203HDFRR159', 12564.54, '13:00 - 21:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Maura', 'Old', 'Woodberry', '1975-09-18', '2018-09-26', 'OLWM750918934', 'OLWM750918HDFRR240', 13532.14, '09:00 - 17:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Rozalin', 'Tacey', 'MacCaughey', '1985-04-11', '2022-09-22', 'TAMR850411946', 'TAMR850411HDFRR518', 22345.91, '10:00 - 18:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Arney', 'Glashby', 'Berrycloth', '1985-06-09', '2019-01-10', 'GLBA850609781', 'GLBA850609HDFRR884', 27743.68, '09:00 - 17:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Ezri', 'Cossons', 'Greve', '1978-05-03', '2026-05-07', 'COGE780503488', 'COGE780503HDFRR366', 24989.96, '13:00 - 21:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Aylmar', 'Ferrarotti', 'Hartigan', '1992-03-02', '2019-08-02', 'FEHA920302864', 'FEHA920302HDFRR850', 17979.03, '13:00 - 21:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Even', 'Keinrat', 'Gostage', '1978-07-26', '2026-09-19', 'KEGE780726343', 'KEGE780726HDFRR814', 22353.32, '10:00 - 18:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Jephthah', 'Mellmoth', 'Hoggan', '1975-09-22', '2016-10-20', 'MEHJ750922337', 'MEHJ750922HDFRR491', 9852.66, '09:00 - 17:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Ansel', 'Armor', 'Clough', '1980-08-07', '2018-11-18', 'ARCA800807559', 'ARCA800807HDFRR944', 17063.36, '13:00 - 21:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Hillery', 'Tuckwood', 'Weatherburn', '1983-03-26', '2024-05-16', 'TUWH830326743', 'TUWH830326HDFRR870', 26935.3, '13:00 - 21:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Gordy', 'Shovelton', 'Pim', '1996-01-04', '2026-04-03', 'SHPG960104792', 'SHPG960104HDFRR538', 28859.34, '14:00 - 22:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Chantal', 'Fassman', 'Caldaro', '1991-09-04', '2024-02-05', 'FACC910904818', 'FACC910904HDFRR727', 16453.74, '13:00 - 21:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Luelle', 'Cordeau', 'Flack', '2000-11-10', '2017-11-24', 'COFL001110988', 'COFL001110HDFRR940', 26505.79, '09:00 - 17:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Dael', 'Gillfillan', 'Joder', '1986-02-21', '2020-08-02', 'GIJD860221681', 'GIJD860221HDFRR626', 29719.35, '09:00 - 17:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Shanda', 'Lorkings', 'Brewerton', '1976-03-10', '2025-08-23', 'LOBS760310227', 'LOBS760310HDFRR780', 26291.61, '13:00 - 21:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Lennie', 'Ielden', 'Magill', '1989-01-28', '2020-09-06', 'IEML890128629', 'IEML890128HDFRR133', 21432.49, '09:00 - 17:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Tarrah', 'Brigg', 'MacWhirter', '1991-10-23', '2025-10-20', 'BRMT911023446', 'BRMT911023HDFRR275', 28651.5, '13:00 - 21:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Kellen', 'Roddie', 'Lucchi', '1989-03-27', '2023-01-12', 'ROLK890327502', 'ROLK890327HDFRR275', 21831.14, '10:00 - 18:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Saxon', 'Popple', 'Aartsen', '2000-09-10', '2018-12-07', 'POAS000910238', 'POAS000910HDFRR921', 15988.12, '14:00 - 22:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Thibaud', 'Dawdry', 'MacIlhagga', '1994-06-24', '2025-10-19', 'DAMT940624535', 'DAMT940624HDFRR751', 24261.03, '10:00 - 18:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Clareta', 'Dumini', 'Windus', '1986-03-14', '2024-10-02', 'DUWC860314920', 'DUWC860314HDFRR145', 11895.82, '10:00 - 18:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Roxy', 'Whittlesea', 'Garrad', '1986-02-20', '2019-02-23', 'WHGR860220113', 'WHGR860220HDFRR433', 14361.7, '09:00 - 17:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Murdock', 'Puddin', 'Pinchbeck', '1981-07-12', '2020-04-06', 'PUPM810712817', 'PUPM810712HDFRR183', 15416.55, '09:00 - 17:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Birk', 'Raisbeck', 'Lovering', '1995-07-18', '2017-11-28', 'RALB950718897', 'RALB950718HDFRR101', 14528.89, '10:00 - 18:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Nadean', 'Gilberthorpe', 'Suston', '1999-03-01', '2020-09-06', 'GISN990301655', 'GISN990301HDFRR741', 11003.61, '14:00 - 22:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Delinda', 'Davidov', 'Kilbane', '1990-04-11', '2024-07-17', 'DAKD900411193', 'DAKD900411HDFRR203', 16816.92, '09:00 - 17:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Dorine', 'Fessler', 'Grew', '1980-09-18', '2023-02-24', 'FEGD800918100', 'FEGD800918HDFRR955', 13073.47, '09:00 - 17:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Andrei', 'Greensted', 'Bonnett', '1984-07-01', '2023-07-02', 'GRBA840701389', 'GRBA840701HDFRR554', 21404.48, '09:00 - 17:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Domingo', 'Renon', 'Rhymer', '1991-03-01', '2019-09-28', 'RERD910301405', 'RERD910301HDFRR327', 24180.39, '13:00 - 21:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Alisander', 'Rhys', 'Hampshaw', '1982-08-19', '2018-02-22', 'RHHA820819522', 'RHHA820819HDFRR731', 21035.4, '13:00 - 21:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Christian', 'Seville', 'Giroldi', '1987-02-10', '2024-07-26', 'SEGC870210914', 'SEGC870210HDFRR818', 29531.23, '14:00 - 22:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Joellen', 'Vickerman', 'Delaprelle', '1997-01-10', '2019-12-01', 'VIDJ970110790', 'VIDJ970110HDFRR961', 15352.2, '14:00 - 22:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Armin', 'Kleiser', 'Niece', '1980-06-06', '2016-03-23', 'KLNA800606315', 'KLNA800606HDFRR362', 17352.56, '13:00 - 21:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Linda', 'Murden', 'Brogioni', '1977-11-02', '2020-10-09', 'MUBL771102350', 'MUBL771102HDFRR145', 22397.1, '09:00 - 17:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('August', 'Wix', 'Solomonides', '1977-01-14', '2023-11-27', 'WISA770114120', 'WISA770114HDFRR551', 13696.98, '10:00 - 18:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Waly', 'Aimable', 'Loblie', '2000-04-22', '2021-11-08', 'AILW000422973', 'AILW000422HDFRR132', 11104.11, '10:00 - 18:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Kathie', 'Lorant', 'Hewkin', '1990-04-21', '2018-01-28', 'LOHK900421954', 'LOHK900421HDFRR871', 12351.1, '13:00 - 21:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Marin', 'Connock', 'Blackboro', '1989-05-07', '2025-01-01', 'COBM890507702', 'COBM890507HDFRR940', 29311.71, '14:00 - 22:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Cathie', 'Bateson', 'Goodboddy', '1981-07-25', '2025-03-01', 'BAGC810725578', 'BAGC810725HDFRR750', 22040.95, '09:00 - 17:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Jody', 'Shotboulte', 'Blakeslee', '1975-02-13', '2019-07-27', 'SHBJ750213213', 'SHBJ750213HDFRR840', 25960.13, '10:00 - 18:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Terrell', 'Gors', 'Scadden', '1978-04-19', '2025-04-02', 'GOST780419445', 'GOST780419HDFRR585', 25387.57, '10:00 - 18:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Bourke', 'Tatum', 'Keuntje', '1996-07-19', '2023-03-12', 'TAKB960719209', 'TAKB960719HDFRR119', 20400.96, '13:00 - 21:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Winnah', 'Finlay', 'Colquhoun', '1994-06-04', '2018-03-12', 'FICW940604615', 'FICW940604HDFRR503', 26036.03, '13:00 - 21:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Cyndy', 'Dimitrescu', 'Blackmuir', '1975-10-20', '2021-01-21', 'DIBC751020782', 'DIBC751020HDFRR225', 23955.54, '13:00 - 21:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Seka', 'Watton', 'Bandy', '1994-02-14', '2024-09-15', 'WABS940214149', 'WABS940214HDFRR769', 20956.99, '13:00 - 21:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Boote', 'Moyers', 'Burrel', '1985-09-14', '2017-05-18', 'MOBB850914680', 'MOBB850914HDFRR677', 16564.47, '14:00 - 22:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Jessi', 'Kebbell', 'Rabbage', '1995-09-26', '2017-02-15', 'KERJ950926688', 'KERJ950926HDFRR258', 29249.8, '10:00 - 18:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Stafani', 'Borres', 'Jovis', '1999-10-15', '2023-09-27', 'BOJS991015509', 'BOJS991015HDFRR448', 20507.83, '10:00 - 18:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Estele', 'Bartolic', 'Antecki', '1986-11-25', '2016-09-24', 'BAAE861125262', 'BAAE861125HDFRR579', 22366.17, '09:00 - 17:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Harper', 'Sayles', 'Bosenworth', '1976-12-26', '2018-03-16', 'SABH761226535', 'SABH761226HDFRR201', 27639.4, '10:00 - 18:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Prudy', 'Bohlmann', 'Gagan', '1985-02-26', '2021-01-26', 'BOGP850226794', 'BOGP850226HDFRR656', 18216.13, '13:00 - 21:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Deni', 'Bennitt', 'Stille', '1991-11-26', '2016-07-24', 'BESD911126320', 'BESD911126HDFRR278', 12626.13, '09:00 - 17:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Nannette', 'Eusden', 'O''Fihily', '1982-12-03', '2017-11-08', 'EUON821203257', 'EUON821203HDFRR378', 23332.82, '09:00 - 17:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Stacey', 'Lockier', 'Labbett', '1984-08-07', '2016-08-11', 'LOLS840807679', 'LOLS840807HDFRR768', 12106.66, '14:00 - 22:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Jonathan', 'Pizzie', 'Smart', '1978-03-10', '2017-08-13', 'PISJ780310981', 'PISJ780310HDFRR458', 16785.8, '10:00 - 18:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Lucille', 'Blesing', 'Errichi', '1993-02-01', '2017-04-09', 'BLEL930201449', 'BLEL930201HDFRR174', 21772.35, '10:00 - 18:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Jere', 'Gerge', 'Issakov', '1999-10-12', '2017-11-05', 'GEIJ991012987', 'GEIJ991012HDFRR397', 17529.89, '14:00 - 22:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Lorenzo', 'Bandy', 'Welfair', '1998-08-28', '2026-02-10', 'BAWL980828810', 'BAWL980828HDFRR234', 14058.8, '13:00 - 21:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Fianna', 'Phipard-Shears', 'Tuckett', '1999-04-21', '2018-09-04', 'PHTF990421949', 'PHTF990421HDFRR456', 11842.21, '14:00 - 22:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Lexis', 'Feavearyear', 'Fennelly', '1980-07-09', '2024-05-08', 'FEFL800709640', 'FEFL800709HDFRR404', 10300.24, '09:00 - 17:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Jarrod', 'Rivard', 'Salway', '1987-08-02', '2016-01-12', 'RISJ870802944', 'RISJ870802HDFRR215', 18371.7, '13:00 - 21:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Cleo', 'Endicott', 'Dragonette', '1986-06-28', '2020-07-23', 'ENDC860628306', 'ENDC860628HDFRR526', 28595.13, '14:00 - 22:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Janina', 'Victory', 'Pabelik', '1999-09-12', '2022-09-09', 'VIPJ990912746', 'VIPJ990912HDFRR840', 10913.92, '13:00 - 21:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Granger', 'Burleigh', 'Lenthall', '1981-12-26', '2022-07-15', 'BULG811226713', 'BULG811226HDFRR308', 26722.83, '09:00 - 17:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Estelle', 'Thorald', 'But', '1988-12-05', '2019-02-23', 'THBE881205212', 'THBE881205HDFRR398', 17334.78, '14:00 - 22:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Marven', 'Rawstorne', 'Gunstone', '1991-05-26', '2022-12-16', 'RAGM910526467', 'RAGM910526HDFRR320', 18363.69, '10:00 - 18:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Gearalt', 'Guinery', 'Tinan', '1995-03-22', '2023-12-22', 'GUTG950322394', 'GUTG950322HDFRR348', 19782.47, '13:00 - 21:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Eartha', 'Lisle', 'Monshall', '1976-09-15', '2024-12-23', 'LIME760915688', 'LIME760915HDFRR876', 23254.23, '14:00 - 22:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Julia', 'Haddacks', 'Balk', '1996-10-07', '2022-08-20', 'HABJ961007535', 'HABJ961007HDFRR233', 20725.65, '13:00 - 21:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Frazer', 'Martignoni', 'Camous', '1990-09-27', '2025-06-28', 'MACF900927818', 'MACF900927HDFRR748', 19651.72, '13:00 - 21:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Harwell', 'Elflain', 'Palombi', '1988-04-25', '2026-10-02', 'ELPH880425813', 'ELPH880425HDFRR758', 23133.28, '10:00 - 18:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Dame', 'Correa', 'Hurdwell', '1981-08-16', '2025-11-03', 'COHD810816988', 'COHD810816HDFRR851', 12945.03, '10:00 - 18:00');
+insert into EncargadoDePremio (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Dominick', 'Hinchshaw', 'Titterell', '1990-08-02', '2025-07-13', 'HITD900802107', 'HITD900802HDFRR254', 14879.73, '13:00 - 21:00');
 
 -- --------------------------------------------------
--- Población de tabala Cajero
+-- Población de tabla Cajero
 -- --------------------------------------------------
 
 insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Victor', 'Inns', 'Iveagh', '1985-11-18', '2005-11-18', 'INIV851118001', 'INIV851118HDFCP001', 14761.15, '13:00 - 21:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Hannah', 'Ayre', 'Exall', '1992-07-09', '2026-05-12', 'AYEH920709356', 'AYEH920709HDFRR936', 27800.78, '10:00 - 18:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Enid', 'Tredger', 'Muspratt', '1977-02-12', '2017-08-11', 'TRME770212286', 'TRME770212HDFRR572', 25280.37, '13:00 - 21:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Yank', 'Acey', 'Avory', '1976-10-07', '2020-07-18', 'ACAY761007571', 'ACAY761007HDFRR101', 21413.06, '14:00 - 22:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Kayle', 'Dehm', 'Winspar', '1986-09-15', '2021-06-08', 'DEWK860915849', 'DEWK860915HDFRR859', 21109.44, '09:00 - 17:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Brita', 'Huzzey', 'Rookledge', '1978-12-15', '2023-06-01', 'HURB781215396', 'HURB781215HDFRR195', 20634.85, '14:00 - 22:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Else', 'Kipping', 'Hirtzmann', '1983-01-19', '2022-08-13', 'KIHE830119275', 'KIHE830119HDFRR713', 27417.82, '14:00 - 22:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Thekla', 'Pothecary', 'Tomaini', '1989-09-02', '2019-01-01', 'POTT890902718', 'POTT890902HDFRR257', 14645.88, '09:00 - 17:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Esther', 'Syphas', 'Saul', '1995-07-22', '2024-12-22', 'SYSE950722779', 'SYSE950722HDFRR104', 28183.69, '09:00 - 17:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Markos', 'Pray', 'McLice', '1998-11-16', '2016-11-12', 'PRMM981116457', 'PRMM981116HDFRR428', 21675.24, '09:00 - 17:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Philippe', 'Springthorp', 'Busek', '1986-05-13', '2017-12-02', 'SPBP860513189', 'SPBP860513HDFRR915', 25824.7, '10:00 - 18:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Ted', 'Fashion', 'Currm', '1988-06-27', '2026-06-14', 'FACT880627851', 'FACT880627HDFRR428', 26065.1, '13:00 - 21:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Christoforo', 'McBeth', 'Reside', '1975-04-10', '2026-12-10', 'MCRC750410183', 'MCRC750410HDFRR412', 29781.02, '14:00 - 22:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Tamiko', 'Pennetta', 'Cescotti', '1981-02-22', '2020-09-27', 'PECT810222880', 'PECT810222HDFRR669', 26401.6, '14:00 - 22:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Nicky', 'Dennis', 'Kemball', '1988-11-16', '2025-04-17', 'DEKN881116613', 'DEKN881116HDFRR347', 23578.65, '13:00 - 21:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Neel', 'Kirkham', 'Overstone', '1987-07-16', '2019-08-05', 'KION870716578', 'KION870716HDFRR141', 14866.8, '13:00 - 21:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Calli', 'Huggan', 'Kliemke', '1985-10-20', '2025-01-02', 'HUKC851020695', 'HUKC851020HDFRR349', 15297.06, '09:00 - 17:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Lissi', 'Alexandersson', 'Deeney', '1995-06-17', '2018-12-13', 'ALDL950617487', 'ALDL950617HDFRR315', 20921.47, '14:00 - 22:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Ninnetta', 'Tunder', 'Blackborn', '1982-05-08', '2023-07-17', 'TUBN820508364', 'TUBN820508HDFRR684', 15562.57, '14:00 - 22:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Berte', 'Livingstone', 'Duer', '1982-03-26', '2025-12-24', 'LIDB820326231', 'LIDB820326HDFRR293', 19009.56, '10:00 - 18:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Jan', 'Tiptaft', 'Crippes', '1983-11-01', '2025-05-16', 'TICJ831101210', 'TICJ831101HDFRR750', 13171.67, '13:00 - 21:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Barb', 'Stroud', 'Rayne', '1985-12-20', '2021-04-17', 'STRB851220319', 'STRB851220HDFRR849', 14789.17, '09:00 - 17:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Carin', 'Taile', 'Sheron', '1995-06-15', '2018-07-16', 'TASC950615294', 'TASC950615HDFRR202', 11905.34, '10:00 - 18:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Flin', 'Gingle', 'Domek', '1994-05-24', '2016-05-16', 'GIDF940524452', 'GIDF940524HDFRR733', 16381.64, '13:00 - 21:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Tally', 'Caris', 'Jirusek', '1999-08-14', '2024-07-26', 'CAJT990814671', 'CAJT990814HDFRR552', 25948.79, '14:00 - 22:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Patton', 'Tod', 'McCaskill', '1994-06-18', '2026-08-22', 'TOMP940618340', 'TOMP940618HDFRR147', 26024.61, '14:00 - 22:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Karney', 'McDugal', 'Devitt', '1999-01-19', '2022-01-27', 'MCDK990119616', 'MCDK990119HDFRR748', 25048.26, '09:00 - 17:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Aridatha', 'Woodthorpe', 'Gosnall', '1975-12-11', '2021-07-01', 'WOGA751211747', 'WOGA751211HDFRR298', 27330.11, '09:00 - 17:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Sophia', 'Erik', 'Wride', '1991-08-08', '2022-03-23', 'ERWS910808368', 'ERWS910808HDFRR633', 22167.28, '14:00 - 22:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Marie', 'Hourahan', 'Retter', '1981-02-07', '2022-05-09', 'HORM810207468', 'HORM810207HDFRR245', 23700.54, '14:00 - 22:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Marlo', 'Northcliffe', 'Davidwitz', '1989-09-07', '2020-04-18', 'NODM890907139', 'NODM890907HDFRR297', 25472.28, '13:00 - 21:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Letti', 'De Carteret', 'Humble', '1989-10-16', '2023-02-27', 'DEHL891016189', 'DEHL891016HDFRR813', 17838.03, '14:00 - 22:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Xerxes', 'Shewsmith', 'Tille', '1976-01-14', '2024-11-17', 'SHTX760114585', 'SHTX760114HDFRR345', 16181.09, '13:00 - 21:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Taffy', 'Cheyney', 'McGougan', '1998-12-12', '2025-05-08', 'CHMT981212780', 'CHMT981212HDFRR570', 29415.71, '09:00 - 17:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Fritz', 'Westberg', 'Outridge', '1991-08-09', '2021-10-14', 'WEOF910809344', 'WEOF910809HDFRR281', 26670.41, '14:00 - 22:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Arthur', 'Poone', 'des Remedios', '1981-08-19', '2021-04-07', 'PODA810819109', 'PODA810819HDFRR807', 22875.64, '14:00 - 22:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Shell', 'Ripsher', 'Berlin', '1982-01-17', '2020-03-06', 'RIBS820117780', 'RIBS820117HDFRR428', 10090.15, '09:00 - 17:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Georgette', 'Matushenko', 'Portal', '1999-07-06', '2022-04-07', 'MAPG990706867', 'MAPG990706HDFRR489', 18368.81, '10:00 - 18:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Alvie', 'Marner', 'Etheredge', '1983-01-13', '2019-03-23', 'MAEA830113938', 'MAEA830113HDFRR125', 20688.6, '10:00 - 18:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Constantino', 'Everly', 'Algate', '1983-04-23', '2017-05-13', 'EVAC830423382', 'EVAC830423HDFRR249', 26415.7, '14:00 - 22:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Abey', 'Jeavons', 'Brokenshaw', '1976-07-11', '2019-10-18', 'JEBA760711685', 'JEBA760711HDFRR576', 19594.37, '09:00 - 17:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Almire', 'Durban', 'McCloy', '1996-02-26', '2026-03-02', 'DUMA960226816', 'DUMA960226HDFRR377', 24749.83, '14:00 - 22:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Amberly', 'Vassar', 'Truckett', '1998-05-09', '2025-12-08', 'VATA980509136', 'VATA980509HDFRR228', 13933.77, '10:00 - 18:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Laurella', 'Heliar', 'Wade', '1997-09-12', '2017-12-09', 'HEWL970912269', 'HEWL970912HDFRR528', 23095.24, '09:00 - 17:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Gwynne', 'Ochterlony', 'Skitral', '1985-09-03', '2020-09-20', 'OCSG850903183', 'OCSG850903HDFRR672', 24486.07, '13:00 - 21:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Booth', 'MacAughtrie', 'Self', '1975-10-26', '2017-04-14', 'MASB751026266', 'MASB751026HDFRR399', 19975.86, '09:00 - 17:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Abbi', 'Duhig', 'Shovell', '1977-11-27', '2018-09-17', 'DUSA771127424', 'DUSA771127HDFRR373', 24967.25, '09:00 - 17:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Malanie', 'Le Provest', 'Alpes', '1994-08-13', '2020-07-24', 'LEAM940813895', 'LEAM940813HDFRR653', 19271.74, '09:00 - 17:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Alonzo', 'Scates', 'Cree', '1984-09-09', '2019-04-18', 'SCCA840909827', 'SCCA840909HDFRR902', 21618.04, '10:00 - 18:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Ange', 'Huglin', 'Keywood', '1987-04-11', '2018-03-03', 'HUKA870411427', 'HUKA870411HDFRR722', 25416.36, '13:00 - 21:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Mitchell', 'Harse', 'Garett', '1999-09-25', '2026-03-22', 'HAGM990925156', 'HAGM990925HDFRR783', 27034.97, '13:00 - 21:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Nananne', 'Hyndley', 'Well', '1982-01-17', '2025-02-15', 'HYWN820117171', 'HYWN820117HDFRR733', 23510.4, '10:00 - 18:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Sterne', 'Woolford', 'Petrov', '1982-11-10', '2022-12-16', 'WOPS821110393', 'WOPS821110HDFRR651', 28649.67, '09:00 - 17:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Fiann', 'McGrayle', 'Ritchley', '2000-07-11', '2018-07-23', 'MCRF000711706', 'MCRF000711HDFRR661', 10890.97, '10:00 - 18:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Roselle', 'Biernat', 'Bristow', '1976-03-10', '2017-03-27', 'BIBR760310362', 'BIBR760310HDFRR925', 14688.65, '14:00 - 22:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Janenna', 'Sisselot', 'Grimsdith', '1984-04-12', '2024-08-07', 'SIGJ840412703', 'SIGJ840412HDFRR985', 19729.98, '10:00 - 18:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Waring', 'Benedit', 'Downer', '1993-08-04', '2016-03-16', 'BEDW930804857', 'BEDW930804HDFRR228', 23877.66, '14:00 - 22:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Vernon', 'Skotcher', 'Urpeth', '1981-10-21', '2021-03-10', 'SKUV811021126', 'SKUV811021HDFRR693', 16109.34, '14:00 - 22:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Gale', 'Michin', 'Vanezis', '1980-01-15', '2024-11-05', 'MIVG800115800', 'MIVG800115HDFRR902', 13079.47, '10:00 - 18:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Gabi', 'Geale', 'Brouwer', '1991-03-21', '2024-06-05', 'GEBG910321838', 'GEBG910321HDFRR161', 11918.13, '09:00 - 17:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Abby', 'Routhorn', 'Mc Grath', '1992-01-12', '2017-10-21', 'ROMA920112139', 'ROMA920112HDFRR527', 25077.63, '14:00 - 22:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Timotheus', 'Baylay', 'Jurczak', '2000-01-17', '2024-03-11', 'BAJT000117354', 'BAJT000117HDFRR983', 26412.1, '13:00 - 21:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Nickolai', 'Duffit', 'Tomasian', '1991-08-25', '2021-01-05', 'DUTN910825762', 'DUTN910825HDFRR824', 29217.03, '09:00 - 17:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Joanne', 'Krishtopaittis', 'Emberton', '1993-09-14', '2023-05-07', 'KREJ930914823', 'KREJ930914HDFRR952', 27760.07, '13:00 - 21:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Shanta', 'Barneveld', 'Loweth', '1979-03-09', '2023-01-12', 'BALS790309994', 'BALS790309HDFRR384', 19059.04, '14:00 - 22:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Sherie', 'Cuttles', 'Grouen', '1980-03-25', '2026-09-23', 'CUGS800325213', 'CUGS800325HDFRR177', 23877.97, '13:00 - 21:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Valentina', 'Knoller', 'Pautot', '1983-04-14', '2020-06-22', 'KNPV830414831', 'KNPV830414HDFRR280', 12071.48, '09:00 - 17:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Bucky', 'Morston', 'Gowen', '1999-07-07', '2019-08-11', 'MOGB990707990', 'MOGB990707HDFRR434', 22491.31, '09:00 - 17:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Hymie', 'Ugolini', 'Bakesef', '1990-12-12', '2023-07-19', 'UGBH901212735', 'UGBH901212HDFRR163', 27224.04, '09:00 - 17:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Job', 'Pegden', 'Strowan', '1976-09-23', '2019-02-04', 'PESJ760923154', 'PESJ760923HDFRR763', 13096.92, '13:00 - 21:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Frederik', 'Tritten', 'Pendrigh', '1984-07-06', '2024-06-06', 'TRPF840706854', 'TRPF840706HDFRR453', 18799.72, '09:00 - 17:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Avivah', 'Nicklin', 'Kamall', '1995-12-01', '2020-07-08', 'NIKA951201140', 'NIKA951201HDFRR330', 16416.88, '14:00 - 22:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Sarge', 'Seiler', 'Bootell', '1985-03-02', '2017-04-18', 'SEBS850302381', 'SEBS850302HDFRR196', 24155.78, '13:00 - 21:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Barbey', 'Jirik', 'Pechell', '1982-06-04', '2018-09-07', 'JIPB820604915', 'JIPB820604HDFRR394', 28952.27, '10:00 - 18:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Cathryn', 'Keri', 'Nissle', '1988-01-10', '2018-07-26', 'KENC880110423', 'KENC880110HDFRR170', 11346.06, '09:00 - 17:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Doyle', 'Murtell', 'Flannigan', '1990-05-11', '2024-02-14', 'MUFD900511104', 'MUFD900511HDFRR417', 19531.89, '10:00 - 18:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Cristabel', 'Flieg', 'Blanc', '1982-03-23', '2023-11-13', 'FLBC820323113', 'FLBC820323HDFRR901', 25447.24, '10:00 - 18:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Hewet', 'Trever', 'Welfair', '1978-01-06', '2017-10-18', 'TRWH780106260', 'TRWH780106HDFRR789', 13423.01, '14:00 - 22:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Tresa', 'Walsom', 'Shannon', '1990-10-13', '2016-04-17', 'WAST901013305', 'WAST901013HDFRR804', 20436.22, '13:00 - 21:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Holly-anne', 'Tatton', 'Lippiello', '2000-04-22', '2023-01-27', 'TALH000422389', 'TALH000422HDFRR409', 23811.71, '13:00 - 21:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Irv', 'Mullaney', 'Peebles', '1976-02-22', '2018-01-16', 'MUPI760222693', 'MUPI760222HDFRR706', 29568.63, '09:00 - 17:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Sarina', 'Guyonnet', 'Cowitz', '1986-07-16', '2018-07-13', 'GUCS860716963', 'GUCS860716HDFRR452', 13860.2, '10:00 - 18:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Carmine', 'Volonte', 'Poutress', '1984-12-12', '2024-02-23', 'VOPC841212767', 'VOPC841212HDFRR729', 26169.66, '14:00 - 22:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Rosalyn', 'Instrell', 'Whitwham', '1995-03-08', '2022-02-16', 'INWR950308403', 'INWR950308HDFRR314', 15037.88, '14:00 - 22:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Philippe', 'Filisov', 'Bowskill', '1999-03-17', '2022-03-07', 'FIBP990317930', 'FIBP990317HDFRR859', 11679.24, '09:00 - 17:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Nicolea', 'Mathevet', 'Braferton', '1988-01-11', '2016-09-23', 'MABN880111740', 'MABN880111HDFRR186', 28851.49, '10:00 - 18:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Glad', 'Weatherdon', 'Pughsley', '1988-11-20', '2023-07-17', 'WEPG881120208', 'WEPG881120HDFRR449', 15347.44, '10:00 - 18:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Tommy', 'Gurnay', 'Liddyard', '2000-04-26', '2026-05-05', 'GULT000426734', 'GULT000426HDFRR479', 29702.16, '13:00 - 21:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Farly', 'Meenan', 'Reade', '1985-04-24', '2025-06-25', 'MERF850424452', 'MERF850424HDFRR850', 22171.79, '14:00 - 22:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Allsun', 'Bruhn', 'Melbourn', '1982-07-07', '2023-05-23', 'BRMA820707500', 'BRMA820707HDFRR646', 19389.95, '13:00 - 21:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Garrott', 'Lakin', 'Roja', '1998-01-01', '2019-11-18', 'LARG980101520', 'LARG980101HDFRR257', 18196.05, '13:00 - 21:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Bennett', 'Corkhill', 'McKennan', '1979-04-26', '2017-10-20', 'COMB790426292', 'COMB790426HDFRR326', 22042.2, '14:00 - 22:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Norrie', 'Godspede', 'Jochens', '1981-02-03', '2022-02-15', 'GOJN810203665', 'GOJN810203HDFRR802', 25024.67, '13:00 - 21:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Kelvin', 'Gives', 'Baylie', '1990-10-25', '2017-04-04', 'GIBK901025372', 'GIBK901025HDFRR143', 24174.02, '10:00 - 18:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Rivalee', 'Iacomelli', 'Kensy', '1993-10-17', '2019-07-02', 'IAKR931017432', 'IAKR931017HDFRR745', 26217.27, '10:00 - 18:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Julio', 'Rountree', 'Yosifov', '1976-04-02', '2020-12-10', 'ROYJ760402942', 'ROYJ760402HDFRR887', 11975.52, '14:00 - 22:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Shirley', 'Moye', 'Parrett', '1995-12-18', '2019-06-09', 'MOPS951218555', 'MOPS951218HDFRR753', 9834.14, '13:00 - 21:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Florry', 'Ballston', 'Baudassi', '1979-01-27', '2020-09-04', 'BABF790127580', 'BABF790127HDFRR834', 21963.95, '10:00 - 18:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Chuck', 'Cashmore', 'Scanterbury', '1985-08-06', '2020-07-14', 'CASC850806144', 'CASC850806HDFRR234', 28159.92, '10:00 - 18:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Denny', 'Gemson', 'Duddin', '1990-12-11', '2026-09-15', 'GEDD901211223', 'GEDD901211HDFRR492', 13344.19, '09:00 - 17:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Bradly', 'Stolte', 'Barke', '2000-03-27', '2023-02-08', 'STBB000327114', 'STBB000327HDFRR691', 18638.42, '13:00 - 21:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Suellen', 'O''Connor', 'Spark', '1981-09-07', '2019-03-20', 'O''SS810907829', 'O''SS810907HDFRR432', 16380.91, '13:00 - 21:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Luci', 'Showler', 'Odell', '1978-10-23', '2018-03-15', 'SHOL781023461', 'SHOL781023HDFRR892', 16625.62, '09:00 - 17:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Buddie', 'Bolino', 'O''Sesnane', '1991-09-23', '2016-11-16', 'BOOB910923366', 'BOOB910923HDFRR854', 11859.94, '09:00 - 17:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Magdalena', 'Ciementini', 'Blythe', '1979-08-23', '2025-07-24', 'CIBM790823264', 'CIBM790823HDFRR551', 16684.52, '09:00 - 17:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Shanon', 'Halfacree', 'Manicom', '1975-04-12', '2020-05-24', 'HAMS750412941', 'HAMS750412HDFRR740', 10058.61, '09:00 - 17:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Aubrey', 'Alexandersen', 'Lambertazzi', '1984-05-25', '2025-11-12', 'ALLA840525892', 'ALLA840525HDFRR971', 24755.58, '10:00 - 18:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Ancell', 'Barley', 'Dubery', '1976-10-03', '2017-03-09', 'BADA761003276', 'BADA761003HDFRR388', 24160.01, '14:00 - 22:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Eulalie', 'Ourtic', 'Truitt', '1994-09-05', '2021-10-15', 'OUTE940905107', 'OUTE940905HDFRR405', 23029.78, '09:00 - 17:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Merry', 'Marrian', 'McUre', '1988-07-17', '2026-08-18', 'MAMM880717430', 'MAMM880717HDFRR835', 24589.31, '13:00 - 21:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Louie', 'Blackah', 'Kroger', '1978-04-16', '2017-01-25', 'BLKL780416792', 'BLKL780416HDFRR144', 22063.04, '09:00 - 17:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Woody', 'Colborn', 'Reavey', '1993-09-12', '2017-10-01', 'CORW930912225', 'CORW930912HDFRR613', 17340.78, '13:00 - 21:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Aurelia', 'Valois', 'Citrine', '1998-03-14', '2021-05-28', 'VACA980314531', 'VACA980314HDFRR854', 14926.17, '14:00 - 22:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Melantha', 'Placstone', 'Divers', '1985-10-22', '2024-08-18', 'PLDM851022392', 'PLDM851022HDFRR395', 23131.08, '09:00 - 17:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Conrad', 'Wilden', 'Esel', '2000-11-02', '2026-04-11', 'WIEC001102315', 'WIEC001102HDFRR224', 12516.45, '14:00 - 22:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Waite', 'Arton', 'Hebditch', '1979-10-26', '2022-10-27', 'ARHW791026911', 'ARHW791026HDFRR391', 17976.04, '13:00 - 21:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Ginni', 'Raffin', 'Bunny', '1989-06-17', '2016-09-03', 'RABG890617343', 'RABG890617HDFRR855', 17668.07, '13:00 - 21:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Elnora', 'Cattermoul', 'Huegett', '1978-08-20', '2026-02-10', 'CAHE780820358', 'CAHE780820HDFRR268', 15368.84, '09:00 - 17:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Sabine', 'Lowne', 'Grece', '1998-08-03', '2025-12-28', 'LOGS980803505', 'LOGS980803HDFRR604', 23337.4, '09:00 - 17:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Forster', 'Dinan', 'Culp', '1983-08-06', '2024-07-19', 'DICF830806254', 'DICF830806HDFRR831', 29567.11, '13:00 - 21:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Janis', 'Hampson', 'Caldeiro', '1984-06-08', '2017-09-03', 'HACJ840608772', 'HACJ840608HDFRR302', 10640.0, '09:00 - 17:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Hugo', 'Krysiak', 'Weich', '2000-02-02', '2018-10-22', 'KRWH000202815', 'KRWH000202HDFRR918', 16278.48, '14:00 - 22:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Leighton', 'Couroy', 'Holborn', '1983-07-09', '2026-05-28', 'COHL830709804', 'COHL830709HDFRR321', 12711.73, '09:00 - 17:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Ulrika', 'Blakeslee', 'Ismead', '1994-08-21', '2023-09-18', 'BLIU940821693', 'BLIU940821HDFRR271', 29302.81, '10:00 - 18:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Fanechka', 'Abbs', 'Robelin', '1986-05-04', '2022-10-06', 'ABRF860504402', 'ABRF860504HDFRR949', 29486.94, '14:00 - 22:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Ethyl', 'Seldner', 'Trahmel', '1983-03-28', '2018-05-14', 'SETE830328416', 'SETE830328HDFRR834', 12430.22, '09:00 - 17:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Gerty', 'Thomesson', 'Foss', '2000-02-04', '2016-10-06', 'THFG000204990', 'THFG000204HDFRR880', 26803.05, '10:00 - 18:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Neila', 'Josefsson', 'Whitlow', '2000-04-07', '2024-04-25', 'JOWN000407699', 'JOWN000407HDFRR511', 28218.02, '13:00 - 21:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Cynde', 'enzley', 'Boken', '1991-06-12', '2026-02-13', 'ENBC910612920', 'ENBC910612HDFRR232', 25487.23, '13:00 - 21:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Kermit', 'Culham', 'Krook', '1999-03-19', '2016-07-23', 'CUKK990319507', 'CUKK990319HDFRR217', 23575.45, '13:00 - 21:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Ollie', 'Verne', 'Lefeaver', '1994-05-18', '2026-09-16', 'VELO940518908', 'VELO940518HDFRR196', 14035.14, '13:00 - 21:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Boyd', 'Tuke', 'Marlon', '1985-06-11', '2016-08-05', 'TUMB850611604', 'TUMB850611HDFRR666', 22055.79, '14:00 - 22:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Nolly', 'Shillaker', 'Serman', '1989-08-07', '2021-07-17', 'SHSN890807749', 'SHSN890807HDFRR617', 27414.64, '09:00 - 17:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Zacharia', 'Maciejak', 'Ogelsby', '1982-05-17', '2026-11-02', 'MAOZ820517726', 'MAOZ820517HDFRR660', 23834.94, '14:00 - 22:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Dorice', 'Macourek', 'Stringer', '1994-05-07', '2017-12-26', 'MASD940507346', 'MASD940507HDFRR858', 20571.35, '13:00 - 21:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Ignaz', 'McIlwraith', 'Cardiff', '1991-05-19', '2017-08-25', 'MCCI910519915', 'MCCI910519HDFRR234', 26526.21, '13:00 - 21:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Barbey', 'Letcher', 'Niessen', '1983-07-27', '2024-03-19', 'LENB830727420', 'LENB830727HDFRR991', 25947.36, '10:00 - 18:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Spike', 'De Bernardi', 'Walduck', '1989-04-01', '2025-04-15', 'DEWS890401416', 'DEWS890401HDFRR690', 12042.43, '09:00 - 17:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Franciska', 'Quartermaine', 'Ceschelli', '1984-05-12', '2022-02-12', 'QUCF840512736', 'QUCF840512HDFRR746', 18965.46, '09:00 - 17:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Pooh', 'Mapham', 'Lewin', '1989-04-26', '2016-03-17', 'MALP890426867', 'MALP890426HDFRR914', 12539.06, '13:00 - 21:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Magda', 'Dodwell', 'Gladdor', '1984-01-15', '2022-01-16', 'DOGM840115921', 'DOGM840115HDFRR628', 16390.09, '10:00 - 18:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Dulci', 'Symonds', 'Goldsbury', '1999-10-08', '2017-05-04', 'SYGD991008472', 'SYGD991008HDFRR745', 21700.91, '10:00 - 18:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Cathrin', 'Pallis', 'Goggey', '1986-11-17', '2023-09-06', 'PAGC861117372', 'PAGC861117HDFRR133', 15630.43, '13:00 - 21:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Cy', 'Redolfi', 'Billington', '1975-12-27', '2016-01-18', 'REBC751227428', 'REBC751227HDFRR175', 10286.86, '14:00 - 22:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Kimberlee', 'Laite', 'Paulson', '1997-05-03', '2021-04-24', 'LAPK970503751', 'LAPK970503HDFRR577', 22913.05, '14:00 - 22:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Abram', 'Longmore', 'Tunaclift', '1993-08-26', '2016-11-01', 'LOTA930826242', 'LOTA930826HDFRR384', 29235.85, '10:00 - 18:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Erroll', 'Havelin', 'Hurche', '1995-06-22', '2021-10-13', 'HAHE950622195', 'HAHE950622HDFRR578', 15807.75, '13:00 - 21:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Felicdad', 'Milson', 'Leaming', '1993-05-23', '2021-07-10', 'MILF930523832', 'MILF930523HDFRR969', 25060.98, '10:00 - 18:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Thurstan', 'Hamblyn', 'Soans', '1993-10-04', '2021-03-04', 'HAST931004846', 'HAST931004HDFRR142', 21935.33, '09:00 - 17:00');
+insert into Cajero (Nombre, Paterno, Materno, FechaNacimiento, FechaContratacion, rfc, CURP, Salario, HorarioTrabajo) values ('Nelia', 'Gainsbury', 'Songust', '2000-06-15', '2018-01-02', 'GASN000615188', 'GASN000615HDFRR448', 15252.81, '13:00 - 21:00');
 
 -- --------------------------------------------------
--- Población de tabala Tarjeta
+-- Población de tabla Tarjeta
 -- --------------------------------------------------
 
 insert into Tarjeta (idCliente, idTarjeta, rfc_cajero, Saldo) values (1, 1, 'INIV851118001', 1789.9);
@@ -941,7 +1239,7 @@ insert into Tarjeta (idCliente, idTarjeta, rfc_cajero, Saldo) values (149, 149, 
 insert into Tarjeta (idCliente, idTarjeta, rfc_cajero, Saldo) values (150, 150, 'INIV851118001', 1547.06);
 
 -- --------------------------------------------------
--- Población de tabala Recarga
+-- Población de tabla Recarga
 -- --------------------------------------------------
 
 insert into Recarga (idRecarga, idSucursal, idCliente, idTarjeta, rfc_cajero, fecha, hora, MontoAbonar, MetodoPago) values (1, 24, 11, 11, 'INIV851118001', '2026-12-05', '21:10:00', 1626, 'Efectivo');
@@ -1096,7 +1394,7 @@ insert into Recarga (idRecarga, idSucursal, idCliente, idTarjeta, rfc_cajero, fe
 insert into Recarga (idRecarga, idSucursal, idCliente, idTarjeta, rfc_cajero, fecha, hora, MontoAbonar, MetodoPago) values (150, 146, 1, 1, 'INIV851118001', '2025-03-17', '10:58:00', 1721, 'Tarjeta Debito');
 
 -- --------------------------------------------------
--- Población de tabala Canje
+-- Población de tabla Canje
 -- --------------------------------------------------
 
 insert into Canje (idCanje, idSucursal, idCliente, idPremio, rfc_EncargadoDePremio, fecha, hora, PuntosUtilizados, CantidadPremiosObtenidos) values (1, 45, 79, 5, 'AMDG770412001', '2025-03-22', '20:51:00', 7391, 3);
@@ -1429,156 +1727,156 @@ insert into Tecnico (rfc, FechaNacimiento, FechaContratacion, CURP, Nombre, Pate
 -- Población de tabla Maquina
 -- --------------------------------------------------
 
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (1, 29, 11, 'activo');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (2, 107, 67, 'mantenimiento');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (3, 137, 43, 'mantenimiento');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (4, 67, 84, 'fuera de servicio');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (5, 102, 110, 'fuera de servicio');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (6, 90, 145, 'fuera de servicio');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (7, 127, 12, 'fuera de servicio');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (8, 31, 25, 'mantenimiento');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (9, 12, 15, 'mantenimiento');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (10, 138, 78, 'mantenimiento');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (11, 124, 27, 'activo');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (12, 148, 122, 'activo');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (13, 139, 29, 'mantenimiento');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (14, 90, 146, 'mantenimiento');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (15, 146, 94, 'activo');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (16, 43, 43, 'activo');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (17, 115, 142, 'activo');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (18, 112, 116, 'fuera de servicio');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (19, 67, 147, 'fuera de servicio');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (20, 80, 58, 'activo');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (21, 115, 45, 'fuera de servicio');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (22, 87, 99, 'mantenimiento');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (23, 69, 12, 'mantenimiento');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (24, 99, 126, 'activo');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (25, 25, 42, 'mantenimiento');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (26, 123, 128, 'activo');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (27, 144, 45, 'mantenimiento');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (28, 84, 45, 'activo');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (29, 135, 114, 'activo');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (30, 53, 144, 'mantenimiento');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (31, 21, 23, 'mantenimiento');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (32, 48, 21, 'fuera de servicio');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (33, 106, 120, 'activo');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (34, 136, 128, 'mantenimiento');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (35, 147, 97, 'fuera de servicio');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (36, 65, 137, 'fuera de servicio');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (37, 105, 83, 'fuera de servicio');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (38, 57, 48, 'mantenimiento');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (39, 145, 123, 'activo');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (40, 31, 63, 'activo');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (41, 117, 56, 'fuera de servicio');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (42, 32, 14, 'fuera de servicio');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (43, 110, 29, 'fuera de servicio');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (44, 38, 119, 'activo');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (45, 60, 91, 'fuera de servicio');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (46, 18, 108, 'activo');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (47, 49, 23, 'mantenimiento');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (48, 80, 111, 'mantenimiento');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (49, 28, 137, 'mantenimiento');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (50, 27, 115, 'mantenimiento');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (51, 107, 33, 'mantenimiento');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (52, 132, 140, 'fuera de servicio');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (53, 76, 98, 'fuera de servicio');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (54, 52, 105, 'fuera de servicio');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (55, 4, 50, 'activo');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (56, 82, 102, 'mantenimiento');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (57, 17, 39, 'mantenimiento');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (58, 100, 146, 'fuera de servicio');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (59, 144, 76, 'fuera de servicio');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (60, 69, 75, 'activo');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (61, 58, 123, 'mantenimiento');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (62, 139, 39, 'activo');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (63, 45, 76, 'fuera de servicio');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (64, 50, 62, 'fuera de servicio');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (65, 2, 147, 'mantenimiento');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (66, 124, 87, 'mantenimiento');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (67, 42, 40, 'fuera de servicio');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (68, 40, 43, 'fuera de servicio');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (69, 101, 37, 'mantenimiento');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (70, 4, 15, 'mantenimiento');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (71, 42, 7, 'fuera de servicio');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (72, 148, 37, 'activo');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (73, 102, 35, 'activo');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (74, 73, 65, 'mantenimiento');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (75, 108, 52, 'mantenimiento');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (76, 57, 42, 'mantenimiento');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (77, 22, 100, 'mantenimiento');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (78, 133, 71, 'mantenimiento');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (79, 34, 87, 'mantenimiento');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (80, 39, 95, 'fuera de servicio');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (81, 27, 57, 'fuera de servicio');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (82, 67, 85, 'mantenimiento');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (83, 148, 73, 'fuera de servicio');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (84, 63, 13, 'fuera de servicio');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (85, 92, 48, 'mantenimiento');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (86, 84, 83, 'activo');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (87, 82, 67, 'fuera de servicio');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (88, 5, 125, 'mantenimiento');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (89, 58, 147, 'mantenimiento');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (90, 15, 116, 'activo');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (91, 43, 74, 'mantenimiento');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (92, 86, 22, 'mantenimiento');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (93, 113, 126, 'fuera de servicio');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (94, 147, 38, 'mantenimiento');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (95, 85, 108, 'mantenimiento');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (96, 102, 70, 'fuera de servicio');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (97, 150, 114, 'mantenimiento');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (98, 52, 59, 'activo');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (99, 86, 79, 'mantenimiento');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (100, 40, 130, 'mantenimiento');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (101, 22, 115, 'mantenimiento');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (102, 33, 3, 'mantenimiento');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (103, 148, 142, 'mantenimiento');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (104, 85, 67, 'mantenimiento');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (105, 112, 41, 'mantenimiento');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (106, 77, 116, 'fuera de servicio');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (107, 43, 22, 'activo');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (108, 117, 80, 'activo');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (109, 77, 132, 'mantenimiento');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (110, 16, 107, 'activo');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (111, 67, 97, 'fuera de servicio');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (112, 70, 129, 'activo');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (113, 45, 88, 'fuera de servicio');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (114, 69, 82, 'activo');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (115, 97, 100, 'fuera de servicio');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (116, 28, 118, 'mantenimiento');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (117, 18, 1, 'fuera de servicio');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (118, 133, 131, 'mantenimiento');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (119, 92, 4, 'activo');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (120, 56, 26, 'fuera de servicio');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (121, 68, 134, 'mantenimiento');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (122, 16, 141, 'fuera de servicio');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (123, 51, 72, 'mantenimiento');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (124, 104, 83, 'fuera de servicio');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (125, 98, 62, 'mantenimiento');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (126, 73, 35, 'mantenimiento');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (127, 104, 54, 'fuera de servicio');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (128, 127, 115, 'activo');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (129, 103, 127, 'mantenimiento');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (130, 16, 52, 'activo');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (131, 64, 68, 'mantenimiento');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (132, 142, 137, 'mantenimiento');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (133, 3, 17, 'fuera de servicio');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (134, 105, 51, 'activo');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (135, 110, 75, 'fuera de servicio');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (136, 138, 38, 'activo');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (137, 79, 76, 'activo');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (138, 143, 135, 'mantenimiento');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (139, 81, 116, 'fuera de servicio');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (140, 124, 11, 'fuera de servicio');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (141, 140, 53, 'activo');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (142, 5, 87, 'fuera de servicio');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (143, 67, 133, 'fuera de servicio');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (144, 24, 85, 'mantenimiento');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (145, 106, 84, 'fuera de servicio');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (146, 20, 132, 'mantenimiento');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (147, 46, 110, 'fuera de servicio');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (148, 14, 148, 'activo');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (149, 85, 69, 'mantenimiento');
-insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (150, 49, 138, 'mantenimiento');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (1, 29, 11, 'Activa');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (2, 107, 67, 'Mantenimiento');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (3, 137, 43, 'Mantenimiento');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (4, 67, 84, 'Baja');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (5, 102, 110, 'Baja');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (6, 90, 145, 'Baja');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (7, 127, 12, 'Baja');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (8, 31, 25, 'Mantenimiento');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (9, 12, 15, 'Mantenimiento');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (10, 138, 78, 'Mantenimiento');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (11, 124, 27, 'Activa');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (12, 148, 122, 'Activa');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (13, 139, 29, 'Mantenimiento');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (14, 90, 146, 'Mantenimiento');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (15, 146, 94, 'Activa');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (16, 43, 43, 'Activa');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (17, 115, 142, 'Activa');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (18, 112, 116, 'Baja');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (19, 67, 147, 'Baja');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (20, 80, 58, 'Activa');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (21, 115, 45, 'Baja');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (22, 87, 99, 'Mantenimiento');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (23, 69, 12, 'Mantenimiento');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (24, 99, 126, 'Activa');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (25, 25, 42, 'Mantenimiento');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (26, 123, 128, 'Activa');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (27, 144, 45, 'Mantenimiento');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (28, 84, 45, 'Activa');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (29, 135, 114, 'Activa');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (30, 53, 144, 'Mantenimiento');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (31, 21, 23, 'Mantenimiento');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (32, 48, 21, 'Baja');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (33, 106, 120, 'Activa');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (34, 136, 128, 'Mantenimiento');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (35, 147, 97, 'Baja');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (36, 65, 137, 'Baja');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (37, 105, 83, 'Baja');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (38, 57, 48, 'Mantenimiento');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (39, 145, 123, 'Activa');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (40, 31, 63, 'Activa');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (41, 117, 56, 'Baja');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (42, 32, 14, 'Baja');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (43, 110, 29, 'Baja');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (44, 38, 119, 'Activa');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (45, 60, 91, 'Baja');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (46, 18, 108, 'Activa');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (47, 49, 23, 'Mantenimiento');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (48, 80, 111, 'Mantenimiento');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (49, 28, 137, 'Mantenimiento');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (50, 27, 115, 'Mantenimiento');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (51, 107, 33, 'Mantenimiento');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (52, 132, 140, 'Baja');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (53, 76, 98, 'Baja');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (54, 52, 105, 'Baja');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (55, 4, 50, 'Activa');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (56, 82, 102, 'Mantenimiento');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (57, 17, 39, 'Mantenimiento');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (58, 100, 146, 'Baja');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (59, 144, 76, 'Baja');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (60, 69, 75, 'Activa');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (61, 58, 123, 'Mantenimiento');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (62, 139, 39, 'Activa');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (63, 45, 76, 'Baja');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (64, 50, 62, 'Baja');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (65, 2, 147, 'Mantenimiento');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (66, 124, 87, 'Mantenimiento');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (67, 42, 40, 'Baja');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (68, 40, 43, 'Baja');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (69, 101, 37, 'Mantenimiento');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (70, 4, 15, 'Mantenimiento');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (71, 42, 7, 'Baja');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (72, 148, 37, 'Activa');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (73, 102, 35, 'Activa');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (74, 73, 65, 'Mantenimiento');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (75, 108, 52, 'Mantenimiento');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (76, 57, 42, 'Mantenimiento');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (77, 22, 100, 'Mantenimiento');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (78, 133, 71, 'Mantenimiento');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (79, 34, 87, 'Mantenimiento');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (80, 39, 95, 'Baja');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (81, 27, 57, 'Baja');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (82, 67, 85, 'Mantenimiento');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (83, 148, 73, 'Baja');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (84, 63, 13, 'Baja');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (85, 92, 48, 'Mantenimiento');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (86, 84, 83, 'Activa');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (87, 82, 67, 'Baja');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (88, 5, 125, 'Mantenimiento');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (89, 58, 147, 'Mantenimiento');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (90, 15, 116, 'Activa');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (91, 43, 74, 'Mantenimiento');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (92, 86, 22, 'Mantenimiento');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (93, 113, 126, 'Baja');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (94, 147, 38, 'Mantenimiento');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (95, 85, 108, 'Mantenimiento');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (96, 102, 70, 'Baja');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (97, 150, 114, 'Mantenimiento');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (98, 52, 59, 'Activa');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (99, 86, 79, 'Mantenimiento');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (100, 40, 130, 'Mantenimiento');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (101, 22, 115, 'Mantenimiento');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (102, 33, 3, 'Mantenimiento');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (103, 148, 142, 'Mantenimiento');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (104, 85, 67, 'Mantenimiento');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (105, 112, 41, 'Mantenimiento');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (106, 77, 116, 'Baja');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (107, 43, 22, 'Activa');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (108, 117, 80, 'Activa');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (109, 77, 132, 'Mantenimiento');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (110, 16, 107, 'Activa');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (111, 67, 97, 'Baja');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (112, 70, 129, 'Activa');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (113, 45, 88, 'Baja');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (114, 69, 82, 'Activa');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (115, 97, 100, 'Baja');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (116, 28, 118, 'Mantenimiento');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (117, 18, 1, 'Baja');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (118, 133, 131, 'Mantenimiento');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (119, 92, 4, 'Activa');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (120, 56, 26, 'Baja');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (121, 68, 134, 'Mantenimiento');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (122, 16, 141, 'Baja');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (123, 51, 72, 'Mantenimiento');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (124, 104, 83, 'Baja');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (125, 98, 62, 'Mantenimiento');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (126, 73, 35, 'Mantenimiento');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (127, 104, 54, 'Baja');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (128, 127, 115, 'Activa');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (129, 103, 127, 'Mantenimiento');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (130, 16, 52, 'Activa');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (131, 64, 68, 'Mantenimiento');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (132, 142, 137, 'Mantenimiento');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (133, 3, 17, 'Baja');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (134, 105, 51, 'Activa');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (135, 110, 75, 'Baja');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (136, 138, 38, 'Activa');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (137, 79, 76, 'Activa');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (138, 143, 135, 'Mantenimiento');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (139, 81, 116, 'Baja');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (140, 124, 11, 'Baja');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (141, 140, 53, 'Activa');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (142, 5, 87, 'Baja');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (143, 67, 133, 'Baja');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (144, 24, 85, 'Mantenimiento');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (145, 106, 84, 'Baja');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (146, 20, 132, 'Mantenimiento');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (147, 46, 110, 'Baja');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (148, 14, 148, 'Activa');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (149, 85, 69, 'Mantenimiento');
+insert into Maquina (idMaquina, idSucursal, idJuego, Estado) values (150, 49, 138, 'Mantenimiento');
 
 -- --------------------------------------------------
 -- Población de tabla Inventario
