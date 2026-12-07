@@ -72,17 +72,45 @@ SELECT
     ORDER BY c.paterno ASC, c.nombre ASC;
 
 --  Consulta 7
+SELECT
+    c.idCliente,
+    c.Nombre,
+    c.Paterno,
+    c.Materno
+    FROM Cliente c
+    WHERE NOT EXISTS ( SELECT 1 FROM Canje cj WHERE cj.idcliente = c.idcliente )
+    ORDER BY c.paterno ASC, c.nombre ASC;
 
 --  Consulta 8
+SELECT
+    s.idsucursal,
+    s.nombre AS sucursal,
+    COUNT(m.idmaquina) AS maquinas_activas
+    FROM sucursal s
+    LEFT JOIN maquina m ON s.idsucursal = m.idsucursal
+        AND m.estado = 'Activa'
+    GROUP BY s.idsucursal, s.nombre
+    ORDER BY s.idsucursal ASC;
 
 --  Consulta 9
+SELECT
+    j.nombre AS juego,
+    j.tipo,
+    MIN(p.puntaje) AS puntos_minimos,
+    MAX(p.puntaje) AS puntos_maximos,
+    AVG(p.puntaje) AS promedio_puntos
+    FROM juego j
+    INNER JOIN maquina m ON j.idjuego = m.idjuego
+    INNER JOIN partida p ON m.idmaquina = p.idmaquina
+    GROUP BY j.idjuego, j.nombre, j.tipo
+    ORDER BY promedio_puntos DESC;
 
 --  Consulta 10
 SELECT
     SUM(montoabonar) AS dinero_obtenido
-FROM recarga
-WHERE fecha >= '2026-11-01'
-  AND fecha < '2026-12-01';
+    FROM recarga
+    WHERE fecha >= '2026-11-01'
+    AND fecha < '2026-12-01';
 
 --  Consulta 11
 
