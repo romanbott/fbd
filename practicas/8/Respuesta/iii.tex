@@ -1,0 +1,17 @@
+\begin{verbatim}
+SELECT
+    s.nombre AS sucursal,
+    m.idmaquina,
+    m.estado
+FROM maquina m
+INNER JOIN sucursal s ON m.idsucursal = s.idsucursal
+WHERE m.estado IN ('Mantenimiento', 'Baja')
+ORDER BY s.nombre ASC, m.estado ASC, m.idmaquina;
+\end{verbatim}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.7\textwidth]{figuras/iii.png}
+    \caption{Consulta iii}
+    \label{fig:mi_imagen}
+\end{figure}
