@@ -1,0 +1,17 @@
+\begin{verbatim}
+WITH empleado AS (
+     SELECT nombre, paterno, salario FROM cajero UNION ALL
+     SELECT nombre, paterno, salario FROM gerente UNION ALL
+     SELECT nombre, paterno, salario FROM encargadodepremio UNION ALL
+     SELECT nombre, paterno, salario FROM tecnico
+)
+SELECT nombre, paterno, salario FROM empleado
+       WHERE salario > (SELECT AVG(salario) FROM empleado)
+       ORDER BY salario DESC;
+\end{verbatim}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.4\textwidth]{figuras/xii.png}
+    \caption{Consulta ix}
+\end{figure}
