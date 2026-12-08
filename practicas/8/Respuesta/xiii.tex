@@ -1,4 +1,4 @@
-\begin{verbatim}
+\begin{codeblock}
 SELECT j.idjuego, j.nombre, j.tipo FROM juego j
     WHERE EXISTS (
     	  SELECT 1 FROM maquina m WHERE m.idjuego = j.idjuego
@@ -8,10 +8,10 @@ SELECT j.idjuego, j.nombre, j.tipo FROM juego j
 	  INNER JOIN partida p ON p.idmaquina = m.idmaquina
 	  WHERE m.idjuego = j.idjuego
     ) ORDER BY j.nombre ASC;
-\end{verbatim}
+\end{codeblock}
 
 \begin{figure}[h]
     \centering
-    \includegraphics[width=0.4\textwidth]{figuras/xiii.png}
+    \includegraphics[width=0.8\textwidth]{figuras/xiii.png}
     \caption{Consulta xiii}
 \end{figure}

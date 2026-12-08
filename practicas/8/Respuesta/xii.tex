@@ -1,4 +1,4 @@
-\begin{verbatim}
+\begin{codeblock}
 WITH empleado AS (
      SELECT nombre, paterno, salario FROM cajero UNION ALL
      SELECT nombre, paterno, salario FROM gerente UNION ALL
@@ -8,10 +8,9 @@ WITH empleado AS (
 SELECT nombre, paterno, salario FROM empleado
        WHERE salario > (SELECT AVG(salario) FROM empleado)
        ORDER BY salario DESC;
-\end{verbatim}
+\end{codeblock}
 
-\begin{figure}[h]
-    \centering
-    \includegraphics[width=0.4\textwidth]{figuras/xii.png}
-    \caption{Consulta xii}
-\end{figure}
+\begin{center}
+    \includegraphics[width=0.35\textwidth]{figuras/xii.png}
+    \captionof{figure}{Consulta xii}
+\end{center}

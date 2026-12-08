@@ -1,4 +1,4 @@
-\begin{verbatim}
+\begin{codeblock}
 SELECT 
     c.idCliente, 
     c.Nombre, 
@@ -8,7 +8,7 @@ SELECT
     WHERE EXISTS (SELECT 1 FROM Recarga r WHERE r.idCliente = c.idCliente)
     AND EXISTS (SELECT 1 FROM Canje cj WHERE cj.idCliente = c.idCliente)
     ORDER BY c.paterno ASC, c.nombre ASC;
-\end{verbatim}
+\end{codeblock}
 
 \begin{figure}[h]
     \centering

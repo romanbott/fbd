@@ -1,4 +1,4 @@
-\begin{verbatim}
+\begin{codeblock}
 SELECT
     s.idsucursal,
     s.nombre AS sucursal,
@@ -8,13 +8,10 @@ FROM maquina m
 INNER JOIN sucursal s ON m.idsucursal = s.idsucursal
 WHERE m.estado IN ('Mantenimiento', 'Baja')
 ORDER BY s.idsucursal ASC, m.estado ASC, m.idmaquina;
-\end{verbatim}
+\end{codeblock}
 
 \begin{figure}[h]
     \centering
     \includegraphics[width=0.8\textwidth]{figuras/iii.png}
     \caption{Consulta iii}
-    \label{fig:mi_imagen}
 \end{figure}
-
-\newpage

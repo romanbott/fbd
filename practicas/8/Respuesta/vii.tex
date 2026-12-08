@@ -1,4 +1,4 @@
-\begin{verbatim}
+\begin{codeblock}
 SELECT
     c.idCliente,
     c.Nombre,
@@ -7,7 +7,7 @@ SELECT
     FROM Cliente c
     WHERE NOT EXISTS ( SELECT 1 FROM Canje cj WHERE cj.idcliente = c.idcliente )
     ORDER BY c.paterno ASC, c.nombre ASC;
-\end{verbatim}
+\end{codeblock}
 
 \begin{figure}[h]
     \centering

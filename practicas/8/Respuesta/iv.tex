@@ -1,4 +1,4 @@
-\begin{verbatim}
+\begin{codeblock}
 SELECT 
     s.idSucursal,
     s.Nombre AS sucursal,
@@ -10,13 +10,10 @@ FROM Sucursal s
 LEFT JOIN Inventario i ON i.idSucursal = s.idSucursal
 LEFT JOIN Premio p ON p.idPremio = i.idPremio
 ORDER BY s.idSucursal, i.idArticulo;
-\end{verbatim}
+\end{codeblock}
 
 \begin{figure}[h]
     \centering
     \includegraphics[width=0.7\textwidth]{figuras/iv.png}
     \caption{Consulta iv}
-    \label{fig:mi_imagen}
 \end{figure}
-
-\newpage

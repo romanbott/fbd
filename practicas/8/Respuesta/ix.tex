@@ -1,4 +1,4 @@
-\begin{verbatim}
+\begin{codeblock}
 SELECT
     j.nombre AS juego,
     j.tipo,
@@ -10,10 +10,10 @@ SELECT
     INNER JOIN partida p ON m.idmaquina = p.idmaquina
     GROUP BY j.idjuego, j.nombre, j.tipo
     ORDER BY promedio_puntos DESC;
-\end{verbatim}
+\end{codeblock}
 
 \begin{figure}[h]
     \centering
-    \includegraphics[width=0.4\textwidth]{figuras/ix.png}
+    \includegraphics[width=0.8\textwidth]{figuras/ix.png}
     \caption{Consulta ix}
 \end{figure}
