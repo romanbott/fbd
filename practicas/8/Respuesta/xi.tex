@@ -1,0 +1,13 @@
+\begin{verbatim}
+SELECT p.nombre, p.categoria, SUM(c.cantidadpremiosobtenidos) AS unidades
+       FROM premio p INNER JOIN canje c ON c.idpremio = p.idpremio
+       GROUP BY p.idpremio, p.nombre, p.categoria
+       HAVING SUM(c.cantidadpremiosobtenidos) >= 10
+       ORDER BY unidades DESC;
+\end{verbatim}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.4\textwidth]{figuras/xi.png}
+    \caption{Consulta ix}
+\end{figure}
