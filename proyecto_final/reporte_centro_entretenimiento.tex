@@ -1,0 +1,179 @@
+\documentclass[11pt,letterpaper,spanish]{article}
+
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{array}
+
+\usepackage{iftex}
+\ifPDFTeX
+	\usepackage[utf8]{inputenc}
+	\usepackage[T1]{fontenc}
+\else
+	\usepackage{fontspec}
+	\setmainfont{Latin Modern Roman}
+\fi
+
+\usepackage[spanish]{babel}
+\usepackage{url}
+\usepackage{hyperref}
+\usepackage{geometry}
+\usepackage{svg}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{graphicx}
+
+\usepackage{customcode}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable}
+
+% Required by biblatex-apa for context-sensitive quotes.
+\usepackage{csquotes}
+
+% Load biblatex with official APA 7th edition style.
+\usepackage[style=apa, backend=biber]{biblatex}
+\addbibresource{referencias.bib}
+
+\geometry{margin=2cm, top=2.5cm, bottom=2.5cm}
+
+\definecolor{headergray}{gray}{0.3}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.5pt}
+\fancyhead[L]{\small\textcolor{headergray}{UNIVERSIDAD NACIONAL AUTÓNOMA DE MÉXICO}}
+\fancyhead[R]{\small\textcolor{headergray}{\documentoTitulo}}
+\fancyfoot[L]{\small\textcolor{headergray}{FACULTAD DE CIENCIAS, 2027-I}}
+\fancyfoot[C]{\small\textcolor{headergray}{\thepage}}
+\fancyfoot[R]{\small\textcolor{headergray}{FUNDAMENTOS DE BASES DE DATOS}}
+
+\graphicspath{{figuras/diagramas/}{figuras/}{figuras/consultas/}{escudos/}}
+
+\newcommand{\documentoTitulo}{Proyecto Final}
+\newcommand{\documentoSubtitulo}{Centro de Entretenimiento Familiar}
+
+\newcommand{\profesorNombre}{Gerardo Avilés Rosas}
+\newcommand{\ayudanteTeoriaUno}{Oscar Daniel Flores Linares}
+\newcommand{\ayudanteTeoriaDos}{Claudia Itzel Gutiérrez Sánchez}
+\newcommand{\ayudanteLabUno}{Ricardo Badillo Macías}
+\newcommand{\ayudanteLabDos}{Rocío Aylin Huerta González}
+
+\newcommand{\equipoNombre}{Dobles Comillas}
+\newcommand{\integranteUno}{Contreras Morales Román Ismael}
+\newcommand{\integranteDos}{Cornejo de la Mora Iñaki}
+\newcommand{\integranteTres}{Hipólito Felipe Christopher Guillermo}
+\newcommand{\integranteCuatro}{Ledesma Cuevas Eduardo}
+
+% Página de mayor tamaño para un diagrama. Se usa el bloque probado en las
+% prácticas 5 y 8. Requiere compilar con pdfLaTeX.
+% #1 = título, #2 = archivo, #3 = etiqueta, #4 = nota opcional.
+\newcommand{\paginaDiagrama}[4]{%
+	\clearpage
+	\pdfpagewidth=35cm
+	\pdfpageheight=35cm
+	\setlength{\textwidth}{34cm}
+	\setlength{\hsize}{34cm}
+	\setlength{\oddsidemargin}{\dimexpr(\pdfpagewidth-\textwidth)/2 - 1in\relax}
+	\setlength{\evensidemargin}{\oddsidemargin}
+	\setlength{\textheight}{34cm}
+	\setlength{\vsize}{34cm}
+	\setlength{\headheight}{0pt}
+	\setlength{\headsep}{0pt}
+	\setlength{\topmargin}{\dimexpr(\pdfpageheight-\textheight)/2 - 1in\relax}
+	\thispagestyle{empty}
+	\vspace*{\fill}
+	\centering
+	\includegraphics[width=\textwidth,height=0.90\textheight,keepaspectratio]{#2}
+	\captionof{figure}{#1}
+	\label{#3}
+	\if\relax\detokenize{#4}\relax\else
+		\\[0.3cm]
+		\begin{minipage}{0.9\textwidth}
+			\small #4
+		\end{minipage}
+	\fi
+	\vspace*{\fill}
+	\clearpage
+	\restoregeometry
+	\pdfpagewidth=\paperwidth
+	\pdfpageheight=\paperheight
+}
+
+\begin{document}
+
+\thispagestyle{empty}
+
+\begin{center}
+	\vspace*{1cm}
+
+	\begin{tabular}{cc}
+		\includegraphics[width=3cm]{escudos/unam_seal.pdf} & \includegraphics[width=3cm]{escudos/fc_seal.pdf}
+	\end{tabular}
+
+	\vspace{0.8cm}
+	{\LARGE\bfseries UNIVERSIDAD NACIONAL AUTÓNOMA DE MÉXICO}\\[0.3cm]
+	{\large FACULTAD DE CIENCIAS, 2027-I}\\[0.3cm]
+	{\large\bfseries FUNDAMENTOS DE BASES DE DATOS}
+
+	\vspace{1.2cm}
+	{\huge\bfseries \documentoTitulo:}\\[0.3cm]
+	{\Large \documentoSubtitulo}\\[0.2cm]
+	{\large PuellaGame}\\[1.5cm]
+\end{center}
+
+\begin{multicols}{2}
+	\raggedcolumns
+
+	\textbf{PROFESOR:}\\
+	\profesorNombre\\[1.2cm]
+
+	\textbf{AYUDANTES DE TEORÍA:}\\
+	\ayudanteTeoriaUno\\
+	\ayudanteTeoriaDos\\[1.2cm]
+
+	\textbf{AYUDANTES DE LABORATORIO:}\\
+	\ayudanteLabUno\\
+	\ayudanteLabDos
+
+	\columnbreak
+
+	\textbf{EQUIPO:}\\
+	\equipoNombre\\[1.2cm]
+
+	\textbf{INTEGRANTES DEL EQUIPO:}\\
+	\integranteUno\\
+	\integranteDos\\
+	\integranteTres\\
+	\integranteCuatro
+\end{multicols}
+
+\begin{center}
+	\vspace{0.8cm}
+	{\large 18 de diciembre de 2026}
+\end{center}
+
+\clearpage
+\tableofcontents
+\clearpage
+
+\input{secciones/01_requerimientos}
+\input{secciones/02_diseno}
+\input{secciones/03_mer}
+\input{secciones/04_mr}
+\input{secciones/05_normalizacion}
+\input{secciones/06_programacion}
+\input{secciones/07_datos}
+\input{secciones/08_consultas}
+\input{secciones/09_conclusiones}
+
+\printbibliography
+
+\clearpage
+\appendix
+\input{secciones/10_archivos}
+
+\end{document}

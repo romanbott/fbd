@@ -1,0 +1,16 @@
+-- Proyecto final: Centro de Entretenimiento Familiar (PuellaGame)
+-- Archivo: progdb_centro_entretenimiento.sql
+-- Programación de la base de datos: funciones, procedimientos y disparadores.
+--
+-- Base: actividades de la Práctica 09 y notas de procedimientos almacenados.
+-- Orden recomendado: ddl -> dml -> progdb -> dql.
+--
+-- TODO:
+-- 1. Funciones de lectura: edad de cliente, ganancias de sucursal,
+--    puntos de cliente.
+-- 2. Procedimientos: registrar gerente, crear tarjeta, registrar recarga,
+--    registrar partida, realizar canje, eliminar o desactivar premio.
+-- 3. Disparadores: actualizar inventario, actualizar saldo, registrar visita,
+--    otorgar VIP y validar operaciones.
+--
+-- Cada objeto debe incluir un comentario con su objetivo y un ejemplo de uso.
