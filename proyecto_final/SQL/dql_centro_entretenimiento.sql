@@ -12,6 +12,34 @@ SELECT *
     ORDER BY costo ASC, nombre ASC;
 
 
+-- Consulta 01bis
+-- Cantidad de sucursales por estado, con su estatus y contabilizando las máquinas instaladas.
+WITH maquinas AS (
+    SELECT
+        idSucursal,
+        COUNT(*) AS TotalMaquinas,
+        COUNT(*) FILTER (
+            WHERE Estado = 'Activa'
+        ) AS MaquinasActivas
+    FROM Maquina
+    GROUP BY idSucursal
+)
+SELECT
+    s.Estado,
+    COUNT(*) AS TotalSucursales,
+    COUNT(*) FILTER (
+        WHERE s.Estatus = 'Activa'
+    ) AS SucursalesActivas,
+    COUNT(*) FILTER (
+        WHERE s.Estatus = 'Inactiva'
+    ) AS SucursalesInactivas,
+    SUM(m.TotalMaquinas) AS TotalMaquinas,
+    SUM(m.MaquinasActivas) AS MaquinasActivas
+FROM Sucursal s
+LEFT JOIN maquinas m
+    ON s.idSucursal = m.idSucursal
+GROUP BY s.Estado
+ORDER BY TotalSucursales DESC;
 -- Consulta 2
 SELECT
     nombre,
@@ -21,6 +49,25 @@ SELECT
     WHERE rangoedad = '18+ Adulto'
       AND categoria IN ('Medio');
 
+
+-- Consulta 02bis
+-- Cantidad de máquinas, juegos diferentes y tipos de juego disponibles en cada sucursal.
+SELECT
+    s.idSucursal,
+    s.Nombre AS Sucursal,
+    COUNT(m.idMaquina) AS TotalMaquinas,
+    COUNT(DISTINCT j.idJuego) AS JuegosDisponibles,
+    COUNT(DISTINCT j.Tipo) AS TiposDeJuego,
+    COUNT(m.idMaquina) FILTER (
+        WHERE m.Estado = 'Activa'
+    ) AS MaquinasActivas
+FROM Sucursal s
+LEFT JOIN Maquina m
+    ON s.idSucursal = m.idSucursal
+LEFT JOIN Juego j
+    ON m.idJuego = j.idJuego
+GROUP BY s.idSucursal, s.Nombre
+ORDER BY TotalMaquinas DESC;
 
 -- Consulta 3
 SELECT
@@ -34,6 +81,32 @@ WHERE m.estado IN ('Mantenimiento', 'Baja')
 ORDER BY s.idsucursal ASC, m.estado ASC, m.idmaquina;
 
 
+-- Consulta 03bis
+-- Número de partidas, clientes distintos y promedio de partidas por cliente en cada sucursal en el últmo año.
+WITH actividad AS (
+    SELECT
+        m.idSucursal,
+        COUNT(p.idPartida) AS TotalPartidas,
+        COUNT(DISTINCT p.idCliente) AS ClientesAtendidos
+    FROM Maquina m
+    LEFT JOIN Partida p
+        ON m.idMaquina = p.idMaquina
+        AND p.fecha >= DATE '2026-11-01'
+        AND p.fecha < DATE '2026-12-01'
+    GROUP BY m.idSucursal
+)
+SELECT
+    s.Nombre AS Sucursal,
+    a.TotalPartidas,
+    a.ClientesAtendidos,
+    ROUND(
+        a.TotalPartidas::numeric /
+        NULLIF(a.ClientesAtendidos, 0), 2
+    ) AS PromedioPartidasPorCliente
+FROM Sucursal s
+LEFT JOIN actividad a
+    ON s.idSucursal = a.idSucursal
+ORDER BY TotalPartidas DESC NULLS LAST;
 -- Consulta 4
 SELECT 
     s.idSucursal,
@@ -208,4 +281,81 @@ SELECT
 FROM v_vip_mensual v
 INNER JOIN Cliente c ON c.idCliente = v.idCliente
 ORDER BY v.anio_vip ASC, v.mes_vip ASC, v.idCliente ASC;
+
+-- Consulta 16
+-- Mantenimientos realizados por técnico, su especialidad y máquinas atendidas.
+SELECT
+    t.rfc,
+    t.Nombre,
+    t.Paterno,
+    t.AreaEspecialidad,
+    COUNT(*) AS total_mantenimientos,
+    COUNT(DISTINCT m.idMaquina) AS maquinas_atendidas,
+    COUNT(DISTINCT m.Tipo) AS tipos_mantenimiento,
+    MIN(m.fecha) AS primer_mantenimiento,
+    MAX(m.fecha) AS ultimo_mantenimiento
+FROM Tecnico t
+INNER JOIN Mantenimiento m ON m.rfc_Tecnico = t.rfc
+GROUP BY t.rfc, t.Nombre, t.Paterno, t.AreaEspecialidad
+ORDER BY total_mantenimientos DESC, t.rfc ASC;
+
+-- Consulta 17
+-- Top 5 clientes por puntos ganados en cada sucursal.
+WITH puntos_cliente AS (
+    SELECT
+        s.idSucursal,
+        s.Nombre AS sucursal,
+        c.idCliente,
+        c.Nombre,
+        c.Paterno,
+        COUNT(*) AS partidas_jugadas,
+        SUM(p.PuntosGanados) AS puntos_ganados
+    FROM Partida p
+    INNER JOIN Maquina m ON m.idMaquina = p.idMaquina
+    INNER JOIN Sucursal s ON s.idSucursal = m.idSucursal
+    INNER JOIN Cliente c ON c.idCliente = p.idCliente
+    GROUP BY s.idSucursal, s.Nombre, c.idCliente, c.Nombre, c.Paterno
+),
+ranking AS (
+    SELECT
+        pc.*,
+        ROW_NUMBER() OVER (
+            PARTITION BY pc.idSucursal
+            ORDER BY pc.puntos_ganados DESC, pc.idCliente ASC
+        ) AS posicion
+    FROM puntos_cliente pc
+)
+SELECT
+    idSucursal,
+    sucursal,
+    posicion,
+    idCliente,
+    Nombre,
+    Paterno,
+    partidas_jugadas,
+    puntos_ganados
+FROM ranking
+WHERE posicion <= 5
+ORDER BY idSucursal ASC, posicion ASC, idCliente ASC;
+
+-- Consulta 18
+-- Actividad de las máquinas activas: partidas, clientes, ingresos estimados y última fecha.
+SELECT
+    s.idSucursal,
+    s.Nombre AS sucursal,
+    m.idMaquina,
+    j.Nombre AS juego,
+    j.Tipo,
+    j.Costo,
+    COUNT(p.idPartida) AS total_partidas,
+    COUNT(DISTINCT p.idCliente) AS clientes_distintos,
+    COUNT(p.idPartida) * j.Costo AS ingresos_estimados,
+    MAX(p.fecha) AS ultima_partida
+FROM Maquina m
+INNER JOIN Sucursal s ON s.idSucursal = m.idSucursal
+INNER JOIN Juego j ON j.idJuego = m.idJuego
+LEFT JOIN Partida p ON p.idMaquina = m.idMaquina
+WHERE m.Estado = 'Activa'
+GROUP BY s.idSucursal, s.Nombre, m.idMaquina, j.Nombre, j.Tipo, j.Costo
+ORDER BY ingresos_estimados DESC, total_partidas DESC, m.idMaquina ASC;
 
