@@ -82,7 +82,7 @@ ORDER BY s.idsucursal ASC, m.estado ASC, m.idmaquina;
 
 
 -- Consulta 03bis
--- Número de partidas, clientes distintos y promedio de partidas por cliente en cada sucursal en el últmo año.
+-- Número de partidas, clientes distintos y promedio de partidas por cliente en cada sucursal en noviembre de 2026.
 WITH actividad AS (
     SELECT
         m.idSucursal,

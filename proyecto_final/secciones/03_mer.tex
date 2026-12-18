@@ -1,7 +1,5 @@
 \section{Modelo Entidad-Relación}
 
-% TODO: describir el modelo y actualizar la imagen cuando el diagrama final esté listo.
-
 \subsection*{Entidades}
 
 Cada entidad responde a un requerimiento explícito del caso de uso:
@@ -29,10 +27,10 @@ Cada entidad responde a un requerimiento explícito del caso de uso:
 	      materno) y \emph{Dirección} (calle, número interior, número exterior, colonia,
 	      estado) agrupan datos que siempre se consultan juntos.
 	\item \textbf{Multivaluados:} \emph{Correos}, \emph{Teléfonos} y
-	      \emph{Certificaciones}, ya que el caso permite varios valores por registro.
+	      \emph{Certificaciones}, ya que el caso permite varios valores por instancia.
 	\item \textbf{Derivados:} \emph{Edad} se obtiene de \emph{FechaNacimiento} y
 	      \emph{esVIP} se deduce del conteo de visitas del jugador.
-	\item \textbf{Claves:} \emph{RFC} identifica de forma natural a un
+	\item \textbf{Llaves:} \emph{RFC} identifica de forma natural a un
 	      empleado; el resto de las entidades usa identificadores sustitutos
 	      (\emph{idCliente}, \emph{idTarjeta}, \emph{idPartida}, \emph{idCanje},
 	      \emph{idRecarga}, \emph{idMantenimiento}) que evitan ambigüedad y facilitan las
@@ -41,28 +39,28 @@ Cada entidad responde a un requerimiento explícito del caso de uso:
 
 \subsection*{Entidades débiles y asociativas}
 
-\emph{Inventario} no posee clave propia: queda identificado por la pareja
+\emph{Inventario} no posee llave propia: queda identificado por la pareja
 (\emph{Sucursal}, \emph{Premio}) y sus atributos descriptivos son
-\emph{CantidadDisponible} y su discriminante \emph{idArticlo}, por lo que puede modelarse como entidad débil dependiente de
-\emph{Sucursal}, pues su existencia consiste en contabilizar el stock dispoible en una Sucursal especifica.
-La entidad \emph{Tarjeta} también es débil dependiente de \emph{Cliente} pues una tarjeta carece de validez en el sistema sin un \emph{Cliente} asociado y su discriminante  es el atributo \emph{numTarjeta}.
+\emph{CantidadDisponible} y su discriminador \emph{idArticulo}, por lo que puede modelarse como entidad débil dependiente de
+\emph{Sucursal}, pues su existencia consiste en contabilizar el stock disponible en una sucursal específica.
+La entidad \emph{Tarjeta} también es débil dependiente de \emph{Cliente} pues una tarjeta carece de validez en el sistema sin un \emph{Cliente} asociado y su discriminador es el atributo \emph{idTarjeta}.
 Las entidades \emph{Canje}, \emph{Partida}, \emph{Recarga} y
 \emph{Mantenimiento} cuentan con identificador sustituto propio y funcionan como entidades
-asociativas que materializan el histórico de operaciones. En este caso, \emph{Mantenimiento} también es entidad débil dependiente de \emph{Máquina} pues un registro de un mantenimiento de una máquina que no existe no tiene sentido, su discriminante es \emph{idMantenimiento}.
+asociativas que materializan el histórico de operaciones. En este caso, \emph{Mantenimiento} también es entidad débil dependiente de \emph{Máquina} pues un registro de un mantenimiento de una máquina que no existe no tiene sentido, su discriminador es \emph{idMantenimiento}.
 
 \subsection*{Herencia}
 
   El caso de uso requiere modelar distintos roles operativos para el personal. Para evitar la redundancia de atributos compartidos y mantener la consistencia, se utilizó una abstracción de generalización:
 
-  \textbf{SuperEntidad:} Empleado.
+  \textbf{Superentidad:} Empleado.
 
   Completez: total.
 
-  Restricción disyuntiva: Disyunción.
+  Restricción de disyunción: disjunta.
 
   Concentra los atributos comunes (RFC, CURP, nombre, contacto, salario y fecha de contratación).
 
-  \textbf{SubEntidades:}
+  \textbf{Subentidades:}
 
   Cajero.
   Gerente.
@@ -70,7 +68,7 @@ asociativas que materializan el histórico de operaciones. En este caso, \emph{M
   Encargado de premios.
 
   \begin{enumerate}
-  \item \textbf{Restricción de completitud (total):} toda entidad registrada como empleado debe pertenecer forzosamente a al menos uno de los roles operativos específicos; no existen empleados genéricos sin rol.
+  \item \textbf{Restricción de completez (total):} toda entidad registrada como empleado debe pertenecer forzosamente a al menos uno de los roles operativos específicos; no existen empleados genéricos sin rol.
 
   \item \textbf{Restricción sobre el carácter disjunto (disjunta):} un empleado no puede pertenecer a más de una subentidad al mismo tiempo, pues cada rol está bien definido y separado.
   \end{enumerate}
@@ -254,7 +252,7 @@ asociativas que materializan el histórico de operaciones. En este caso, \emph{M
 
   Inventario: total (1,1)
 
-  Una sucursal puede tener varias filas en la tabla de inventario. La participación
+  Una sucursal puede tener varias instancias de la relación Inventario. La participación
   del inventario es \textbf{total}, pues es necesario saber la sucursal de donde
   proviene cada producto. La participación de la sucursal es \textbf{parcial}, pues
   una sucursal puede no tener productos disponibles.
@@ -265,7 +263,7 @@ asociativas que materializan el histórico de operaciones. En este caso, \emph{M
 
   Inventario: total (1,1)
 
-  Un mismo premio puede estar en varias filas del inventario, pues puede estar
+  Un mismo premio puede estar en varias instancias de Inventario, pues puede estar
   disponible en distintas sucursales. La participación del inventario es
   \textbf{total}, pues es necesario saber qué premio está disponible. La
   participación del premio es \textbf{parcial}, pues pueden existir premios dados de

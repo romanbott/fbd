@@ -1,4 +1,4 @@
-\section{Modelo Relacional}
+\section{Modelo relacional}
 
 Esta sección describe cada relación del modelo relacional con el dominio de sus atributos y sus restricciones de integridad. Para no repetirlas en cada relación, usamos las siguientes convenciones generales:
 
@@ -38,7 +38,7 @@ Esta sección describe cada relación del modelo relacional con el dominio de su
     \item \textbf{Tarjeta.}
     \begin{itemize}
         \item \textbf{Origen:} entidad débil de \code{Cliente}.
-        \item \textbf{Llave primaria:} compuesta por \code{idCliente} (\code{int}) y su discriminante \code{idTarjeta} (\code{int}, \sqlkw{NOT NULL}).
+        \item \textbf{Llave primaria:} compuesta por \code{idCliente} (\code{int}) y su discriminador \code{idTarjeta} (\code{int}, \sqlkw{NOT NULL}).
         \item \textbf{Atributos:} \code{Saldo} (\code{decimal(8,2)}, \sqlkw{NOT NULL}) debe ser mayor o igual a cero. \code{Estatus} admite Activa, Bloqueada y Cancelada, con \enquote{Activa} por omisión.
         \item \textbf{Llaves foráneas:} \code{idCliente} hacia \code{Cliente}. \code{rfc_cajero} (\code{varchar(13)}, \sqlkw{NOT NULL}) hacia \code{Cajero}, que registra al cajero que emitió la tarjeta (relación 1:N EMITIR).
     \end{itemize}
@@ -110,7 +110,7 @@ Esta sección describe cada relación del modelo relacional con el dominio de su
     \item \textbf{Inventario.}
     \begin{itemize}
         \item \textbf{Origen:} entidad débil de \code{Sucursal}.
-        \item \textbf{Llave primaria:} compuesta por \code{idSucursal} (\code{int}) y su discriminante \code{idArticulo} (\code{int}).
+        \item \textbf{Llave primaria:} compuesta por \code{idSucursal} (\code{int}) y su discriminador \code{idArticulo} (\code{int}).
         \item \textbf{Atributos:} \code{CantidadDisponible} (\code{int}, \sqlkw{NOT NULL}) debe ser mayor o igual a cero.
         \item \textbf{Llaves foráneas:} \code{idSucursal} hacia \code{Sucursal}. \code{idPremio} (\code{int}, \sqlkw{NOT NULL}) hacia \code{Premio}.
     \end{itemize}
@@ -118,13 +118,13 @@ Esta sección describe cada relación del modelo relacional con el dominio de su
     \item \textbf{Mantenimiento.}
     \begin{itemize}
         \item \textbf{Origen:} entidad débil de \code{Maquina}.
-        \item \textbf{Llave primaria:} compuesta por \code{idMaquina} (\code{int}) y su discriminante \code{idMantenimiento} (\code{int}).
+        \item \textbf{Llave primaria:} compuesta por \code{idMaquina} (\code{int}) y su discriminador \code{idMantenimiento} (\code{int}).
         \item \textbf{Atributos:} \code{fecha} (\code{date}), \code{Tipo} (\code{varchar(50)}) y \code{DescripcionProblema} (\code{varchar(200)}), todos \sqlkw{NOT NULL}. \code{Tipo} y \code{DescripcionProblema} no pueden ser cadena vacía.
         \item \textbf{Llaves foráneas:} \code{idMaquina} hacia \code{Maquina}. \code{rfc_Tecnico} (\code{varchar(13)}, \sqlkw{NOT NULL}) hacia \code{Tecnico}, que registra al técnico que realizó el servicio (relación 1:N REALIZAR).
     \end{itemize}
 
     \item \textbf{Especialización de Empleado.}
-    La especialización de \code{Empleado} es total y disjunta. En el esquema final no existe una relación \code{Empleado}: cada subentidad (\code{Cajero}, \code{Gerente}, \code{EncargadoDePremio} y \code{Tecnico}) absorbe los atributos comunes de la superentidad. Como consecuencia, los atributos multivaluados (teléfonos y correos) se separan en una relación por subentidad y no hay llaves foráneas entre las subentidades y una superclase. Las cuatro relaciones comparten lo siguiente:
+    La especialización de \code{Empleado} es total y disjunta. En el esquema final no existe una relación \code{Empleado}: cada subentidad (\code{Cajero}, \code{Gerente}, \code{EncargadoDePremio} y \code{Tecnico}) absorbe los atributos comunes de la superentidad. Como consecuencia, los atributos multivaluados (teléfonos y correos) se separan en una relación por subentidad y no hay llaves foráneas entre las subentidades y una superentidad. Las cuatro relaciones comparten lo siguiente:
     \begin{itemize}
         \item \textbf{Llave primaria:} \code{rfc} (\code{varchar(13)}).
         \item \textbf{Identificación:} \code{CURP} (\code{varchar(18)}), \code{Nombre} y \code{Paterno} (\code{varchar(80)}) son \sqlkw{NOT NULL} y no pueden ser cadena vacía. \code{Materno} (\code{varchar(80)}) admite nulo.
@@ -187,4 +187,4 @@ Esta sección describe cada relación del modelo relacional con el dominio de su
     \end{itemize}
 \end{enumerate}
 
-\paginaDiagrama{Modelo Relacional de PuellaGame.}{mr_centro_entretenimiento.pdf}{fig:mr}{}
+\paginaDiagrama{Modelo relacional de PuellaGame.}{mr_centro_entretenimiento.pdf}{fig:mr}{}

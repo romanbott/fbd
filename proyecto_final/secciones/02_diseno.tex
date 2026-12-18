@@ -8,7 +8,7 @@
 
 
 \begin{itemize}
-    \item Atributos Derivados: Los atributos \textit{Edad} y \textit{esVIP} los consideramos como derivados, pues \textit{Edad} la podemos sacar de \textit{FechaNacimiento} y \textit{esVIP} lo podemos obtener del conteo de visitas del jugador.
+    \item Atributos derivados: Los atributos \textit{Edad} y \textit{esVIP} los consideramos como derivados, pues \textit{Edad} la podemos sacar de \textit{FechaNacimiento} y \textit{esVIP} lo podemos obtener del conteo de visitas del jugador.
 
     \item El atributo \textit{Materno} de la entidad \textit{Cliente} no tiene restricción \textit{NOT NULL}, pues hay personas con un solo apellido.
     
@@ -27,7 +27,7 @@
     La única excepción es \code{Mantenimiento}: como es entidad débil de \code{Maquina}, su llave a \code{Maquina} usa \sqlkw{CASCADE} y su llave a \code{Tecnico} usa \sqlkw{RESTRICT} para conservar al técnico que lo realizó.
 
     \noindent{\bfseries Casos con \sqlkw{RESTRICT}.}
-    La Tabla~\ref{tab:restrict} resume las referencias restringidas. La primera columna indica la tabla que contiene la llave foránea.
+    La tabla~\ref{tab:restrict} resume las referencias restringidas. La primera columna indica la tabla que contiene la llave foránea.
     
     \begin{table}[ht]
     	\centering

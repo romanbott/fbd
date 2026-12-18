@@ -1,8 +1,134 @@
 \section{Normalización}
 
-\textit{Pendiente de redacción.}
+El modelo relacional de PuellaGame ya se encuentra en tercera forma normal (3NF).
+Por esta razón no fue necesario decomponer relaciones ni modificar el esquema
+físico. El esquema normalizado coincide con el modelo relacional descrito en la
+sección anterior.
 
-% TODO: documentar el procedimiento de normalización a 3FN, la justificación,
-% las dependencias funcionales y el esquema normalizado.
-% Cuando exista el diagrama normalizado:
-% \paginaDiagrama{Modelo relacional normalizado de PuellaGame.}{mrnorm_centro_entretenimiento.pdf}{fig:mrnorm}{}
+\subsection*{Metodología}
+
+Para verificar la normalización se parte de las dependencias funcionales que se
+derivan de las llaves primarias, de las restricciones de llave y de las reglas
+de negocio del centro de entretenimiento. Las llaves candidatas se revisan
+mediante la cerradura de atributos y las dependencias se resumen en un conjunto
+mínimo. También se comprueba que todos los atributos almacenen un único valor y
+que las entidades débiles y las relaciones multivaluadas se encuentren separadas
+en sus propias relaciones.
+
+Los atributos calculados que forman parte del historial de operaciones
+(\code{Tarjeta.Saldo}, \code{Partida.PuntosGanados} y
+\code{Canje.PuntosUtilizados}) se conservan como valores históricos. Su valor
+se determina al registrar la operación mediante los procedimientos y
+disparadores de la base de datos, por lo que no introducen dependencias
+parciales ni transitivas entre los atributos base de una misma relación.
+
+\subsection*{Primera forma normal (1NF)}
+
+Una relación está en 1NF si todos sus atributos son atómicos y no existen
+grupos repetidos. En el esquema cada dato se almacena en una columna
+independiente: el nombre se separa en \code{Nombre}, \code{Paterno} y
+\code{Materno}; la dirección de una sucursal se separa en calle, números,
+colonia y estado; y los valores numéricos o de texto no contienen listas.
+
+Los atributos multivaluados se trasladaron a relaciones propias con llave
+compuesta:
+
+\begin{itemize}
+    \item \code{Telefono_Cliente} y \code{Correo_Cliente} para los datos de contacto de los clientes.
+    \item \code{CajeroTelefono}, \code{CajeroCorreo}, \code{GerenteTelefono}, \code{GerenteCorreo},
+          \code{EncargadoDePremioTelefono}, \code{EncargadoDePremioCorreo},
+          \code{TecnicoTelefono} y \code{TecnicoCorreo} para los empleados.
+    \item \code{Certificacion_Tecnico} para las certificaciones de cada técnico.
+\end{itemize}
+
+Todas las relaciones cumplen 1NF.
+
+\subsection*{Dependencias funcionales}
+
+Las dependencias funcionales principales, consideradas para el análisis de
+normalización, se resumen a continuación. En cada caso la llave indicada al
+inicio determina al resto de los atributos de la relación.
+
+\begin{itemize}
+    \item \textbf{Entidades con llave simple:}
+    \begin{itemize}
+        \item \code{Cliente}: \code{idCliente -> Nombre, Paterno, Materno, FechaNacimiento, Sexo, Estatus}.
+        \item \code{Sucursal}: \code{idSucursal -> Nombre, Horario, Telefono, Calle, NumExterior, NumInterior, Colonia, Estado, Estatus}.
+        \item \code{Juego}: \code{idJuego -> Nombre, Tipo, Costo, Estatus}.
+        \item \code{Premio}: \code{idPremio -> PuntosNecesarios, ValorAprox, RangoEdad, Categoria, Nombre, Estatus}.
+        \item \code{Maquina}: \code{idMaquina -> idSucursal, idJuego, Estado}.
+        \item \code{Cajero}, \code{EncargadoDePremio} y \code{Tecnico}: su llave natural \code{rfc} determina sus atributos propios.
+        \item \code{Gerente}: \code{rfc} es la llave primaria y \code{idSucursal} también es llave candidata por la restricción de unicidad; sus atributos no dependen de otro atributo que no sea llave candidata.
+    \end{itemize}
+    \item \textbf{Entidades débiles y relaciones compuestas:}
+    \begin{itemize}
+        \item \code{Tarjeta}: \code{(idCliente, idTarjeta) -> Saldo, rfc_cajero, Estatus}.
+        \item \code{Inventario}: \code{(idSucursal, idArticulo) -> idPremio, CantidadDisponible}.
+        \item \code{Mantenimiento}: \code{(idMaquina, idMantenimiento) -> fecha, Tipo, DescripcionProblema, rfc_Tecnico}.
+    \end{itemize}
+    \item \textbf{Relaciones históricas con llave sustituta:}
+    \begin{itemize}
+        \item \code{Recarga}: \code{idRecarga -> idSucursal, idCliente, idTarjeta, rfc_cajero, fecha, hora, MontoAbonar, MetodoPago}.
+        \item \code{Partida}: \code{idPartida -> idMaquina, idCliente, idTarjeta, fecha, hora, Puntaje, PuntosGanados}.
+        \item \code{Canje}: \code{idCanje -> idSucursal, idCliente, idPremio, rfc_EncargadoDePremio, fecha, hora, PuntosUtilizados, CantidadPremiosObtenidos}.
+    \end{itemize}
+    \item \textbf{Relaciones solo de llave:}
+    \code{Telefono_Cliente}, \code{Correo_Cliente}, las relaciones de teléfonos y correos de empleados y \code{Certificacion_Tecnico} no tienen atributos que no pertenezcan a una llave.
+\end{itemize}
+
+\subsection*{Segunda forma normal (2NF)}
+
+Una relación está en 2NF si está en 1NF y ningún atributo que no pertenezca a
+una llave candidata depende de una parte de la llave primaria. Las relaciones
+con llave simple cumplen la condición de forma inmediata, ya que la única parte
+posible de la llave es la llave completa.
+
+En las relaciones con llave compuesta se verifica que los atributos que no
+pertenecen a una llave candidata dependan de la llave completa:
+
+\begin{itemize}
+    \item En \code{Tarjeta}, \code{idCliente} por sí solo no determina \code{Saldo}, \code{rfc_cajero} ni \code{Estatus}, porque un cliente puede tener más de una tarjeta en su historial. La dependencia requiere la pareja \code{(idCliente, idTarjeta)}.
+    \item En \code{Inventario}, una sucursal puede tener varios artículos, por lo que \code{idSucursal} no determina \code{idPremio} ni \code{CantidadDisponible}. La dependencia es sobre \code{(idSucursal, idArticulo)}.
+    \item En \code{Mantenimiento}, una máquina puede tener varios mantenimientos, por lo que \code{idMaquina} no determina los datos de un mantenimiento específico. La dependencia es sobre \code{(idMaquina, idMantenimiento)}.
+    \item Las relaciones formadas únicamente por llaves no tienen atributos fuera de las llaves; por lo tanto, también cumplen 2NF.
+\end{itemize}
+
+En \code{Recarga}, \code{Partida} y \code{Canje}, los identificadores de cliente,
+tarjeta, sucursal, máquina o premio son atributos independientes que acompañan
+a la operación y no son parte de la llave primaria. La llave sustituta
+\code{idRecarga}, \code{idPartida} o \code{idCanje} determina toda la tupla, sin
+dependencias parciales.
+
+\subsection*{Tercera forma normal (3NF)}
+
+Una relación está en 3NF si está en 2NF y, para toda dependencia funcional no
+trivial \code{X -> A}, se cumple que \code{X} es una superllave o que \code{A}
+es miembro de alguna llave candidata.
+
+En el esquema no existen cadenas transitivas entre atributos que no pertenecen
+a una llave candidata. En las entidades con llave simple, el único determinante
+de los demás atributos es su llave primaria. En \code{Gerente}, la restricción
+de unicidad sobre \code{idSucursal} hace que tanto \code{rfc} como
+\code{idSucursal} sean llaves candidatas, por lo que cualquier determinante
+válido es una superllave.
+
+En las relaciones compuestas, los atributos que no pertenecen a una llave
+candidata dependen de la pareja de llave completa y ninguno depende
+funcionalmente de otro atributo fuera de las llaves. Por ejemplo, en
+\code{Tarjeta} el saldo no determina el cajero ni el estatus, y en
+\code{Inventario} la cantidad disponible no determina el premio asociado.
+
+Los atributos calculados que se almacenan para conservar el historial
+(\code{Saldo}, \code{PuntosGanados} y \code{PuntosUtilizados}) reflejan el
+estado de la operación en el momento en que se registró. Su valor lo mantienen
+los procedimientos y disparadores correspondientes y no constituyen un
+determinante de otros atributos de la misma relación, de modo que no es
+necesario separarlos en relaciones adicionales.
+
+\subsection*{Conclusión}
+
+Las 26 relaciones del esquema cumplen 1NF, 2NF y 3NF. No se realizaron
+decomposiciones ni cambios al DDL porque el modelo relacional original ya
+elimina grupos repetidos, dependencias parciales y dependencias transitivas.
+El esquema normalizado coincide con el modelo relacional presentado en este
+reporte.
