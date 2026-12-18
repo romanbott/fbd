@@ -28,7 +28,7 @@
 \usepackage{geometry}
 \usepackage{svg}
 \usepackage{fancyhdr}
-\usepackage{xcolor}
+\usepackage[table]{xcolor}
 \usepackage{multicol}
 \usepackage{enumitem}
 \usepackage{graphicx}
@@ -47,6 +47,7 @@
 \geometry{margin=2cm, top=2.5cm, bottom=2.5cm}
 
 \definecolor{headergray}{gray}{0.3}
+\definecolor{tablacebra}{gray}{0.94}
 
 \pagestyle{fancy}
 \fancyhf{}
@@ -104,6 +105,30 @@
 		\end{minipage}
 	\fi
 	\vspace*{\fill}
+	\clearpage
+	\restoregeometry
+	\pdfpagewidth=\paperwidth
+	\pdfpageheight=\paperheight
+}
+
+% Página de mayor tamaño para tablas que no caben en el ancho normal.
+\newenvironment{paginaTablaAncha}{%
+	\clearpage
+	\pdfpagewidth=11in
+	\pdfpageheight=8.5in
+	\setlength{\textwidth}{26.5cm}
+	\setlength{\hsize}{26.5cm}
+	\setlength{\linewidth}{26.5cm}
+	\setlength{\columnwidth}{26.5cm}
+	\setlength{\oddsidemargin}{\dimexpr(\pdfpagewidth-\textwidth)/2 - 1in\relax}
+	\setlength{\evensidemargin}{\oddsidemargin}
+	\setlength{\textheight}{18cm}
+	\setlength{\vsize}{18cm}
+	\setlength{\headheight}{0pt}
+	\setlength{\headsep}{0pt}
+	\setlength{\topmargin}{\dimexpr(\pdfpageheight-\textheight)/2 - 1in\relax}
+	\thispagestyle{empty}
+}{%
 	\clearpage
 	\restoregeometry
 	\pdfpagewidth=\paperwidth

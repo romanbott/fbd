@@ -4,8 +4,8 @@
 \contentsline {section}{\numberline {3}Modelo Entidad-Relación}{10}{section.3}%
 \contentsline {section}{\numberline {4}Modelo relacional y dependencias funcionales}{12}{section.4}%
 \contentsline {section}{\numberline {5}Normalización}{14}{section.5}%
-\contentsline {section}{\numberline {6}Programación de la base de datos}{14}{section.6}%
-\contentsline {section}{\numberline {7}Población de la base de datos}{15}{section.7}%
-\contentsline {section}{\numberline {8}Consultas y reportes}{21}{section.8}%
-\contentsline {section}{\numberline {9}Conclusiones}{26}{section.9}%
-\contentsline {section}{\numberline {A}Relación de archivos y datos del equipo}{27}{section.A}%
+\contentsline {section}{\numberline {6}Programación de la base de datos}{16}{section.6}%
+\contentsline {section}{\numberline {7}Poblamiento de la base de datos}{17}{section.7}%
+\contentsline {section}{\numberline {8}Consultas y reportes}{23}{section.8}%
+\contentsline {section}{\numberline {9}Conclusiones}{46}{section.9}%
+\contentsline {section}{\numberline {A}Lista de archivos y datos del equipo}{47}{section.A}%

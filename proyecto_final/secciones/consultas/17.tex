@@ -4,4 +4,13 @@
 
 \sqlfile{SQL/consultas/17.sql}
 
-Mediante una CTE y la función de ventana \code{ROW\_NUMBER}, la consulta calcula las partidas jugadas y los puntos ganados por cliente en cada sucursal, y conserva los cinco primeros lugares de cada sucursal.
+\input{secciones/consultas/tablas/17}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{consulta_17_clientes_puntos.pdf}
+    \caption{Diez clientes con mayor cantidad de puntos ganados en las partidas.}
+    \label{fig:consulta_17}
+\end{figure}
+
+Mediante una expresión de tabla común (CTE) y la función de ventana \code{ROW\_NUMBER}, la consulta calcula las partidas jugadas y los puntos ganados por cliente en cada sucursal, y conserva los cinco primeros lugares de cada sucursal.

@@ -4,4 +4,13 @@
 
 \sqlfile{SQL/consultas/18.sql}
 
+\input{secciones/consultas/tablas/18}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{consulta_18_ingresos_maquinas.pdf}
+    \caption{Diez máquinas activas con mayor ingreso estimado por partidas jugadas.}
+    \label{fig:consulta_18}
+\end{figure}
+
 La consulta parte de las máquinas activas con un \code{LEFT JOIN} hacia las partidas para incluir también las máquinas sin juego reciente, y resume sus partidas, clientes distintos, ingresos estimados y última fecha de actividad.
