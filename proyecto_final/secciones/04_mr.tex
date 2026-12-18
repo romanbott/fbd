@@ -1,8 +1,190 @@
-\section{Modelo relacional y dependencias funcionales}
+\section{Modelo Relacional}
 
-\textit{Pendiente de redacción.}
+Esta sección describe cada relación del modelo relacional con el dominio de sus atributos y sus restricciones de integridad. Para no repetirlas en cada relación, usamos las siguientes convenciones generales:
 
-% TODO: incluir la justificación del modelo relacional, las llaves y el conjunto de
-% dependencias funcionales. Actualizar la imagen cuando el diagrama final esté listo.
+\begin{itemize}
+    \item \textbf{Integridad de entidad:} toda llave primaria es \sqlkw{NOT NULL} y \sqlkw{UNIQUE}. En las llaves compuestas esto aplica a la combinación de sus atributos.
+    \item \textbf{Integridad referencial:} toda llave foránea (\textbf{\textit{FK}}) debe corresponder a una llave existente en la relación referenciada.
+    \item \textbf{Cadenas no vacías:} los atributos de texto obligatorios tienen además una restricción \sqlkw{CHECK} que impide la cadena vacía. Lo mencionamos solo cuando aplica a un atributo en particular.
+    \item \textbf{Estatus:} las relaciones que pueden quedar obsoletas tienen el atributo \code{Estatus} (\code{varchar(20)}, \sqlkw{NOT NULL}), con valor por omisión y una restricción \sqlkw{CHECK} sobre los valores permitidos.
+    \item \textbf{Atributos derivados:} \textit{Edad} y \textit{esVIP} no se almacenan. La primera se calcula a partir de \code{FechaNacimiento} y la segunda con las vistas descritas al final de esta sección.
+\end{itemize}
 
-\paginaDiagrama{Modelo relacional de PuellaGame.}{mr_centro_entretenimiento.pdf}{fig:mr}{}
+\begin{enumerate}
+
+    \item \textbf{Cliente.}
+    \begin{itemize}
+        \item \textbf{Llave primaria:} \code{idCliente} (\code{int}).
+        \item \textbf{Atributos:} \code{Nombre}, \code{Paterno} y \code{Materno} (\code{varchar(80)}) provienen de desglosar el atributo compuesto original para que cada dominio sea indivisible. \code{Nombre} y \code{Paterno} son \sqlkw{NOT NULL} y no vacíos; \code{Materno} admite nulo porque hay personas con un solo apellido. \code{FechaNacimiento} (\code{date}) es \sqlkw{NOT NULL}.
+        \item \textbf{Sexo:} \code{varchar(10)}, opcional. Solo admite \enquote{femenino}, \enquote{masculino} o \enquote{no binario}.
+        \item \textbf{Estatus:} valor por omisión \enquote{Activo}; admite Activo, Inactivo y Bloqueado.
+        \item \textbf{Llaves foráneas:} ninguna.
+    \end{itemize}
+
+    \item \textbf{Telefono\_Cliente.}
+    \begin{itemize}
+        \item \textbf{Origen:} atributo multivaluado de \code{Cliente}.
+        \item \textbf{Llave primaria:} compuesta por \code{idCliente} (\code{int}) y \code{telefono} (\code{varchar(20)}, \sqlkw{NOT NULL}, no vacío).
+        \item \textbf{Llave foránea:} \code{idCliente} hacia \code{Cliente}.
+    \end{itemize}
+
+    \item \textbf{Correo\_Cliente.}
+    \begin{itemize}
+        \item \textbf{Origen:} atributo multivaluado de \code{Cliente}.
+        \item \textbf{Llave primaria:} compuesta por \code{idCliente} (\code{int}) y \code{correo} (\code{varchar(150)}, \sqlkw{NOT NULL}, no vacío).
+        \item \textbf{Llave foránea:} \code{idCliente} hacia \code{Cliente}.
+    \end{itemize}
+
+    \item \textbf{Tarjeta.}
+    \begin{itemize}
+        \item \textbf{Origen:} entidad débil de \code{Cliente}.
+        \item \textbf{Llave primaria:} compuesta por \code{idCliente} (\code{int}) y su discriminante \code{idTarjeta} (\code{int}, \sqlkw{NOT NULL}).
+        \item \textbf{Atributos:} \code{Saldo} (\code{decimal(8,2)}, \sqlkw{NOT NULL}) debe ser mayor o igual a cero. \code{Estatus} admite Activa, Bloqueada y Cancelada, con \enquote{Activa} por omisión.
+        \item \textbf{Llaves foráneas:} \code{idCliente} hacia \code{Cliente}. \code{rfc_cajero} (\code{varchar(13)}, \sqlkw{NOT NULL}) hacia \code{Cajero}, que registra al cajero que emitió la tarjeta (relación 1:N EMITIR).
+    \end{itemize}
+
+    \item \textbf{Recarga.}
+    \begin{itemize}
+        \item \textbf{Llave primaria:} \code{idRecarga} (\code{int}).
+        \item \textbf{Atributos:} \code{fecha} (\code{date}), \code{hora} (\code{time}), \code{MontoAbonar} (\code{decimal(8,2)}, estrictamente mayor que cero) y \code{MetodoPago} (\code{varchar(30)}), todos \sqlkw{NOT NULL}. \code{MetodoPago} solo admite Efectivo, Tarjeta Debito, Tarjeta Credito y Transferencia.
+        \item \textbf{Llaves foráneas:} \code{idSucursal}, \code{idCliente}, \code{idTarjeta} y \code{rfc_cajero} (\code{varchar(13)}) son \sqlkw{NOT NULL}:
+        \begin{itemize}
+            \item \code{idSucursal} hacia \code{Sucursal}.
+            \item \code{idCliente} hacia \code{Cliente} e \code{idTarjeta} hacia \code{Tarjeta}, tal como lo muestra el diagrama. Como la llave primaria de \code{Tarjeta} es compuesta, el DDL implementa ambas como una sola llave foránea compuesta (\code{idCliente}, \code{idTarjeta}) hacia \code{Tarjeta}. Así, \code{idCliente} siempre corresponde a un cliente existente y la tarjeta recargada pertenece a ese cliente.
+            \item \code{rfc_cajero} hacia \code{Cajero}.
+        \end{itemize}
+    \end{itemize}
+
+    \item \textbf{Sucursal.}
+    \begin{itemize}
+        \item \textbf{Llave primaria:} \code{idSucursal} (\code{int}).
+        \item \textbf{Atributos descriptivos:} \code{Nombre} (\code{varchar(100)}), \code{Horario} (\code{varchar(50)}) y \code{Telefono} (\code{varchar(20)}).
+        \item \textbf{Dirección:} el atributo compuesto original se descompuso en \code{Calle} (\code{varchar(100)}), \code{NumExterior} (\code{varchar(10)}), \code{NumInterior} (\code{varchar(10)}), \code{Colonia} (\code{varchar(100)}) y \code{Estado} (\code{varchar(50)}).
+        \item \textbf{Restricciones:} todos los atributos anteriores son \sqlkw{NOT NULL} y no pueden ser cadena vacía. Esto incluye a \code{NumInterior}, por lo que una sucursal sin número interior debe registrar un valor explícito.
+        \item \textbf{Estatus:} admite Activa, Inactiva y Cerrada, con \enquote{Activa} por omisión.
+        \item \textbf{Llaves foráneas:} ninguna.
+    \end{itemize}
+
+    \item \textbf{Maquina.}
+    \begin{itemize}
+        \item \textbf{Llave primaria:} \code{idMaquina} (\code{int}).
+        \item \textbf{Atributos:} solo conserva \code{Estado} (\code{varchar(20)}, \sqlkw{NOT NULL}), que admite Activa, Mantenimiento y Baja. Esta columna cumple el papel de \code{Estatus}.
+        \item \textbf{Llaves foráneas:} por ser el lado \enquote{N} de PERTENECER y CONTENER, absorbe \code{idSucursal} hacia \code{Sucursal} e \code{idJuego} hacia \code{Juego}. Ambas son \sqlkw{NOT NULL}.
+    \end{itemize}
+
+    \item \textbf{Juego.}
+    \begin{itemize}
+        \item \textbf{Llave primaria:} \code{idJuego} (\code{int}).
+        \item \textbf{Atributos:} \code{Nombre} (\code{varchar(100)}, no vacío), \code{Tipo} (\code{varchar(15)}) y \code{Costo} (\code{decimal(8,2)}), todos \sqlkw{NOT NULL}. \code{Tipo} solo admite destreza, velocidad, disparos y ritmo. \code{Costo} debe ser mayor que cero.
+        \item \textbf{Estatus:} admite Activo, Descontinuado y Archivado, con \enquote{Activo} por omisión.
+        \item \textbf{Llaves foráneas:} ninguna.
+    \end{itemize}
+
+    \item \textbf{Partida.}
+    \begin{itemize}
+        \item \textbf{Llave primaria:} \code{idPartida} (\code{int}).
+        \item \textbf{Atributos:} \code{fecha} (\code{date}), \code{hora} (\code{time}), \code{Puntaje} (\code{int}) y \code{PuntosGanados} (\code{int}), todos \sqlkw{NOT NULL}. Los dos últimos deben ser mayores o iguales a cero.
+        \item \textbf{Llaves foráneas:} \code{idMaquina}, \code{idCliente} e \code{idTarjeta} son \sqlkw{NOT NULL}:
+        \begin{itemize}
+            \item \code{idMaquina} hacia \code{Maquina}.
+            \item \code{idCliente} hacia \code{Cliente} e \code{idTarjeta} hacia \code{Tarjeta}, tal como lo muestra el diagrama. Por la llave primaria compuesta de \code{Tarjeta}, el DDL las implementa como una sola llave foránea compuesta (\code{idCliente}, \code{idTarjeta}) hacia \code{Tarjeta}, de modo que la tarjeta usada pertenece al cliente que jugó.
+        \end{itemize}
+    \end{itemize}
+
+    \item \textbf{Canje.}
+    \begin{itemize}
+        \item \textbf{Llave primaria:} \code{idCanje} (\code{int}).
+        \item \textbf{Atributos:} \code{fecha} (\code{date}), \code{hora} (\code{time}), \code{PuntosUtilizados} (\code{int}, mayor que cero) y \code{CantidadPremiosObtenidos} (\code{int}), todos \sqlkw{NOT NULL}.
+        \item \textbf{Llaves foráneas:} por ser el lado \enquote{N} de OCURRIR, SOLICITAR, INCLUIR y PROCESAR, absorbe cuatro llaves, todas \sqlkw{NOT NULL}: \code{idSucursal} hacia \code{Sucursal}, \code{idCliente} hacia \code{Cliente}, \code{idPremio} hacia \code{Premio} y \code{rfc_EncargadoDePremio} (\code{varchar(13)}) hacia \code{EncargadoDePremio}.
+    \end{itemize}
+
+    \item \textbf{Premio.}
+    \begin{itemize}
+        \item \textbf{Llave primaria:} \code{idPremio} (\code{int}).
+        \item \textbf{Atributos:} \code{Nombre} (\code{varchar(100)}, no vacío), \code{PuntosNecesarios} (\code{int}), \code{ValorAprox} (\code{decimal(8,2)}), \code{RangoEdad} (\code{varchar(20)}) y \code{Categoria} (\code{varchar(10)}), todos \sqlkw{NOT NULL}. \code{PuntosNecesarios} y \code{ValorAprox} deben ser mayores o iguales a cero.
+        \item \textbf{Dominios enumerados:} \code{RangoEdad} admite \enquote{3-12 Infantil}, \enquote{13-17 Juvenil} y \enquote{18+ Adulto}. \code{Categoria} admite Bajo, Medio y Grande.
+        \item \textbf{Estatus:} admite Activo, Descontinuado y Archivado, con \enquote{Activo} por omisión.
+        \item \textbf{Llaves foráneas:} ninguna.
+    \end{itemize}
+
+    \item \textbf{Inventario.}
+    \begin{itemize}
+        \item \textbf{Origen:} entidad débil de \code{Sucursal}.
+        \item \textbf{Llave primaria:} compuesta por \code{idSucursal} (\code{int}) y su discriminante \code{idArticulo} (\code{int}).
+        \item \textbf{Atributos:} \code{CantidadDisponible} (\code{int}, \sqlkw{NOT NULL}) debe ser mayor o igual a cero.
+        \item \textbf{Llaves foráneas:} \code{idSucursal} hacia \code{Sucursal}. \code{idPremio} (\code{int}, \sqlkw{NOT NULL}) hacia \code{Premio}.
+    \end{itemize}
+
+    \item \textbf{Mantenimiento.}
+    \begin{itemize}
+        \item \textbf{Origen:} entidad débil de \code{Maquina}.
+        \item \textbf{Llave primaria:} compuesta por \code{idMaquina} (\code{int}) y su discriminante \code{idMantenimiento} (\code{int}).
+        \item \textbf{Atributos:} \code{fecha} (\code{date}), \code{Tipo} (\code{varchar(50)}) y \code{DescripcionProblema} (\code{varchar(200)}), todos \sqlkw{NOT NULL}. \code{Tipo} y \code{DescripcionProblema} no pueden ser cadena vacía.
+        \item \textbf{Llaves foráneas:} \code{idMaquina} hacia \code{Maquina}. \code{rfc_Tecnico} (\code{varchar(13)}, \sqlkw{NOT NULL}) hacia \code{Tecnico}, que registra al técnico que realizó el servicio (relación 1:N REALIZAR).
+    \end{itemize}
+
+    \item \textbf{Especialización de Empleado.}
+    La especialización de \code{Empleado} es total y disjunta. En el esquema final no existe una relación \code{Empleado}: cada subentidad (\code{Cajero}, \code{Gerente}, \code{EncargadoDePremio} y \code{Tecnico}) absorbe los atributos comunes de la superentidad. Como consecuencia, los atributos multivaluados (teléfonos y correos) se separan en una relación por subentidad y no hay llaves foráneas entre las subentidades y una superclase. Las cuatro relaciones comparten lo siguiente:
+    \begin{itemize}
+        \item \textbf{Llave primaria:} \code{rfc} (\code{varchar(13)}).
+        \item \textbf{Identificación:} \code{CURP} (\code{varchar(18)}), \code{Nombre} y \code{Paterno} (\code{varchar(80)}) son \sqlkw{NOT NULL} y no pueden ser cadena vacía. \code{Materno} (\code{varchar(80)}) admite nulo.
+        \item \textbf{Fechas y salario:} \code{FechaNacimiento} y \code{FechaContratacion} (\code{date}) y \code{Salario} (\code{decimal(8,2)}) son \sqlkw{NOT NULL}. El salario debe ser mayor que cero.
+        \item \textbf{Estatus:} admite Activo, Inactivo y Baja, con \enquote{Activo} por omisión.
+    \end{itemize}
+    Cada una agrega únicamente sus atributos propios, todos \sqlkw{NOT NULL} y no vacíos, como se muestra en la Tabla~\ref{tab:subentidades}.
+
+    \begin{table}[ht]
+        \centering
+        \small
+        \begin{tabularx}{\linewidth}{@{}l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+            \toprule
+            \textbf{Relación}          & \textbf{Atributos propios}                   & \textbf{Llaves foráneas y relaciones}                                                                                   \\
+            \midrule
+            \texttt{Cajero}            & \code{HorarioTrabajo}: \code{varchar(50)}    & Lado \enquote{1} de EMITIR (\code{Tarjeta}) y PROCESAR (\code{Recarga})                                                 \\
+            \texttt{Gerente}           & \code{CedulaProfesional}: \code{varchar(20)} & \code{idSucursal} hacia \code{Sucursal}, \sqlkw{NOT NULL} y \sqlkw{UNIQUE} (relación 1:1 ADMINISTRAR)                    \\
+            \texttt{EncargadoDePremio} & \code{HorarioTrabajo}: \code{varchar(50)}    & Lado \enquote{1} de PROCESAR (\code{Canje})                                                                             \\
+            \texttt{Tecnico}           & \code{AreaEspecialidad}: \code{varchar(50)}  & Lado \enquote{1} de REALIZAR (\code{Mantenimiento}); sus certificaciones están en \code{Certificacion_Tecnico}          \\
+            \bottomrule
+        \end{tabularx}
+        \caption{Atributos y relaciones propias de cada subentidad de Empleado.}
+        \label{tab:subentidades}
+    \end{table}
+
+    La restricción \sqlkw{UNIQUE} sobre \code{Gerente.idSucursal} garantiza que una sucursal tenga a lo más un gerente, según la interpretación descrita en las decisiones de diseño.
+
+    \item \textbf{Teléfonos y correos de los empleados.}
+    Cada subentidad tiene una relación para sus teléfonos y otra para sus correos, ambas provenientes de atributos multivaluados (Tabla~\ref{tab:contactos}). Todas se estructuran igual: la llave primaria es compuesta por \code{rfc} (\code{varchar(13)}) y el valor (\code{telefono} \code{varchar(20)} o \code{correo} \code{varchar(150)}), que es \sqlkw{NOT NULL} y no vacío. \code{rfc} es además llave foránea hacia la subentidad correspondiente.
+
+    \begin{table}[ht]
+        \centering
+        \small
+        \begin{tabularx}{\linewidth}{@{}l l l@{}}
+            \toprule
+            \textbf{Subentidad}        & \textbf{Relación de teléfonos}   & \textbf{Relación de correos}   \\
+            \midrule
+            \texttt{Cajero}            & \code{CajeroTelefono}            & \code{CajeroCorreo}            \\
+            \texttt{Gerente}           & \code{GerenteTelefono}           & \code{GerenteCorreo}           \\
+            \texttt{EncargadoDePremio} & \code{EncargadoDePremioTelefono} & \code{EncargadoDePremioCorreo} \\
+            \texttt{Tecnico}           & \code{TecnicoTelefono}           & \code{TecnicoCorreo}           \\
+            \bottomrule
+        \end{tabularx}
+        \caption{Relaciones de contacto de cada subentidad.}
+        \label{tab:contactos}
+    \end{table}
+
+    \item \textbf{Certificacion\_Tecnico.}
+    \begin{itemize}
+        \item \textbf{Origen:} atributo multivaluado de \code{Tecnico}.
+        \item \textbf{Llave primaria:} compuesta por \code{rfcTecnico} (\code{varchar(13)}) y \code{certificacion} (\code{varchar(50)}, \sqlkw{NOT NULL}, no vacío).
+        \item \textbf{Llave foránea:} \code{rfcTecnico} hacia \code{Tecnico}.
+    \end{itemize}
+
+    \item \textbf{Vistas derivadas.}
+    Los atributos derivados que no se almacenan se obtienen con dos vistas:
+    \begin{itemize}
+        \item \code{v_visita}: una visita es única por cliente, sucursal y fecha. Se obtiene de \code{Partida} unida con \code{Maquina} para conocer la sucursal, eliminando duplicados.
+        \item \code{v_vip_mensual}: un cliente es VIP en el mes $M+1$ si tuvo al menos 10 visitas en el mes $M$. Cuando $M$ es diciembre, el mes VIP es enero del año siguiente. Esta vista implementa el atributo derivado \textit{esVIP}.
+    \end{itemize}
+\end{enumerate}
+
+\paginaDiagrama{Modelo Relacional de PuellaGame.}{mr_centro_entretenimiento.pdf}{fig:mr}{}
