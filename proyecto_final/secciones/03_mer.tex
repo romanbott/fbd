@@ -1,7 +1,277 @@
 \section{Modelo Entidad-Relación}
 
-\textit{Pendiente de redacción.}
-
 % TODO: describir el modelo y actualizar la imagen cuando el diagrama final esté listo.
+
+\subsection*{Entidades}
+
+Cada entidad responde a un requerimiento explícito del caso de uso:
+
+\begin{itemize}
+	\item \emph{Sucursal}, \emph{Máquina} y \emph{Juego}: el caso pide almacenar las
+	      sucursales, las máquinas (con su estado) y el catálogo de juegos que posee el
+	      centro.
+	\item \emph{Cliente} y \emph{Tarjeta}: se requiere registrar al cliente para asociarle
+	      una tarjeta de acceso (una sola activa) con la que paga y acumula puntos.
+	\item \emph{Recarga} y \emph{Partida}: se debe llevar registro de cada recarga y de cada
+	      partida (puntaje, puntos ganados, fecha y hora).
+	\item \emph{Premio}, \emph{Inventario} y \emph{Canje}: se deben administrar los premios,
+	      su disponibilidad por sucursal y cada canje efectuado.
+	\item \emph{Mantenimiento}: se debe registrar cada mantenimiento con fecha, tipo y
+	      descripción del problema.
+	\item \emph{Empleado} (con sus subentidades): el caso exige registrar al personal y sus
+	      roles (gerente, cajero, técnico y encargado de premios).
+\end{itemize}
+
+\subsection*{Atributos}
+
+\begin{itemize}
+	\item \textbf{Compuestos:} \emph{NombreCompleto} (nombres, apellido paterno, apellido
+	      materno) y \emph{Dirección} (calle, número interior, número exterior, colonia,
+	      estado) agrupan datos que siempre se consultan juntos.
+	\item \textbf{Multivaluados:} \emph{Correos}, \emph{Teléfonos} y
+	      \emph{Certificaciones}, ya que el caso permite varios valores por registro.
+	\item \textbf{Derivados:} \emph{Edad} se obtiene de \emph{FechaNacimiento} y
+	      \emph{esVIP} se deduce del conteo de visitas del jugador.
+	\item \textbf{Claves:} \emph{RFC} identifica de forma natural a un
+	      empleado; el resto de las entidades usa identificadores sustitutos
+	      (\emph{idCliente}, \emph{idTarjeta}, \emph{idPartida}, \emph{idCanje},
+	      \emph{idRecarga}, \emph{idMantenimiento}) que evitan ambigüedad y facilitan las
+	      referencias.
+\end{itemize}
+
+\subsection*{Entidades débiles y asociativas}
+
+\emph{Inventario} no posee clave propia: queda identificado por la pareja
+(\emph{Sucursal}, \emph{Premio}) y sus atributos descriptivos son
+\emph{CantidadDisponible} y su discriminante \emph{idArticlo}, por lo que puede modelarse como entidad débil dependiente de
+\emph{Sucursal}, pues su existencia consiste en contabilizar el stock dispoible en una Sucursal especifica.
+La entidad \emph{Tarjeta} también es débil dependiente de \emph{Cliente} pues una tarjeta carece de validez en el sistema sin un \emph{Cliente} asociado y su discriminante  es el atributo \emph{numTarjeta}.
+Las entidades \emph{Canje}, \emph{Partida}, \emph{Recarga} y
+\emph{Mantenimiento} cuentan con identificador sustituto propio y funcionan como entidades
+asociativas que materializan el histórico de operaciones. En este caso, \emph{Mantenimiento} también es entidad débil dependiente de \emph{Máquina} pues un registro de un mantenimiento de una máquina que no existe no tiene sentido, su discriminante es \emph{idMantenimiento}.
+
+\subsection*{Herencia}
+
+  El caso de uso requiere modelar distintos roles operativos para el personal. Para evitar la redundancia de atributos compartidos y mantener la consistencia, se utilizó una abstracción de generalización:
+
+  \textbf{SuperEntidad:} Empleado.
+
+  Completez: total.
+
+  Restricción disyuntiva: Disyunción.
+
+  Concentra los atributos comunes (RFC, CURP, nombre, contacto, salario y fecha de contratación).
+
+  \textbf{SubEntidades:}
+
+  Cajero.
+  Gerente.
+  Técnico.
+  Encargado de premios.
+
+  \begin{enumerate}
+  \item \textbf{Restricción de completitud (total):} toda entidad registrada como empleado debe pertenecer forzosamente a al menos uno de los roles operativos específicos; no existen empleados genéricos sin rol.
+
+  \item \textbf{Restricción sobre el carácter disjunto (disjunta):} un empleado no puede pertenecer a más de una subentidad al mismo tiempo, pues cada rol está bien definido y separado.
+  \end{enumerate}
+
+\subsection*{Relaciones}
+
+\begin{itemize}
+
+\item ADMINISTRAR — Gerente $\leftrightarrow$ Sucursal — 1:1
+
+  Gerente: total (1,1)
+
+  Sucursal: parcial (0,1)
+
+  Un gerente administra a lo sumo una sucursal y una sucursal es administrada por un único gerente. La participación del gerente es \textbf{total}: todo gerente debe tener una sucursal asignada, pues no hay gerente sin sucursal. La participación de la sucursal es \textbf{parcial}, ya que una sucursal puede existir antes de asignarle un gerente.
+
+\item PERTENECE — Máquina $\leftrightarrow$ Sucursal — N:1
+
+  Máquina: total (1,1)
+
+  Sucursal: parcial (0,N)
+
+  Por especificaciones del caso de uso, una máquina pertenece a una única sucursal, pero una sucursal tiene muchas máquinas. La participación de la máquina es \textbf{total}, porque toda máquina registrada en el inventario debe estar localizada en una sucursal. La participación de la sucursal es \textbf{parcial}, pues una sucursal puede darse de alta sin tener máquinas instaladas todavía.
+
+\item CONTENER — Máquina $\leftrightarrow$ Juego — N:1
+
+  Máquina: total (1,1)
+
+  Juego: parcial (0,N)
+
+  Un mismo juego puede instalarse en muchas máquinas distintas, pero cada máquina de arcade ejecuta un único juego dedicado. La participación de la máquina es \textbf{total}, pues no hay máquinas vacías: cada máquina debe tener un juego para operar. La participación del juego es \textbf{parcial}, pues puede existir un juego en el catálogo que actualmente no esté instalado en ninguna máquina física.
+
+
+\item TENER — Cliente $\leftrightarrow$ Tarjeta — 1:1
+
+  Cliente: total (1,1)
+
+  Tarjeta: total (1,1)
+
+  Por especificaciones del caso de uso, a cada cliente se le asocia una sola tarjeta
+  activa. La participación del cliente es \textbf{total}: un cliente no existe si no
+  se le ha emitido su tarjeta, pues para obtenerla se debe registrar al cliente con
+  sus datos. La participación de la tarjeta también es \textbf{total}, pues toda
+  tarjeta emitida debe estar vinculada a los datos de un cliente.
+
+\item EMITIR — Cajero $\leftrightarrow$ Tarjeta — 1:N
+
+  Cajero: parcial (0,N)
+
+  Tarjeta: total (1,1)
+
+  Un solo cajero puede emitir muchas tarjetas. La participación del cajero es
+  \textbf{parcial}, pues un cajero puede tener cero tarjetas emitidas. La
+  participación de la tarjeta es \textbf{total}, pues toda tarjeta requiere el
+  registro del cajero que la dio de alta.
+
+\item EFECTUAR — Sucursal $\leftrightarrow$ Recarga — 1:N
+
+  Sucursal: parcial (0,N)
+
+  Recarga: total (1,1)
+
+  En una sucursal se pueden realizar muchas recargas. La participación de la recarga
+  es \textbf{total}, pues una recarga no puede realizarse sin una sucursal. La
+  participación de la sucursal es \textbf{parcial}, pues una sucursal puede existir
+  sin un registro de recarga.
+
+\item RECIBIR — Tarjeta $\leftrightarrow$ Recarga — 1:N
+
+  Tarjeta: parcial (0,N)
+
+  Recarga: total (1,1)
+
+  Una tarjeta puede recibir varias recargas. La participación de la recarga es
+  \textbf{total}, pues se necesita una tarjeta para poder realizar la recarga. La
+  participación de la tarjeta es \textbf{parcial}, pues podemos tener una tarjeta sin
+  haber realizado ninguna recarga.
+
+\item PROCESAR — Cajero $\leftrightarrow$ Recarga — 1:N
+
+  Cajero: parcial (0,N)
+
+  Recarga: total (1,1)
+
+  Un cajero puede procesar varias recargas. La participación de la recarga es
+  \textbf{total}, pues para procesar una recarga se necesita un cajero que la
+  realice. La participación del cajero es \textbf{parcial}, pues puede existir un
+  cajero sin haber procesado una recarga.
+
+\item OCURRIR — Máquina $\leftrightarrow$ Partida — 1:N
+
+  Máquina: parcial (0,N)
+
+  Partida: total (1,1)
+
+  En una máquina ocurren muchas partidas. La participación de la partida es
+  \textbf{total}, pues para que ocurra una partida se necesita una máquina. La
+  participación de la máquina es \textbf{parcial}, pues una máquina puede existir sin
+  haber sido jugada aún.
+
+\item REGISTRAR — Tarjeta $\leftrightarrow$ Partida — 1:N
+
+  Tarjeta: parcial (0,N)
+
+  Partida: total (1,1)
+
+  Una tarjeta puede ser utilizada para muchas partidas. La participación de la
+  partida es \textbf{total}, pues para registrar una partida es necesario registrar
+  con qué tarjeta se pagó. La participación de la tarjeta es \textbf{parcial}, pues
+  puede existir una tarjeta sin registrar ninguna partida aún.
+
+\item SOLICITAR — Cliente $\leftrightarrow$ Canje — 1:N
+
+  Cliente: parcial (0,N)
+
+  Canje: total (1,1)
+
+  Un cliente puede solicitar varios canjes. La participación del canje es
+  \textbf{total}, pues se necesita un cliente que solicite cualquier canje. La
+  participación del cliente es \textbf{parcial}, pues un cliente puede no haber
+  solicitado canjes.
+
+\item INCLUIR — Premio $\leftrightarrow$ Canje — 1:N
+
+  Premio: parcial (0,N)
+
+  Canje: total (1,1)
+
+  Un tipo de premio puede canjearse varias veces. La participación del canje es
+  \textbf{total}, pues en cada canje hay un registro de qué premio se canjeó. La
+  participación del premio es \textbf{parcial}, pues un premio puede aún no ser
+  canjeado.
+
+\item PROCESAR — EncargadoDePremios $\leftrightarrow$ Canje — 1:N
+
+  EncargadoDePremios: parcial (0,N)
+
+  Canje: total (1,1)
+
+  El encargado de premios puede procesar varios canjes. La participación del canje es
+  \textbf{total}, pues en cada canje es necesario registrar al empleado que lo
+  procesó. La participación del empleado de premios es \textbf{parcial}, pues puede
+  existir sin haber procesado un canje.
+
+\item OCURRIR — Sucursal $\leftrightarrow$ Canje — 1:N
+
+  Sucursal: parcial (0,N)
+
+  Canje: total (1,1)
+
+  En una sucursal pueden ocurrir varios canjes. La participación del canje es
+  \textbf{total}, pues en cada canje hay que tener un registro de la sucursal donde
+  ocurrió. La participación de la sucursal es \textbf{parcial}, pues puede existir
+  sin haber ocurrido un canje.
+
+\item REALIZAR — Técnico $\leftrightarrow$ Mantenimiento — 1:N
+
+  Técnico: parcial (0,N)
+
+  Mantenimiento: total (1,1)
+
+  Un técnico puede realizar muchos mantenimientos. La participación del
+  mantenimiento es \textbf{total}, pues en cada mantenimiento debe haber un registro
+  del técnico que lo realizó. La participación del técnico es \textbf{parcial}, pues
+  un técnico puede no haber hecho ningún mantenimiento aún.
+
+\item RECIBIR — Máquina $\leftrightarrow$ Mantenimiento — 1:N
+
+  Máquina: parcial (0,N)
+
+  Mantenimiento: total (1,1)
+
+  Una máquina puede recibir muchos mantenimientos. La participación del
+  mantenimiento es \textbf{total}, pues en cada mantenimiento se debe registrar qué
+  máquina lo recibió. La participación de la máquina es \textbf{parcial}, pues una
+  máquina puede existir sin ningún mantenimiento aún.
+
+\item REGISTRAR — Sucursal $\leftrightarrow$ Inventario — 1:N
+
+  Sucursal: parcial (0,N)
+
+  Inventario: total (1,1)
+
+  Una sucursal puede tener varias filas en la tabla de inventario. La participación
+  del inventario es \textbf{total}, pues es necesario saber la sucursal de donde
+  proviene cada producto. La participación de la sucursal es \textbf{parcial}, pues
+  una sucursal puede no tener productos disponibles.
+
+\item CONTENER — Premio $\leftrightarrow$ Inventario — 1:N
+
+  Premio: parcial (0,N)
+
+  Inventario: total (1,1)
+
+  Un mismo premio puede estar en varias filas del inventario, pues puede estar
+  disponible en distintas sucursales. La participación del inventario es
+  \textbf{total}, pues es necesario saber qué premio está disponible. La
+  participación del premio es \textbf{parcial}, pues pueden existir premios dados de
+  alta pero sin estar disponibles aún en ninguna sucursal.
+
+\end{itemize}
+
 
 \paginaDiagrama{Modelo Entidad-Relación de PuellaGame.}{mer_centro_entretenimiento.pdf}{fig:mer}{}
