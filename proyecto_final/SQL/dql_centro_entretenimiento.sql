@@ -129,6 +129,20 @@ SELECT
     AND fecha < '2026-12-01';
 
 
+-- Consulta 10bis
+-- Total recargado por sucursal y mes en todo el historial.
+SELECT
+    EXTRACT(YEAR FROM r.fecha) AS anio,
+    EXTRACT(MONTH FROM r.fecha) AS mes,
+    s.idSucursal,
+    s.Nombre AS sucursal,
+    SUM(r.MontoAbonar) AS total_recargado
+FROM Recarga r
+INNER JOIN Sucursal s ON s.idSucursal = r.idSucursal
+GROUP BY EXTRACT(YEAR FROM r.fecha), EXTRACT(MONTH FROM r.fecha),
+         s.idSucursal, s.Nombre
+ORDER BY anio ASC, mes ASC, total_recargado DESC;
+
 -- Consulta 11
 -- premios con mayor demanda y al menos 10 unidades canjeadas
 SELECT p.nombre, p.categoria, SUM(c.cantidadpremiosobtenidos) AS unidades
@@ -165,8 +179,34 @@ SELECT j.idjuego, j.nombre, j.tipo FROM juego j
     ) ORDER BY j.nombre ASC;
 
 -- Consulta 14
--- TODO: agregar la consulta 14. Debe devolver al menos 50 filas.
+-- Visitas únicas por cliente, sucursal y mes.
+SELECT
+    v.idCliente,
+    c.Nombre,
+    c.Paterno,
+    v.idSucursal,
+    s.Nombre AS sucursal,
+    EXTRACT(YEAR FROM v.fecha) AS anio,
+    EXTRACT(MONTH FROM v.fecha) AS mes,
+    COUNT(*) AS visitas
+FROM v_visita v
+INNER JOIN Cliente c ON c.idCliente = v.idCliente
+INNER JOIN Sucursal s ON s.idSucursal = v.idSucursal
+GROUP BY v.idCliente, c.Nombre, c.Paterno,
+         v.idSucursal, s.Nombre,
+         EXTRACT(YEAR FROM v.fecha), EXTRACT(MONTH FROM v.fecha)
+ORDER BY anio ASC, mes ASC, visitas DESC, v.idCliente ASC;
 
 -- Consulta 15
--- TODO: agregar la consulta 15. Debe devolver al menos 50 filas.
+-- Historial mensual de clientes VIP y sus puntos disponibles.
+SELECT
+    v.idCliente,
+    c.Nombre,
+    c.Paterno,
+    v.anio_vip,
+    v.mes_vip,
+    fn_puntos_cliente(v.idCliente) AS puntos_disponibles
+FROM v_vip_mensual v
+INNER JOIN Cliente c ON c.idCliente = v.idCliente
+ORDER BY v.anio_vip ASC, v.mes_vip ASC, v.idCliente ASC;
 

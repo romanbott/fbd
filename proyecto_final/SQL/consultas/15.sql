@@ -1,2 +1,12 @@
 -- Consulta 15
--- TODO: agregar la consulta 15. Debe devolver al menos 50 filas.
+-- Historial mensual de clientes VIP y sus puntos disponibles.
+SELECT
+    v.idCliente,
+    c.Nombre,
+    c.Paterno,
+    v.anio_vip,
+    v.mes_vip,
+    fn_puntos_cliente(v.idCliente) AS puntos_disponibles
+FROM v_vip_mensual v
+INNER JOIN Cliente c ON c.idCliente = v.idCliente
+ORDER BY v.anio_vip ASC, v.mes_vip ASC, v.idCliente ASC;
