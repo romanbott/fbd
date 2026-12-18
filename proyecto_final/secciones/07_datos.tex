@@ -1,6 +1,171 @@
+\newpage
 \section{Población de la base de datos}
 
 % TODO: describir la herramienta de generación, el volumen por tabla y las
 % reglas de consistencia. La práctica 7 usó Mockaroo.
 
-\textit{Pendiente de redacción.}
+Para poblar la base de datos se utilizó \textit{Mockaroo} generando $1000$ registros por cada tabla. A continuación se muestra la configuración de \textit{Mockaroo} para la generación de los registros de las tablas.
+
+\begin{enumerate}
+    \item Cliente
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.75\textwidth]{figuras/reporte/Cliente.png}
+        \caption{Configuración en Mockaroo para la tabla Cliente.}
+        \label{fig:cliente}
+    \end{figure}
+  
+    \item Premio
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.75\textwidth]{figuras/reporte/Premio.png}
+        \caption{Configuración en Mockaroo para la tabla Premio.}
+        \label{fig:premio}
+    \end{figure}
+    
+    \item Sucursal
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.75\textwidth]{figuras/reporte/Sucursal.png}
+        \caption{Configuración en Mockaroo para la tabla Sucursal.}
+        \label{fig:sucursal}
+    \end{figure}
+    
+    \item Gerente
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.75\textwidth]{figuras/reporte/Gerente.png}
+        \caption{Configuración en Mockaroo para la tabla Gerente.}
+        \label{fig:gerente}
+    \end{figure}
+    
+    \item EncargadoDePremio
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.75\textwidth]{figuras/reporte/EncargadoDePremio.png}
+        \caption{Configuración en Mockaroo para la tabla EncargadoDePremio.}
+        \label{fig:encargado_premio}
+    \end{figure}
+    
+    \item Cajero 
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.75\textwidth]{figuras/reporte/Cajero.png}
+        \caption{Configuración en Mockaroo para la tabla Cajero.}
+        \label{fig:cajero}
+    \end{figure}
+    
+    \item Tarjeta
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.75\textwidth]{figuras/reporte/Tarjeta.png}
+        \caption{Configuración en Mockaroo para la tabla Tarjeta.}
+        \label{fig:tarjeta}
+    \end{figure}
+    
+    \item Recarga 
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.75\textwidth]{figuras/reporte/Recarga.png}
+        \caption{Configuración en Mockaroo para la tabla Recarga.}
+        \label{fig:recarga}
+    \end{figure}
+    
+    \item Canje
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.75\textwidth]{figuras/reporte/Canje.png}
+        \caption{Configuración en Mockaroo para la tabla Canje.}
+        \label{fig:canje}
+    \end{figure}
+    
+    \item Juego
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.75\textwidth]{figuras/reporte/Juego.png}
+        \caption{Configuración en Mockaroo para la tabla Juego.}
+        \label{fig:juego}
+    \end{figure}
+    
+    \item Tecnico
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.75\textwidth]{figuras/reporte/Tecnico.png}
+        \caption{Configuración en Mockaroo para la tabla Tecnico.}
+        \label{fig:tecnico}
+    \end{figure}
+    
+    \item Maquina
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.75\textwidth]{figuras/reporte/Maquina.png}
+        \caption{Configuración en Mockaroo para la tabla Maquina.}
+        \label{fig:maquina}
+    \end{figure}
+    
+    \item Inventario
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.75\textwidth]{figuras/reporte/Inventario.png}
+        \caption{Configuración en Mockaroo para la tabla Inventario.}
+        \label{fig:inventario}
+    \end{figure}
+    
+    \item Partida
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.75\textwidth]{figuras/reporte/Partida.png}
+        \caption{Configuración en Mockaroo para la tabla Partida.}
+        \label{fig:partida}
+    \end{figure}
+    
+    \item Mantenimiento
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.75\textwidth]{figuras/reporte/Mantenimiento.png}
+        \caption{Configuración en Mockaroo para la tabla Mantenimiento.}
+        \label{Mantenimiento}
+    \end{figure}
+
+    \item Atributos multivaluados (Correos y Telefonos) de Cliente
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.75\textwidth]{figuras/reporte/CorreoCliente.png}
+        \caption{Configuración en Mockaroo para la tabla Correo\_Cliente.}
+        \label{CorreoCliente}
+    \end{figure}
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.75\textwidth]{figuras/reporte/TelefonoCliente.png}
+        \caption{Configuración en Mockaroo para la tabla Telefono\_Cliente.}
+        \label{TelefonoCliente}
+    \end{figure}
+
+    \item Atributos multivaluados (Correo y Telefono) de los empleados siguen una estructura similar, solo cambia el prefijo en la formula del correo en cada empleado.
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.75\textwidth]{figuras/reporte/CajeroCorreo.png}
+        \caption{Configuración en Mockaroo para la tabla CajeroCorreo.}
+        \label{Correo Cajero}
+    \end{figure}
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.75\textwidth]{figuras/reporte/CajeroTelefono.png}
+        \caption{Configuración en Mockaroo para la tabla CajeroTelefono.}
+        \label{Telefono Cajero}
+    \end{figure}
+
+    \item Certificaciones de Tecnico
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.75\textwidth]{figuras/reporte/CertificacionTec.png}
+        \caption{Configuración en Mockaroo para la tabla Certificacion\_Tecnico.}
+        \label{Certificaciones de Tecnico}
+    \end{figure}
+    
+\end{enumerate}
+
+\newpage
