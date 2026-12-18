@@ -1,0 +1,1001 @@
+idSucursal,Colonia,Estado,Nombre,Horario,Telefono,Calle,NumExterior,NumInterior
+1,Doctores,Morelos,PuellaGame Doctores,10:00 - 22:00,5598984432,Crescent Oaks,86,91972
+2,Polanco,Estado de Mexico,PuellaGame Polanco,11:00 - 23:00,5581115768,Vernon,2,9
+3,Condesa,Estado de Mexico,PuellaGame Condesa,11:00 - 23:00,5562708454,Prentice,90,9
+4,Centro,Morelos,PuellaGame Centro,10:00 - 22:00,5510012618,Schlimgen,6,27257
+5,Doctores,Ciudad de Mexico,PuellaGame Doctores,11:00 - 23:00,5565569095,Quincy,9339,95
+6,Polanco,Queretaro,PuellaGame Polanco,9:00 - 21:00,5594759247,Lake View,92956,86147
+7,Centro,Ciudad de Mexico,PuellaGame Centro,11:00 - 23:00,5556585425,Maple Wood,32,476
+8,Roma,Morelos,PuellaGame Roma,9:00 - 21:00,5597984081,Lakeland,4118,48568
+9,Condesa,Morelos,PuellaGame Condesa,10:00 - 22:00,5512460109,Park Meadow,2,7378
+10,Centro,Estado de Mexico,PuellaGame Centro,10:00 - 22:00,5591217087,Utah,27219,24
+11,Polanco,Jalisco,PuellaGame Polanco,9:00 - 21:00,5580616098,New Castle,3,54
+12,Juarez,Ciudad de Mexico,PuellaGame Juarez,11:00 - 23:00,5513871298,Lotheville,905,1
+13,Juarez,Morelos,PuellaGame Juarez,11:00 - 23:00,5589444692,Dahle,337,18
+14,Centro,Jalisco,PuellaGame Centro,11:00 - 23:00,5561733995,Hudson,811,02
+15,Polanco,Jalisco,PuellaGame Polanco,10:00 - 22:00,5571360929,Basil,8,87
+16,Narvarte,Jalisco,PuellaGame Narvarte,9:00 - 21:00,5559799958,Kim,7,98055
+17,Centro,Jalisco,PuellaGame Centro,10:00 - 22:00,5543036305,Stephen,4982,87010
+18,Narvarte,Morelos,PuellaGame Narvarte,11:00 - 23:00,5520731441,Mendota,01333,380
+19,Del Valle,Monterrey,PuellaGame Del Valle,11:00 - 23:00,5573147385,Kropf,90,01
+20,Narvarte,Ciudad de Mexico,PuellaGame Narvarte,10:00 - 22:00,5586853245,Amoth,1671,3912
+21,Doctores,Morelos,PuellaGame Doctores,9:00 - 21:00,5515873626,Goodland,406,0
+22,Doctores,Jalisco,PuellaGame Doctores,10:00 - 22:00,5537724800,Memorial,0,23
+23,Narvarte,Jalisco,PuellaGame Narvarte,9:00 - 21:00,5514910532,Sheridan,589,9
+24,Centro,Monterrey,PuellaGame Centro,11:00 - 23:00,5547600532,International,67667,05
+25,Roma,Monterrey,PuellaGame Roma,11:00 - 23:00,5575424243,Dottie,26,8
+26,Centro,Estado de Mexico,PuellaGame Centro,9:00 - 21:00,5541412953,Crownhardt,245,16
+27,Juarez,Jalisco,PuellaGame Juarez,11:00 - 23:00,5527979181,Hermina,4280,054
+28,Del Valle,Monterrey,PuellaGame Del Valle,11:00 - 23:00,5594994987,Florence,56719,51
+29,Condesa,Campeche,PuellaGame Condesa,11:00 - 23:00,5595123354,Blue Bill Park,78180,6274
+30,Centro,Jalisco,PuellaGame Centro,10:00 - 22:00,5538393377,Debra,66645,36
+31,Doctores,Monterrey,PuellaGame Doctores,9:00 - 21:00,5557494325,Schmedeman,88323,458
+32,Polanco,Ciudad de Mexico,PuellaGame Polanco,9:00 - 21:00,5545972961,Delaware,4548,75307
+33,Doctores,Morelos,PuellaGame Doctores,9:00 - 21:00,5569668911,Amoth,05,7005
+34,Doctores,Monterrey,PuellaGame Doctores,10:00 - 22:00,5587792150,Judy,17983,9525
+35,Roma,Estado de Mexico,PuellaGame Roma,11:00 - 23:00,5579012896,Warrior,11472,7925
+36,Del Valle,Estado de Mexico,PuellaGame Del Valle,10:00 - 22:00,5527487977,Jana,6,4
+37,Coyoacan,Morelos,PuellaGame Coyoacan,10:00 - 22:00,5548337889,Linden,3883,2
+38,Doctores,Morelos,PuellaGame Doctores,11:00 - 23:00,5550890424,Carey,51043,103
+39,Centro,Morelos,PuellaGame Centro,11:00 - 23:00,5558637183,Ronald Regan,5,37
+40,Polanco,Jalisco,PuellaGame Polanco,10:00 - 22:00,5550813569,Hintze,97,921
+41,Condesa,Morelos,PuellaGame Condesa,11:00 - 23:00,5522253272,Portage,76693,25998
+42,Roma,Morelos,PuellaGame Roma,9:00 - 21:00,5533853631,Sutteridge,85,9
+43,Coyoacan,Morelos,PuellaGame Coyoacan,9:00 - 21:00,5552511085,Everett,86769,4534
+44,Del Valle,Queretaro,PuellaGame Del Valle,9:00 - 21:00,5556421998,Warner,20,016
+45,Condesa,Campeche,PuellaGame Condesa,9:00 - 21:00,5565494733,Steensland,4,81287
+46,Roma,Monterrey,PuellaGame Roma,10:00 - 22:00,5599680751,Chinook,41302,0
+47,Coyoacan,Queretaro,PuellaGame Coyoacan,10:00 - 22:00,5561300694,Stuart,0,024
+48,Coyoacan,Jalisco,PuellaGame Coyoacan,10:00 - 22:00,5537803726,Fieldstone,337,31
+49,Coyoacan,Morelos,PuellaGame Coyoacan,9:00 - 21:00,5587427060,Golf Course,6796,21636
+50,Centro,Queretaro,PuellaGame Centro,9:00 - 21:00,5553332345,Cottonwood,80893,5
+51,Doctores,Queretaro,PuellaGame Doctores,9:00 - 21:00,5541855378,Union,0,8715
+52,Del Valle,Campeche,PuellaGame Del Valle,9:00 - 21:00,5588335737,Sheridan,70885,494
+53,Condesa,Campeche,PuellaGame Condesa,11:00 - 23:00,5594237183,Morning,86799,82169
+54,Centro,Estado de Mexico,PuellaGame Centro,11:00 - 23:00,5558421758,Jenifer,7,65
+55,Narvarte,Queretaro,PuellaGame Narvarte,11:00 - 23:00,5588777713,Ridgeview,7650,0
+56,Polanco,Monterrey,PuellaGame Polanco,10:00 - 22:00,5515616178,Hooker,415,1
+57,Condesa,Monterrey,PuellaGame Condesa,9:00 - 21:00,5547154607,Mayer,7897,661
+58,Roma,Campeche,PuellaGame Roma,9:00 - 21:00,5599873025,Atwood,89,4594
+59,Centro,Monterrey,PuellaGame Centro,10:00 - 22:00,5535990220,Sherman,7,83969
+60,Doctores,Monterrey,PuellaGame Doctores,11:00 - 23:00,5553530471,Division,5612,642
+61,Condesa,Ciudad de Mexico,PuellaGame Condesa,9:00 - 21:00,5553085739,Merry,522,7
+62,Narvarte,Jalisco,PuellaGame Narvarte,10:00 - 22:00,5553423270,Golf,10,64830
+63,Centro,Monterrey,PuellaGame Centro,9:00 - 21:00,5521335897,Elmside,21988,8533
+64,Doctores,Morelos,PuellaGame Doctores,10:00 - 22:00,5528492200,Texas,18399,375
+65,Del Valle,Campeche,PuellaGame Del Valle,10:00 - 22:00,5533463026,Clemons,967,2732
+66,Del Valle,Morelos,PuellaGame Del Valle,9:00 - 21:00,5511367782,Jackson,696,23
+67,Doctores,Morelos,PuellaGame Doctores,11:00 - 23:00,5521407546,Sloan,2236,29
+68,Coyoacan,Jalisco,PuellaGame Coyoacan,9:00 - 21:00,5582722811,Elka,815,3
+69,Narvarte,Morelos,PuellaGame Narvarte,9:00 - 21:00,5598286589,Green Ridge,13296,8
+70,Doctores,Jalisco,PuellaGame Doctores,11:00 - 23:00,5511931623,Lakewood Gardens,11,7670
+71,Coyoacan,Monterrey,PuellaGame Coyoacan,9:00 - 21:00,5546399511,Lakewood Gardens,67,81
+72,Del Valle,Jalisco,PuellaGame Del Valle,10:00 - 22:00,5515241365,Debra,5,82162
+73,Roma,Campeche,PuellaGame Roma,9:00 - 21:00,5530926970,Forest Run,6725,56300
+74,Narvarte,Estado de Mexico,PuellaGame Narvarte,9:00 - 21:00,5596761220,Morningstar,9284,17417
+75,Polanco,Queretaro,PuellaGame Polanco,11:00 - 23:00,5528049916,Birchwood,4,87310
+76,Roma,Jalisco,PuellaGame Roma,9:00 - 21:00,5529873459,Quincy,67,9880
+77,Del Valle,Morelos,PuellaGame Del Valle,10:00 - 22:00,5545077061,Reindahl,379,01
+78,Juarez,Estado de Mexico,PuellaGame Juarez,10:00 - 22:00,5510354826,Hermina,2,34
+79,Roma,Morelos,PuellaGame Roma,9:00 - 21:00,5563203956,Manitowish,57,811
+80,Centro,Monterrey,PuellaGame Centro,11:00 - 23:00,5599272499,Randy,93684,113
+81,Doctores,Jalisco,PuellaGame Doctores,11:00 - 23:00,5550124109,Nancy,69258,45
+82,Roma,Ciudad de Mexico,PuellaGame Roma,9:00 - 21:00,5554784790,East,267,962
+83,Polanco,Ciudad de Mexico,PuellaGame Polanco,9:00 - 21:00,5562669695,Thierer,44951,0
+84,Doctores,Queretaro,PuellaGame Doctores,11:00 - 23:00,5516523262,Emmet,221,507
+85,Doctores,Estado de Mexico,PuellaGame Doctores,9:00 - 21:00,5525975780,Anthes,70,02543
+86,Roma,Queretaro,PuellaGame Roma,10:00 - 22:00,5567857095,Dwight,400,8957
+87,Polanco,Ciudad de Mexico,PuellaGame Polanco,9:00 - 21:00,5519942794,Vahlen,2,08
+88,Centro,Monterrey,PuellaGame Centro,9:00 - 21:00,5530300834,Utah,6,595
+89,Doctores,Jalisco,PuellaGame Doctores,11:00 - 23:00,5570116079,Holy Cross,7,4
+90,Coyoacan,Morelos,PuellaGame Coyoacan,9:00 - 21:00,5552550012,Burning Wood,009,730
+91,Roma,Queretaro,PuellaGame Roma,10:00 - 22:00,5589800564,Huxley,350,473
+92,Centro,Jalisco,PuellaGame Centro,11:00 - 23:00,5572054640,Thackeray,34,68046
+93,Coyoacan,Queretaro,PuellaGame Coyoacan,11:00 - 23:00,5580088554,Manley,82,74171
+94,Condesa,Estado de Mexico,PuellaGame Condesa,11:00 - 23:00,5578816486,Village Green,338,2853
+95,Coyoacan,Campeche,PuellaGame Coyoacan,10:00 - 22:00,5536921821,4th,836,261
+96,Centro,Campeche,PuellaGame Centro,9:00 - 21:00,5519131183,Sunbrook,961,171
+97,Doctores,Estado de Mexico,PuellaGame Doctores,9:00 - 21:00,5591604969,Monterey,9,5167
+98,Centro,Monterrey,PuellaGame Centro,9:00 - 21:00,5515085782,Vera,67,1937
+99,Narvarte,Ciudad de Mexico,PuellaGame Narvarte,11:00 - 23:00,5523743770,Bartelt,1,2
+100,Roma,Monterrey,PuellaGame Roma,11:00 - 23:00,5564468014,Brown,97,281
+101,Centro,Estado de Mexico,PuellaGame Centro,9:00 - 21:00,5590863951,Dahle,23622,18
+102,Juarez,Estado de Mexico,PuellaGame Juarez,10:00 - 22:00,5514601676,Myrtle,3732,8911
+103,Roma,Estado de Mexico,PuellaGame Roma,9:00 - 21:00,5581031167,Debra,272,0
+104,Doctores,Campeche,PuellaGame Doctores,9:00 - 21:00,5593949160,Buell,1674,70146
+105,Coyoacan,Ciudad de Mexico,PuellaGame Coyoacan,11:00 - 23:00,5567493208,Acker,776,1
+106,Doctores,Estado de Mexico,PuellaGame Doctores,10:00 - 22:00,5549843843,Fulton,80565,5
+107,Del Valle,Jalisco,PuellaGame Del Valle,9:00 - 21:00,5535975775,Bartillon,678,4822
+108,Centro,Queretaro,PuellaGame Centro,10:00 - 22:00,5594718796,New Castle,6,35
+109,Narvarte,Estado de Mexico,PuellaGame Narvarte,10:00 - 22:00,5530667955,Clarendon,84,3
+110,Condesa,Jalisco,PuellaGame Condesa,10:00 - 22:00,5514571572,Valley Edge,09573,0146
+111,Narvarte,Morelos,PuellaGame Narvarte,10:00 - 22:00,5595700333,Village Green,115,235
+112,Coyoacan,Morelos,PuellaGame Coyoacan,9:00 - 21:00,5536788109,Brickson Park,4,33941
+113,Narvarte,Estado de Mexico,PuellaGame Narvarte,9:00 - 21:00,5592458667,Everett,70169,1
+114,Coyoacan,Jalisco,PuellaGame Coyoacan,11:00 - 23:00,5524054892,Logan,5,92
+115,Narvarte,Campeche,PuellaGame Narvarte,9:00 - 21:00,5590595646,Lunder,3,436
+116,Doctores,Monterrey,PuellaGame Doctores,10:00 - 22:00,5527650167,Ridgeway,15042,8
+117,Roma,Estado de Mexico,PuellaGame Roma,11:00 - 23:00,5595998495,Dawn,425,7132
+118,Doctores,Ciudad de Mexico,PuellaGame Doctores,9:00 - 21:00,5515242465,Almo,2395,425
+119,Del Valle,Campeche,PuellaGame Del Valle,11:00 - 23:00,5573637516,Nelson,5324,08961
+120,Del Valle,Ciudad de Mexico,PuellaGame Del Valle,11:00 - 23:00,5522328695,Sachtjen,57060,4084
+121,Roma,Ciudad de Mexico,PuellaGame Roma,9:00 - 21:00,5599061353,Straubel,0140,8352
+122,Narvarte,Morelos,PuellaGame Narvarte,10:00 - 22:00,5535829026,Lawn,12,237
+123,Juarez,Campeche,PuellaGame Juarez,11:00 - 23:00,5571421846,Victoria,3,637
+124,Juarez,Estado de Mexico,PuellaGame Juarez,11:00 - 23:00,5597466721,Towne,31794,3
+125,Roma,Campeche,PuellaGame Roma,10:00 - 22:00,5513791541,Upham,311,8205
+126,Centro,Jalisco,PuellaGame Centro,11:00 - 23:00,5577898364,Rigney,19,5
+127,Juarez,Morelos,PuellaGame Juarez,10:00 - 22:00,5545390910,Acker,4,2980
+128,Doctores,Campeche,PuellaGame Doctores,10:00 - 22:00,5581118611,Leroy,32,6
+129,Centro,Campeche,PuellaGame Centro,11:00 - 23:00,5543572824,Anzinger,5,7388
+130,Doctores,Estado de Mexico,PuellaGame Doctores,10:00 - 22:00,5581422274,Brickson Park,79181,74332
+131,Del Valle,Estado de Mexico,PuellaGame Del Valle,11:00 - 23:00,5549230741,Clarendon,4,32
+132,Doctores,Estado de Mexico,PuellaGame Doctores,9:00 - 21:00,5525781282,Transport,95,47935
+133,Coyoacan,Ciudad de Mexico,PuellaGame Coyoacan,9:00 - 21:00,5574038223,Dexter,8,13428
+134,Narvarte,Campeche,PuellaGame Narvarte,11:00 - 23:00,5529905782,Mcguire,5605,426
+135,Condesa,Campeche,PuellaGame Condesa,9:00 - 21:00,5517742310,Mockingbird,2,45
+136,Polanco,Campeche,PuellaGame Polanco,9:00 - 21:00,5590835186,Rieder,7226,14818
+137,Doctores,Queretaro,PuellaGame Doctores,11:00 - 23:00,5560462663,Welch,6920,7
+138,Del Valle,Morelos,PuellaGame Del Valle,9:00 - 21:00,5578167740,Morning,917,26656
+139,Roma,Campeche,PuellaGame Roma,9:00 - 21:00,5594812593,Gateway,72508,5
+140,Coyoacan,Ciudad de Mexico,PuellaGame Coyoacan,9:00 - 21:00,5593608148,Mosinee,70569,74
+141,Narvarte,Jalisco,PuellaGame Narvarte,10:00 - 22:00,5521161250,Ridgeway,77,956
+142,Centro,Morelos,PuellaGame Centro,9:00 - 21:00,5583478473,Helena,64,611
+143,Polanco,Monterrey,PuellaGame Polanco,9:00 - 21:00,5558472282,Claremont,70,10
+144,Roma,Campeche,PuellaGame Roma,11:00 - 23:00,5522617109,Hoard,422,686
+145,Centro,Queretaro,PuellaGame Centro,11:00 - 23:00,5547607401,Kings,0,001
+146,Centro,Estado de Mexico,PuellaGame Centro,10:00 - 22:00,5598480879,Haas,324,16
+147,Narvarte,Campeche,PuellaGame Narvarte,11:00 - 23:00,5514134437,Rusk,43246,2739
+148,Doctores,Estado de Mexico,PuellaGame Doctores,9:00 - 21:00,5552206532,Claremont,9083,970
+149,Coyoacan,Ciudad de Mexico,PuellaGame Coyoacan,11:00 - 23:00,5548110431,Rieder,169,100
+150,Roma,Campeche,PuellaGame Roma,10:00 - 22:00,5593705696,3rd,0643,18
+151,Juarez,Monterrey,PuellaGame Juarez,11:00 - 23:00,5572714493,Dapin,9,2910
+152,Juarez,Jalisco,PuellaGame Juarez,11:00 - 23:00,5523262856,Loomis,3201,5418
+153,Narvarte,Ciudad de Mexico,PuellaGame Narvarte,11:00 - 23:00,5575883201,Golf Course,00,6
+154,Del Valle,Estado de Mexico,PuellaGame Del Valle,11:00 - 23:00,5585127664,Scoville,0551,06895
+155,Juarez,Jalisco,PuellaGame Juarez,11:00 - 23:00,5526730905,Green Ridge,2558,96
+156,Narvarte,Morelos,PuellaGame Narvarte,9:00 - 21:00,5528047405,Vernon,202,270
+157,Polanco,Monterrey,PuellaGame Polanco,11:00 - 23:00,5559041719,Hallows,3460,2017
+158,Juarez,Queretaro,PuellaGame Juarez,11:00 - 23:00,5563657116,Mccormick,61301,485
+159,Polanco,Campeche,PuellaGame Polanco,9:00 - 21:00,5530505817,Quincy,951,54
+160,Roma,Ciudad de Mexico,PuellaGame Roma,9:00 - 21:00,5577946865,Kenwood,51,8
+161,Juarez,Monterrey,PuellaGame Juarez,10:00 - 22:00,5535907405,Ronald Regan,2547,478
+162,Doctores,Monterrey,PuellaGame Doctores,11:00 - 23:00,5569860571,Mifflin,3,6
+163,Coyoacan,Ciudad de Mexico,PuellaGame Coyoacan,9:00 - 21:00,5537021381,Sullivan,1657,9020
+164,Condesa,Monterrey,PuellaGame Condesa,9:00 - 21:00,5518162039,Golf,98,8
+165,Centro,Ciudad de Mexico,PuellaGame Centro,9:00 - 21:00,5547211823,Orin,09424,93
+166,Condesa,Morelos,PuellaGame Condesa,9:00 - 21:00,5573549383,Atwood,90456,8122
+167,Centro,Monterrey,PuellaGame Centro,9:00 - 21:00,5579854880,Maple,94227,6260
+168,Narvarte,Monterrey,PuellaGame Narvarte,11:00 - 23:00,5560526631,Michigan,86,22
+169,Del Valle,Jalisco,PuellaGame Del Valle,9:00 - 21:00,5542198711,West,8808,1779
+170,Narvarte,Estado de Mexico,PuellaGame Narvarte,11:00 - 23:00,5553237550,Becker,894,12768
+171,Del Valle,Morelos,PuellaGame Del Valle,9:00 - 21:00,5557553748,Texas,7,695
+172,Coyoacan,Queretaro,PuellaGame Coyoacan,9:00 - 21:00,5531931619,Pearson,55679,35948
+173,Condesa,Jalisco,PuellaGame Condesa,10:00 - 22:00,5574775088,Sachs,50659,08998
+174,Roma,Monterrey,PuellaGame Roma,10:00 - 22:00,5517005708,Crescent Oaks,11810,44082
+175,Coyoacan,Jalisco,PuellaGame Coyoacan,10:00 - 22:00,5553819454,Lindbergh,80,8403
+176,Del Valle,Campeche,PuellaGame Del Valle,11:00 - 23:00,5571875011,Burrows,564,1071
+177,Centro,Monterrey,PuellaGame Centro,9:00 - 21:00,5518530382,Southridge,49,51217
+178,Doctores,Ciudad de Mexico,PuellaGame Doctores,11:00 - 23:00,5542405111,Chive,23,8499
+179,Condesa,Campeche,PuellaGame Condesa,11:00 - 23:00,5574964278,Gerald,86572,5
+180,Polanco,Queretaro,PuellaGame Polanco,9:00 - 21:00,5562436111,Pearson,48,2759
+181,Condesa,Campeche,PuellaGame Condesa,11:00 - 23:00,5511697869,Forest Dale,26889,20882
+182,Doctores,Jalisco,PuellaGame Doctores,9:00 - 21:00,5524845100,Bluejay,16,9
+183,Polanco,Queretaro,PuellaGame Polanco,9:00 - 21:00,5569279404,Dunning,2022,702
+184,Juarez,Morelos,PuellaGame Juarez,9:00 - 21:00,5559952772,Hallows,982,6275
+185,Centro,Ciudad de Mexico,PuellaGame Centro,10:00 - 22:00,5512583128,Boyd,54259,32079
+186,Condesa,Monterrey,PuellaGame Condesa,10:00 - 22:00,5565090934,Cordelia,73,9
+187,Condesa,Jalisco,PuellaGame Condesa,11:00 - 23:00,5567305884,Cody,75428,2242
+188,Condesa,Estado de Mexico,PuellaGame Condesa,11:00 - 23:00,5563700903,Carberry,90336,7
+189,Centro,Ciudad de Mexico,PuellaGame Centro,10:00 - 22:00,5583822414,Victoria,423,1
+190,Condesa,Campeche,PuellaGame Condesa,9:00 - 21:00,5577816341,Service,14613,5536
+191,Roma,Ciudad de Mexico,PuellaGame Roma,9:00 - 21:00,5584073580,Mandrake,19,42445
+192,Coyoacan,Ciudad de Mexico,PuellaGame Coyoacan,10:00 - 22:00,5575542732,La Follette,191,9004
+193,Condesa,Campeche,PuellaGame Condesa,10:00 - 22:00,5576539686,Swallow,540,10398
+194,Condesa,Queretaro,PuellaGame Condesa,10:00 - 22:00,5579222733,Derek,53,0
+195,Polanco,Queretaro,PuellaGame Polanco,9:00 - 21:00,5572802605,Novick,974,140
+196,Centro,Campeche,PuellaGame Centro,10:00 - 22:00,5517373918,Schmedeman,5514,61
+197,Roma,Monterrey,PuellaGame Roma,10:00 - 22:00,5543154137,Lien,8,54577
+198,Centro,Queretaro,PuellaGame Centro,10:00 - 22:00,5513097689,Lyons,46,2
+199,Doctores,Queretaro,PuellaGame Doctores,9:00 - 21:00,5511995122,Elmside,61,56
+200,Centro,Campeche,PuellaGame Centro,11:00 - 23:00,5541737026,Arrowood,5,6854
+201,Condesa,Queretaro,PuellaGame Condesa,11:00 - 23:00,5592889571,Shopko,84336,419
+202,Polanco,Monterrey,PuellaGame Polanco,10:00 - 22:00,5557101917,Springs,941,4
+203,Doctores,Monterrey,PuellaGame Doctores,9:00 - 21:00,5595849348,Waywood,3645,276
+204,Del Valle,Estado de Mexico,PuellaGame Del Valle,11:00 - 23:00,5521830682,Di Loreto,5,8759
+205,Narvarte,Monterrey,PuellaGame Narvarte,9:00 - 21:00,5533944397,Marcy,0742,2
+206,Polanco,Queretaro,PuellaGame Polanco,9:00 - 21:00,5545579000,Declaration,89080,74382
+207,Doctores,Queretaro,PuellaGame Doctores,11:00 - 23:00,5544785367,Morningstar,30703,6
+208,Condesa,Queretaro,PuellaGame Condesa,11:00 - 23:00,5534561598,Comanche,760,874
+209,Juarez,Queretaro,PuellaGame Juarez,9:00 - 21:00,5512801205,Lien,0697,19698
+210,Condesa,Estado de Mexico,PuellaGame Condesa,9:00 - 21:00,5595139883,Hollow Ridge,684,71
+211,Centro,Queretaro,PuellaGame Centro,10:00 - 22:00,5528042999,Fairview,320,61310
+212,Juarez,Campeche,PuellaGame Juarez,11:00 - 23:00,5547631061,Lunder,9,0
+213,Juarez,Queretaro,PuellaGame Juarez,9:00 - 21:00,5520358034,Stuart,327,35596
+214,Polanco,Campeche,PuellaGame Polanco,11:00 - 23:00,5566534325,Dexter,23595,6
+215,Polanco,Jalisco,PuellaGame Polanco,9:00 - 21:00,5554981762,Sullivan,947,8
+216,Coyoacan,Campeche,PuellaGame Coyoacan,10:00 - 22:00,5537449785,Butterfield,26492,987
+217,Centro,Monterrey,PuellaGame Centro,10:00 - 22:00,5592360274,Merry,3,3232
+218,Narvarte,Monterrey,PuellaGame Narvarte,9:00 - 21:00,5585952809,Lakewood,79,70767
+219,Coyoacan,Campeche,PuellaGame Coyoacan,10:00 - 22:00,5558168946,Sachtjen,037,7
+220,Condesa,Estado de Mexico,PuellaGame Condesa,10:00 - 22:00,5554571046,Morning,8,49913
+221,Roma,Morelos,PuellaGame Roma,11:00 - 23:00,5526638965,Drewry,9802,69814
+222,Juarez,Morelos,PuellaGame Juarez,10:00 - 22:00,5520734980,Spohn,914,81051
+223,Doctores,Campeche,PuellaGame Doctores,9:00 - 21:00,5512475905,Leroy,5,04586
+224,Narvarte,Ciudad de Mexico,PuellaGame Narvarte,10:00 - 22:00,5541646064,West,44740,90053
+225,Polanco,Morelos,PuellaGame Polanco,9:00 - 21:00,5521434485,Lake View,46,6389
+226,Juarez,Estado de Mexico,PuellaGame Juarez,9:00 - 21:00,5528757034,Fordem,893,28881
+227,Juarez,Morelos,PuellaGame Juarez,11:00 - 23:00,5554645164,Laurel,64565,119
+228,Roma,Ciudad de Mexico,PuellaGame Roma,11:00 - 23:00,5587740390,Hooker,6110,012
+229,Doctores,Campeche,PuellaGame Doctores,11:00 - 23:00,5516609580,Lerdahl,56,51
+230,Roma,Estado de Mexico,PuellaGame Roma,11:00 - 23:00,5551346703,Miller,985,1696
+231,Coyoacan,Queretaro,PuellaGame Coyoacan,9:00 - 21:00,5594283521,Mayer,76204,8634
+232,Juarez,Jalisco,PuellaGame Juarez,9:00 - 21:00,5559487811,Maywood,01625,76202
+233,Del Valle,Morelos,PuellaGame Del Valle,11:00 - 23:00,5514635888,Erie,6,06
+234,Roma,Queretaro,PuellaGame Roma,11:00 - 23:00,5563881028,Pierstorff,70346,7637
+235,Juarez,Ciudad de Mexico,PuellaGame Juarez,9:00 - 21:00,5559131376,Beilfuss,0,34
+236,Centro,Estado de Mexico,PuellaGame Centro,9:00 - 21:00,5552060838,Shasta,08935,234
+237,Narvarte,Morelos,PuellaGame Narvarte,11:00 - 23:00,5544109973,Cascade,1,7868
+238,Condesa,Morelos,PuellaGame Condesa,10:00 - 22:00,5575385176,Rowland,00355,9
+239,Centro,Queretaro,PuellaGame Centro,11:00 - 23:00,5519085179,Mallard,8,704
+240,Coyoacan,Ciudad de Mexico,PuellaGame Coyoacan,9:00 - 21:00,5529786599,Roxbury,8,09
+241,Narvarte,Monterrey,PuellaGame Narvarte,11:00 - 23:00,5597916248,Dayton,13421,69835
+242,Doctores,Jalisco,PuellaGame Doctores,11:00 - 23:00,5582710766,Pleasure,24203,1
+243,Coyoacan,Estado de Mexico,PuellaGame Coyoacan,9:00 - 21:00,5576815797,Fallview,6562,6
+244,Centro,Morelos,PuellaGame Centro,11:00 - 23:00,5519192123,Jenifer,9486,491
+245,Narvarte,Monterrey,PuellaGame Narvarte,9:00 - 21:00,5523184167,Mockingbird,26365,1
+246,Juarez,Campeche,PuellaGame Juarez,11:00 - 23:00,5588024811,Westport,9,5
+247,Narvarte,Monterrey,PuellaGame Narvarte,10:00 - 22:00,5594386065,Clove,43752,90579
+248,Condesa,Campeche,PuellaGame Condesa,10:00 - 22:00,5535230483,Annamark,828,54
+249,Del Valle,Jalisco,PuellaGame Del Valle,11:00 - 23:00,5513885976,North,623,93
+250,Del Valle,Jalisco,PuellaGame Del Valle,9:00 - 21:00,5513268297,High Crossing,984,32120
+251,Condesa,Queretaro,PuellaGame Condesa,10:00 - 22:00,5589773305,Rowland,079,78398
+252,Juarez,Ciudad de Mexico,PuellaGame Juarez,11:00 - 23:00,5599308043,Sutteridge,046,206
+253,Juarez,Queretaro,PuellaGame Juarez,11:00 - 23:00,5529334753,Hudson,8434,16
+254,Del Valle,Jalisco,PuellaGame Del Valle,9:00 - 21:00,5526299287,Del Mar,3740,070
+255,Narvarte,Morelos,PuellaGame Narvarte,11:00 - 23:00,5562566616,Hansons,3,71
+256,Polanco,Ciudad de Mexico,PuellaGame Polanco,11:00 - 23:00,5557812008,Westerfield,1647,112
+257,Centro,Estado de Mexico,PuellaGame Centro,9:00 - 21:00,5599623877,Northwestern,7982,3
+258,Narvarte,Estado de Mexico,PuellaGame Narvarte,11:00 - 23:00,5558010888,Talisman,44,522
+259,Polanco,Jalisco,PuellaGame Polanco,11:00 - 23:00,5565819488,Eagle Crest,6886,3
+260,Condesa,Monterrey,PuellaGame Condesa,11:00 - 23:00,5567956617,Lindbergh,06,98926
+261,Polanco,Monterrey,PuellaGame Polanco,11:00 - 23:00,5570478837,Summerview,9229,0290
+262,Doctores,Estado de Mexico,PuellaGame Doctores,10:00 - 22:00,5526295676,Bunting,1682,03
+263,Juarez,Estado de Mexico,PuellaGame Juarez,9:00 - 21:00,5546276458,Buhler,9034,01415
+264,Centro,Monterrey,PuellaGame Centro,11:00 - 23:00,5516355351,Loomis,6,1103
+265,Juarez,Morelos,PuellaGame Juarez,9:00 - 21:00,5538794318,Canary,6,72
+266,Juarez,Queretaro,PuellaGame Juarez,10:00 - 22:00,5525167251,Delladonna,655,779
+267,Coyoacan,Jalisco,PuellaGame Coyoacan,9:00 - 21:00,5587543832,Ronald Regan,828,1
+268,Roma,Ciudad de Mexico,PuellaGame Roma,10:00 - 22:00,5563183671,Dunning,8,30
+269,Coyoacan,Jalisco,PuellaGame Coyoacan,10:00 - 22:00,5532576138,Artisan,227,3611
+270,Polanco,Campeche,PuellaGame Polanco,11:00 - 23:00,5598796225,Heath,3,90
+271,Coyoacan,Monterrey,PuellaGame Coyoacan,9:00 - 21:00,5536853174,Everett,72,46
+272,Doctores,Campeche,PuellaGame Doctores,9:00 - 21:00,5589798933,Northport,94,057
+273,Del Valle,Jalisco,PuellaGame Del Valle,9:00 - 21:00,5579185655,Scoville,6421,3058
+274,Doctores,Ciudad de Mexico,PuellaGame Doctores,11:00 - 23:00,5510365491,Hazelcrest,5,181
+275,Juarez,Monterrey,PuellaGame Juarez,11:00 - 23:00,5524115418,Morrow,3,7
+276,Del Valle,Morelos,PuellaGame Del Valle,10:00 - 22:00,5537581055,Golf Course,719,1817
+277,Polanco,Estado de Mexico,PuellaGame Polanco,11:00 - 23:00,5513234485,Hansons,07619,3
+278,Condesa,Jalisco,PuellaGame Condesa,10:00 - 22:00,5533243731,Kim,9,56399
+279,Polanco,Monterrey,PuellaGame Polanco,11:00 - 23:00,5552237888,Monterey,039,8
+280,Del Valle,Campeche,PuellaGame Del Valle,9:00 - 21:00,5597145310,Sunnyside,3899,773
+281,Polanco,Morelos,PuellaGame Polanco,10:00 - 22:00,5596098693,Hazelcrest,5249,434
+282,Juarez,Queretaro,PuellaGame Juarez,9:00 - 21:00,5595703077,7th,5431,837
+283,Juarez,Queretaro,PuellaGame Juarez,10:00 - 22:00,5569179248,Village Green,674,7610
+284,Juarez,Ciudad de Mexico,PuellaGame Juarez,10:00 - 22:00,5525001968,Independence,21583,47058
+285,Juarez,Ciudad de Mexico,PuellaGame Juarez,9:00 - 21:00,5584341845,Quincy,3,676
+286,Polanco,Queretaro,PuellaGame Polanco,9:00 - 21:00,5562531680,3rd,325,8180
+287,Polanco,Morelos,PuellaGame Polanco,11:00 - 23:00,5521727921,Westridge,571,18
+288,Polanco,Morelos,PuellaGame Polanco,10:00 - 22:00,5591572101,Caliangt,1,53295
+289,Centro,Morelos,PuellaGame Centro,9:00 - 21:00,5585021309,Texas,558,89191
+290,Coyoacan,Morelos,PuellaGame Coyoacan,10:00 - 22:00,5528789830,Hallows,10204,724
+291,Condesa,Jalisco,PuellaGame Condesa,9:00 - 21:00,5592483233,Mesta,309,321
+292,Del Valle,Monterrey,PuellaGame Del Valle,9:00 - 21:00,5584439274,Roth,1,1456
+293,Del Valle,Estado de Mexico,PuellaGame Del Valle,10:00 - 22:00,5561899990,Annamark,056,65
+294,Condesa,Estado de Mexico,PuellaGame Condesa,11:00 - 23:00,5523576109,Maywood,23125,88542
+295,Del Valle,Jalisco,PuellaGame Del Valle,10:00 - 22:00,5557797673,Melody,258,0002
+296,Condesa,Ciudad de Mexico,PuellaGame Condesa,9:00 - 21:00,5555087309,Northwestern,1,3
+297,Doctores,Morelos,PuellaGame Doctores,11:00 - 23:00,5547902691,Messerschmidt,0,41
+298,Del Valle,Queretaro,PuellaGame Del Valle,11:00 - 23:00,5523949412,Alpine,3,146
+299,Polanco,Jalisco,PuellaGame Polanco,10:00 - 22:00,5540110928,Continental,7,5815
+300,Centro,Estado de Mexico,PuellaGame Centro,9:00 - 21:00,5571860399,Bunker Hill,05,192
+301,Del Valle,Jalisco,PuellaGame Del Valle,9:00 - 21:00,5586891184,Crest Line,5810,30
+302,Roma,Queretaro,PuellaGame Roma,10:00 - 22:00,5532233298,Sutherland,4522,49719
+303,Condesa,Jalisco,PuellaGame Condesa,10:00 - 22:00,5577250269,3rd,57,44
+304,Doctores,Monterrey,PuellaGame Doctores,9:00 - 21:00,5523885715,Monument,2,6
+305,Del Valle,Ciudad de Mexico,PuellaGame Del Valle,11:00 - 23:00,5582355017,Brentwood,6308,2
+306,Condesa,Jalisco,PuellaGame Condesa,9:00 - 21:00,5546415937,Cody,1,4
+307,Roma,Estado de Mexico,PuellaGame Roma,9:00 - 21:00,5597328550,Macpherson,8,9
+308,Centro,Ciudad de Mexico,PuellaGame Centro,9:00 - 21:00,5550509416,Russell,24834,35027
+309,Condesa,Jalisco,PuellaGame Condesa,9:00 - 21:00,5599320996,Mcguire,6,73
+310,Narvarte,Monterrey,PuellaGame Narvarte,9:00 - 21:00,5554472366,Mandrake,20,728
+311,Coyoacan,Monterrey,PuellaGame Coyoacan,10:00 - 22:00,5540910878,Kropf,1,7
+312,Juarez,Estado de Mexico,PuellaGame Juarez,9:00 - 21:00,5563373439,Susan,4562,79
+313,Polanco,Monterrey,PuellaGame Polanco,9:00 - 21:00,5573734301,Maple,81,4
+314,Del Valle,Ciudad de Mexico,PuellaGame Del Valle,10:00 - 22:00,5530858956,Oneill,8155,6
+315,Roma,Campeche,PuellaGame Roma,11:00 - 23:00,5521311133,Starling,35422,88
+316,Juarez,Jalisco,PuellaGame Juarez,9:00 - 21:00,5557655506,Randy,1628,92916
+317,Centro,Estado de Mexico,PuellaGame Centro,10:00 - 22:00,5587672344,Mallard,00581,79963
+318,Polanco,Estado de Mexico,PuellaGame Polanco,11:00 - 23:00,5529822753,Cody,9507,915
+319,Del Valle,Ciudad de Mexico,PuellaGame Del Valle,9:00 - 21:00,5564949550,Stone Corner,3212,2
+320,Coyoacan,Monterrey,PuellaGame Coyoacan,9:00 - 21:00,5570188234,Lien,6617,979
+321,Del Valle,Monterrey,PuellaGame Del Valle,11:00 - 23:00,5589213806,Old Gate,33940,6
+322,Juarez,Monterrey,PuellaGame Juarez,10:00 - 22:00,5523352914,School,870,7
+323,Coyoacan,Morelos,PuellaGame Coyoacan,9:00 - 21:00,5566688318,Lotheville,76967,7
+324,Centro,Ciudad de Mexico,PuellaGame Centro,10:00 - 22:00,5514278228,Esch,275,353
+325,Roma,Jalisco,PuellaGame Roma,10:00 - 22:00,5530436574,Fisk,009,5954
+326,Narvarte,Estado de Mexico,PuellaGame Narvarte,10:00 - 22:00,5532730285,Katie,667,571
+327,Polanco,Estado de Mexico,PuellaGame Polanco,10:00 - 22:00,5545424851,Bayside,1322,200
+328,Doctores,Estado de Mexico,PuellaGame Doctores,9:00 - 21:00,5515246746,Everett,48,456
+329,Narvarte,Morelos,PuellaGame Narvarte,10:00 - 22:00,5527664186,Kensington,7,532
+330,Roma,Jalisco,PuellaGame Roma,10:00 - 22:00,5537475399,Glendale,911,0
+331,Coyoacan,Jalisco,PuellaGame Coyoacan,11:00 - 23:00,5535898369,Ronald Regan,11410,851
+332,Condesa,Monterrey,PuellaGame Condesa,9:00 - 21:00,5539434884,Menomonie,4,782
+333,Doctores,Jalisco,PuellaGame Doctores,11:00 - 23:00,5586814656,Northfield,4916,8
+334,Narvarte,Queretaro,PuellaGame Narvarte,11:00 - 23:00,5517287607,Kings,4,9
+335,Polanco,Estado de Mexico,PuellaGame Polanco,10:00 - 22:00,5548678588,Maywood,28,76
+336,Condesa,Estado de Mexico,PuellaGame Condesa,10:00 - 22:00,5535161501,Sherman,0,7
+337,Del Valle,Queretaro,PuellaGame Del Valle,11:00 - 23:00,5532696879,Eliot,75427,5
+338,Narvarte,Jalisco,PuellaGame Narvarte,10:00 - 22:00,5535104883,Moulton,2,61905
+339,Coyoacan,Morelos,PuellaGame Coyoacan,11:00 - 23:00,5522593868,Manley,99560,65
+340,Juarez,Estado de Mexico,PuellaGame Juarez,9:00 - 21:00,5536827481,Schurz,03341,7322
+341,Del Valle,Estado de Mexico,PuellaGame Del Valle,10:00 - 22:00,5532896026,Goodland,1,5987
+342,Roma,Jalisco,PuellaGame Roma,11:00 - 23:00,5586617504,Burrows,3,87455
+343,Narvarte,Estado de Mexico,PuellaGame Narvarte,9:00 - 21:00,5551643246,Old Gate,0996,2
+344,Juarez,Jalisco,PuellaGame Juarez,10:00 - 22:00,5548521689,Ludington,153,9
+345,Roma,Queretaro,PuellaGame Roma,11:00 - 23:00,5556496512,Heffernan,007,9176
+346,Narvarte,Campeche,PuellaGame Narvarte,10:00 - 22:00,5513623749,Bashford,3,740
+347,Centro,Queretaro,PuellaGame Centro,11:00 - 23:00,5564879229,Namekagon,3,0
+348,Del Valle,Morelos,PuellaGame Del Valle,11:00 - 23:00,5557598627,Comanche,47,94809
+349,Narvarte,Jalisco,PuellaGame Narvarte,11:00 - 23:00,5563490740,Susan,85,7
+350,Centro,Queretaro,PuellaGame Centro,10:00 - 22:00,5511804483,Mendota,58972,3
+351,Del Valle,Queretaro,PuellaGame Del Valle,11:00 - 23:00,5574497469,Hudson,629,945
+352,Polanco,Estado de Mexico,PuellaGame Polanco,10:00 - 22:00,5552304531,Hoffman,58302,1447
+353,Juarez,Estado de Mexico,PuellaGame Juarez,11:00 - 23:00,5528874994,Corry,02,42
+354,Juarez,Monterrey,PuellaGame Juarez,11:00 - 23:00,5537485185,Hagan,8244,1
+355,Roma,Queretaro,PuellaGame Roma,11:00 - 23:00,5568463073,Graceland,42,9412
+356,Roma,Campeche,PuellaGame Roma,9:00 - 21:00,5518951239,Fremont,493,8042
+357,Coyoacan,Jalisco,PuellaGame Coyoacan,11:00 - 23:00,5561505245,Fairview,1300,0
+358,Condesa,Estado de Mexico,PuellaGame Condesa,9:00 - 21:00,5570678427,Waubesa,51,956
+359,Roma,Ciudad de Mexico,PuellaGame Roma,11:00 - 23:00,5531523756,Monterey,1,21940
+360,Coyoacan,Campeche,PuellaGame Coyoacan,9:00 - 21:00,5568604821,Leroy,6,09228
+361,Roma,Monterrey,PuellaGame Roma,11:00 - 23:00,5516738731,Gerald,0205,64872
+362,Polanco,Queretaro,PuellaGame Polanco,10:00 - 22:00,5555770149,Hovde,002,73
+363,Narvarte,Queretaro,PuellaGame Narvarte,11:00 - 23:00,5588894224,Russell,7708,0
+364,Centro,Queretaro,PuellaGame Centro,10:00 - 22:00,5514631087,Anderson,93,63284
+365,Juarez,Jalisco,PuellaGame Juarez,11:00 - 23:00,5568126358,Sunnyside,108,2
+366,Juarez,Ciudad de Mexico,PuellaGame Juarez,10:00 - 22:00,5552256625,Old Shore,31909,28634
+367,Centro,Jalisco,PuellaGame Centro,11:00 - 23:00,5590253362,Twin Pines,46,9784
+368,Polanco,Estado de Mexico,PuellaGame Polanco,9:00 - 21:00,5539701280,Glendale,45,9
+369,Roma,Ciudad de Mexico,PuellaGame Roma,10:00 - 22:00,5584962569,Bunting,400,9384
+370,Coyoacan,Estado de Mexico,PuellaGame Coyoacan,11:00 - 23:00,5579588122,Pennsylvania,0,1
+371,Narvarte,Queretaro,PuellaGame Narvarte,9:00 - 21:00,5533844702,Shopko,4,626
+372,Roma,Morelos,PuellaGame Roma,11:00 - 23:00,5566993066,Shelley,86984,0
+373,Doctores,Campeche,PuellaGame Doctores,10:00 - 22:00,5568240336,Scott,174,8
+374,Doctores,Morelos,PuellaGame Doctores,11:00 - 23:00,5558295434,Mandrake,4,617
+375,Coyoacan,Estado de Mexico,PuellaGame Coyoacan,10:00 - 22:00,5545410049,Raven,9,72
+376,Coyoacan,Queretaro,PuellaGame Coyoacan,10:00 - 22:00,5524198305,Cambridge,03206,44926
+377,Condesa,Campeche,PuellaGame Condesa,9:00 - 21:00,5512230611,Londonderry,93,22663
+378,Coyoacan,Queretaro,PuellaGame Coyoacan,10:00 - 22:00,5595195220,Lawn,3912,090
+379,Polanco,Ciudad de Mexico,PuellaGame Polanco,9:00 - 21:00,5566980418,Randy,54235,6
+380,Centro,Jalisco,PuellaGame Centro,10:00 - 22:00,5590321314,Bunting,4,7183
+381,Condesa,Campeche,PuellaGame Condesa,9:00 - 21:00,5524855463,Sunnyside,13,1
+382,Narvarte,Campeche,PuellaGame Narvarte,10:00 - 22:00,5564780527,Carioca,89145,31
+383,Narvarte,Jalisco,PuellaGame Narvarte,9:00 - 21:00,5585307852,Merchant,5,27
+384,Centro,Monterrey,PuellaGame Centro,11:00 - 23:00,5557423498,Upham,9268,99
+385,Coyoacan,Jalisco,PuellaGame Coyoacan,9:00 - 21:00,5552562401,8th,4,556
+386,Roma,Morelos,PuellaGame Roma,10:00 - 22:00,5558587501,Namekagon,35,36583
+387,Doctores,Estado de Mexico,PuellaGame Doctores,11:00 - 23:00,5536360556,Mcbride,90,8269
+388,Juarez,Monterrey,PuellaGame Juarez,11:00 - 23:00,5544641340,Kedzie,6017,3
+389,Coyoacan,Jalisco,PuellaGame Coyoacan,9:00 - 21:00,5532269562,Oxford,7498,3
+390,Centro,Campeche,PuellaGame Centro,11:00 - 23:00,5531047754,Upham,1,0
+391,Polanco,Queretaro,PuellaGame Polanco,11:00 - 23:00,5539112881,Mendota,472,3
+392,Centro,Campeche,PuellaGame Centro,11:00 - 23:00,5510630921,Helena,691,0839
+393,Centro,Ciudad de Mexico,PuellaGame Centro,9:00 - 21:00,5549120533,Derek,64064,8
+394,Polanco,Morelos,PuellaGame Polanco,9:00 - 21:00,5520510122,Upham,6724,5325
+395,Del Valle,Jalisco,PuellaGame Del Valle,10:00 - 22:00,5528543897,Carberry,60078,613
+396,Del Valle,Queretaro,PuellaGame Del Valle,9:00 - 21:00,5570093777,Hoard,3,0906
+397,Doctores,Estado de Mexico,PuellaGame Doctores,9:00 - 21:00,5562281437,Lotheville,8,03
+398,Condesa,Jalisco,PuellaGame Condesa,9:00 - 21:00,5551025223,Sutteridge,780,2416
+399,Roma,Queretaro,PuellaGame Roma,9:00 - 21:00,5511415459,Mitchell,90,824
+400,Del Valle,Ciudad de Mexico,PuellaGame Del Valle,10:00 - 22:00,5521598459,Crowley,96,6958
+401,Juarez,Ciudad de Mexico,PuellaGame Juarez,10:00 - 22:00,5519475791,Pleasure,3,01
+402,Condesa,Queretaro,PuellaGame Condesa,10:00 - 22:00,5594527522,Del Mar,1756,1452
+403,Centro,Monterrey,PuellaGame Centro,9:00 - 21:00,5551322665,Anhalt,0,41084
+404,Centro,Campeche,PuellaGame Centro,11:00 - 23:00,5585700261,Sage,7,60
+405,Roma,Ciudad de Mexico,PuellaGame Roma,11:00 - 23:00,5562306300,Glacier Hill,35952,899
+406,Narvarte,Monterrey,PuellaGame Narvarte,10:00 - 22:00,5543498765,Basil,51391,2
+407,Centro,Ciudad de Mexico,PuellaGame Centro,11:00 - 23:00,5521168079,Manitowish,9,00
+408,Del Valle,Queretaro,PuellaGame Del Valle,9:00 - 21:00,5522751484,Kipling,6,63380
+409,Centro,Queretaro,PuellaGame Centro,10:00 - 22:00,5552690095,Vahlen,542,53
+410,Roma,Ciudad de Mexico,PuellaGame Roma,9:00 - 21:00,5544113172,Waxwing,1,11372
+411,Roma,Campeche,PuellaGame Roma,9:00 - 21:00,5553835375,High Crossing,3,6
+412,Condesa,Ciudad de Mexico,PuellaGame Condesa,10:00 - 22:00,5526662083,Merrick,1023,72283
+413,Coyoacan,Morelos,PuellaGame Coyoacan,10:00 - 22:00,5510308131,Lindbergh,145,0156
+414,Coyoacan,Monterrey,PuellaGame Coyoacan,10:00 - 22:00,5541190497,Vermont,05,42
+415,Roma,Queretaro,PuellaGame Roma,11:00 - 23:00,5540076064,Center,0,5
+416,Condesa,Campeche,PuellaGame Condesa,11:00 - 23:00,5586271685,Golf Course,7545,24469
+417,Coyoacan,Morelos,PuellaGame Coyoacan,9:00 - 21:00,5572240646,Lindbergh,1,48391
+418,Doctores,Campeche,PuellaGame Doctores,10:00 - 22:00,5596065850,Hazelcrest,3311,02991
+419,Coyoacan,Estado de Mexico,PuellaGame Coyoacan,11:00 - 23:00,5556191329,Manufacturers,3,7
+420,Polanco,Monterrey,PuellaGame Polanco,11:00 - 23:00,5519289960,Hovde,9844,0
+421,Polanco,Morelos,PuellaGame Polanco,10:00 - 22:00,5579561451,Hoard,2,33889
+422,Centro,Estado de Mexico,PuellaGame Centro,11:00 - 23:00,5586218203,Bay,77,565
+423,Coyoacan,Campeche,PuellaGame Coyoacan,10:00 - 22:00,5585824432,Bunting,635,4744
+424,Coyoacan,Morelos,PuellaGame Coyoacan,10:00 - 22:00,5558894810,Maryland,466,10
+425,Doctores,Estado de Mexico,PuellaGame Doctores,9:00 - 21:00,5553993348,Killdeer,4732,1
+426,Centro,Morelos,PuellaGame Centro,10:00 - 22:00,5570848675,Clove,24555,64210
+427,Condesa,Estado de Mexico,PuellaGame Condesa,9:00 - 21:00,5590599536,Katie,41844,97
+428,Roma,Monterrey,PuellaGame Roma,11:00 - 23:00,5542499125,Little Fleur,7359,545
+429,Condesa,Jalisco,PuellaGame Condesa,9:00 - 21:00,5583785614,Bartelt,4147,0708
+430,Doctores,Jalisco,PuellaGame Doctores,10:00 - 22:00,5517548011,Victoria,62135,67002
+431,Coyoacan,Morelos,PuellaGame Coyoacan,10:00 - 22:00,5525252298,Eagle Crest,035,7942
+432,Roma,Morelos,PuellaGame Roma,9:00 - 21:00,5526416488,Sheridan,987,7
+433,Narvarte,Morelos,PuellaGame Narvarte,9:00 - 21:00,5593828300,Golf View,87,8
+434,Doctores,Campeche,PuellaGame Doctores,11:00 - 23:00,5526081345,Veith,972,4964
+435,Coyoacan,Monterrey,PuellaGame Coyoacan,9:00 - 21:00,5544978961,Anthes,34,5616
+436,Juarez,Monterrey,PuellaGame Juarez,10:00 - 22:00,5525553125,Thierer,3415,7667
+437,Juarez,Queretaro,PuellaGame Juarez,9:00 - 21:00,5565797522,Roth,1,6
+438,Condesa,Estado de Mexico,PuellaGame Condesa,11:00 - 23:00,5548410814,Pawling,06,40180
+439,Centro,Monterrey,PuellaGame Centro,11:00 - 23:00,5549962182,Red Cloud,6333,891
+440,Del Valle,Morelos,PuellaGame Del Valle,10:00 - 22:00,5510813238,Lerdahl,825,73
+441,Narvarte,Jalisco,PuellaGame Narvarte,10:00 - 22:00,5512841981,Maple,548,7273
+442,Coyoacan,Jalisco,PuellaGame Coyoacan,10:00 - 22:00,5586771373,Birchwood,46774,825
+443,Juarez,Estado de Mexico,PuellaGame Juarez,9:00 - 21:00,5585788181,Goodland,7,8
+444,Juarez,Ciudad de Mexico,PuellaGame Juarez,10:00 - 22:00,5588038828,Sheridan,0,23
+445,Narvarte,Ciudad de Mexico,PuellaGame Narvarte,11:00 - 23:00,5522506281,Donald,7,439
+446,Polanco,Estado de Mexico,PuellaGame Polanco,11:00 - 23:00,5577808507,Utah,927,01
+447,Doctores,Morelos,PuellaGame Doctores,11:00 - 23:00,5565157288,Arizona,27745,253
+448,Centro,Queretaro,PuellaGame Centro,11:00 - 23:00,5517868909,Moose,52615,7
+449,Coyoacan,Estado de Mexico,PuellaGame Coyoacan,9:00 - 21:00,5562192080,Spenser,161,980
+450,Doctores,Ciudad de Mexico,PuellaGame Doctores,9:00 - 21:00,5516685268,Dawn,80158,3043
+451,Doctores,Jalisco,PuellaGame Doctores,9:00 - 21:00,5564858147,Crownhardt,03998,38497
+452,Del Valle,Campeche,PuellaGame Del Valle,10:00 - 22:00,5578140827,Michigan,95,1325
+453,Centro,Campeche,PuellaGame Centro,10:00 - 22:00,5567567951,Beilfuss,236,8239
+454,Roma,Estado de Mexico,PuellaGame Roma,11:00 - 23:00,5563392585,Shasta,9,52
+455,Condesa,Estado de Mexico,PuellaGame Condesa,9:00 - 21:00,5519975488,Di Loreto,52,43825
+456,Doctores,Ciudad de Mexico,PuellaGame Doctores,9:00 - 21:00,5551530805,Old Shore,6229,66866
+457,Juarez,Jalisco,PuellaGame Juarez,9:00 - 21:00,5555372684,Waywood,676,1167
+458,Coyoacan,Estado de Mexico,PuellaGame Coyoacan,9:00 - 21:00,5570380421,New Castle,4061,6
+459,Del Valle,Queretaro,PuellaGame Del Valle,11:00 - 23:00,5564982955,Russell,1715,48
+460,Roma,Monterrey,PuellaGame Roma,11:00 - 23:00,5513356951,Memorial,20,3
+461,Polanco,Campeche,PuellaGame Polanco,11:00 - 23:00,5522908659,Hazelcrest,653,8820
+462,Roma,Ciudad de Mexico,PuellaGame Roma,10:00 - 22:00,5566482708,Spaight,730,0
+463,Polanco,Morelos,PuellaGame Polanco,11:00 - 23:00,5525942722,Springs,28,77633
+464,Condesa,Campeche,PuellaGame Condesa,11:00 - 23:00,5579889561,Warner,95364,752
+465,Polanco,Ciudad de Mexico,PuellaGame Polanco,11:00 - 23:00,5598240317,Logan,02923,25
+466,Juarez,Jalisco,PuellaGame Juarez,11:00 - 23:00,5518590393,Southridge,6,811
+467,Centro,Morelos,PuellaGame Centro,10:00 - 22:00,5550323651,Montana,8506,56
+468,Juarez,Estado de Mexico,PuellaGame Juarez,11:00 - 23:00,5582146229,4th,01,64
+469,Del Valle,Queretaro,PuellaGame Del Valle,11:00 - 23:00,5513879558,Hintze,95609,67
+470,Condesa,Estado de Mexico,PuellaGame Condesa,9:00 - 21:00,5594236555,Kinsman,57683,8
+471,Roma,Jalisco,PuellaGame Roma,10:00 - 22:00,5583954105,Menomonie,46,3369
+472,Juarez,Morelos,PuellaGame Juarez,10:00 - 22:00,5582724446,Chinook,4,628
+473,Polanco,Queretaro,PuellaGame Polanco,11:00 - 23:00,5523706755,Sunbrook,9425,065
+474,Centro,Queretaro,PuellaGame Centro,9:00 - 21:00,5569263345,Hanson,6,92
+475,Centro,Morelos,PuellaGame Centro,9:00 - 21:00,5529806260,Graedel,6,6
+476,Narvarte,Morelos,PuellaGame Narvarte,10:00 - 22:00,5557272611,Larry,78,123
+477,Del Valle,Jalisco,PuellaGame Del Valle,9:00 - 21:00,5570304589,Susan,19079,2
+478,Coyoacan,Morelos,PuellaGame Coyoacan,9:00 - 21:00,5580949252,Mockingbird,9,58907
+479,Juarez,Estado de Mexico,PuellaGame Juarez,11:00 - 23:00,5525429923,Mariners Cove,8,8948
+480,Coyoacan,Ciudad de Mexico,PuellaGame Coyoacan,10:00 - 22:00,5561287592,Mccormick,81,13175
+481,Polanco,Jalisco,PuellaGame Polanco,10:00 - 22:00,5557217198,Briar Crest,0222,14
+482,Roma,Queretaro,PuellaGame Roma,9:00 - 21:00,5587095194,Cottonwood,09,2704
+483,Narvarte,Campeche,PuellaGame Narvarte,11:00 - 23:00,5565374463,Nova,30,7970
+484,Roma,Jalisco,PuellaGame Roma,11:00 - 23:00,5554395123,Jackson,3152,96015
+485,Condesa,Ciudad de Mexico,PuellaGame Condesa,9:00 - 21:00,5581908738,Anzinger,9,55954
+486,Coyoacan,Campeche,PuellaGame Coyoacan,9:00 - 21:00,5525765915,Crowley,8,3
+487,Doctores,Estado de Mexico,PuellaGame Doctores,10:00 - 22:00,5593854188,Oakridge,9234,74526
+488,Doctores,Morelos,PuellaGame Doctores,11:00 - 23:00,5570642067,Hollow Ridge,363,61606
+489,Polanco,Campeche,PuellaGame Polanco,10:00 - 22:00,5590967704,Erie,719,5
+490,Roma,Ciudad de Mexico,PuellaGame Roma,10:00 - 22:00,5576568612,Fordem,1,11122
+491,Juarez,Campeche,PuellaGame Juarez,9:00 - 21:00,5530893200,Cherokee,6,51
+492,Condesa,Monterrey,PuellaGame Condesa,9:00 - 21:00,5580409887,8th,24725,7
+493,Doctores,Monterrey,PuellaGame Doctores,9:00 - 21:00,5573520757,Sugar,9714,5
+494,Narvarte,Morelos,PuellaGame Narvarte,10:00 - 22:00,5526206198,Pond,118,3745
+495,Coyoacan,Monterrey,PuellaGame Coyoacan,9:00 - 21:00,5517784053,Dexter,88748,07329
+496,Del Valle,Ciudad de Mexico,PuellaGame Del Valle,10:00 - 22:00,5584608333,Debs,5,742
+497,Coyoacan,Morelos,PuellaGame Coyoacan,9:00 - 21:00,5565290209,Fallview,33345,93553
+498,Centro,Estado de Mexico,PuellaGame Centro,10:00 - 22:00,5536481329,Heffernan,951,10
+499,Del Valle,Monterrey,PuellaGame Del Valle,9:00 - 21:00,5579886057,5th,50,6
+500,Condesa,Monterrey,PuellaGame Condesa,9:00 - 21:00,5514271134,Straubel,4245,25
+501,Coyoacan,Campeche,PuellaGame Coyoacan,9:00 - 21:00,5589378330,John Wall,642,610
+502,Condesa,Monterrey,PuellaGame Condesa,10:00 - 22:00,5520657045,Moose,0782,5219
+503,Roma,Campeche,PuellaGame Roma,9:00 - 21:00,5572911520,Hermina,37065,8
+504,Polanco,Campeche,PuellaGame Polanco,11:00 - 23:00,5519826480,Morningstar,870,61458
+505,Roma,Estado de Mexico,PuellaGame Roma,11:00 - 23:00,5566007914,American Ash,7,9505
+506,Roma,Monterrey,PuellaGame Roma,11:00 - 23:00,5537714977,Erie,796,5
+507,Doctores,Campeche,PuellaGame Doctores,9:00 - 21:00,5555040967,Mccormick,92,368
+508,Roma,Jalisco,PuellaGame Roma,11:00 - 23:00,5586611431,Waxwing,374,530
+509,Del Valle,Jalisco,PuellaGame Del Valle,9:00 - 21:00,5570389873,Dayton,02,596
+510,Juarez,Monterrey,PuellaGame Juarez,10:00 - 22:00,5590827739,New Castle,866,106
+511,Roma,Campeche,PuellaGame Roma,11:00 - 23:00,5575105584,Johnson,83234,70842
+512,Polanco,Jalisco,PuellaGame Polanco,9:00 - 21:00,5558334531,Little Fleur,5,8210
+513,Polanco,Ciudad de Mexico,PuellaGame Polanco,9:00 - 21:00,5550089944,Becker,9,15556
+514,Juarez,Jalisco,PuellaGame Juarez,11:00 - 23:00,5588999437,Cottonwood,6,6
+515,Doctores,Queretaro,PuellaGame Doctores,10:00 - 22:00,5599569796,Namekagon,895,31582
+516,Roma,Morelos,PuellaGame Roma,11:00 - 23:00,5556647485,American,19,66
+517,Condesa,Jalisco,PuellaGame Condesa,9:00 - 21:00,5511568913,Pine View,795,55983
+518,Centro,Monterrey,PuellaGame Centro,11:00 - 23:00,5579668406,Marcy,792,8
+519,Doctores,Monterrey,PuellaGame Doctores,11:00 - 23:00,5548746759,Gale,7769,09932
+520,Polanco,Monterrey,PuellaGame Polanco,9:00 - 21:00,5524545554,Emmet,243,8
+521,Coyoacan,Ciudad de Mexico,PuellaGame Coyoacan,11:00 - 23:00,5523680489,Nobel,983,1046
+522,Del Valle,Jalisco,PuellaGame Del Valle,10:00 - 22:00,5513883812,West,1779,421
+523,Condesa,Campeche,PuellaGame Condesa,11:00 - 23:00,5590650501,Claremont,5,6
+524,Del Valle,Estado de Mexico,PuellaGame Del Valle,10:00 - 22:00,5594480172,Blaine,556,98099
+525,Juarez,Morelos,PuellaGame Juarez,9:00 - 21:00,5588871049,Del Mar,42823,75641
+526,Coyoacan,Queretaro,PuellaGame Coyoacan,9:00 - 21:00,5516946915,Main,64289,701
+527,Centro,Jalisco,PuellaGame Centro,11:00 - 23:00,5515839718,Gale,015,59
+528,Condesa,Ciudad de Mexico,PuellaGame Condesa,11:00 - 23:00,5563318896,Dakota,51,3
+529,Polanco,Morelos,PuellaGame Polanco,9:00 - 21:00,5511437184,Ryan,6,45049
+530,Coyoacan,Jalisco,PuellaGame Coyoacan,11:00 - 23:00,5573166131,Forest,73821,898
+531,Del Valle,Ciudad de Mexico,PuellaGame Del Valle,10:00 - 22:00,5518056803,Upham,49557,73391
+532,Centro,Jalisco,PuellaGame Centro,11:00 - 23:00,5578206378,Blue Bill Park,717,1334
+533,Centro,Morelos,PuellaGame Centro,10:00 - 22:00,5589757204,Pearson,57717,6324
+534,Condesa,Morelos,PuellaGame Condesa,11:00 - 23:00,5561036910,Buena Vista,3,60
+535,Condesa,Ciudad de Mexico,PuellaGame Condesa,9:00 - 21:00,5579631740,Norway Maple,5679,00131
+536,Del Valle,Monterrey,PuellaGame Del Valle,10:00 - 22:00,5548320620,Charing Cross,318,4
+537,Juarez,Queretaro,PuellaGame Juarez,10:00 - 22:00,5571003518,Mallard,724,1724
+538,Condesa,Monterrey,PuellaGame Condesa,11:00 - 23:00,5530641034,Sommers,4,0476
+539,Doctores,Morelos,PuellaGame Doctores,11:00 - 23:00,5550805248,Pankratz,75401,76
+540,Roma,Campeche,PuellaGame Roma,9:00 - 21:00,5561467260,Hollow Ridge,87738,539
+541,Doctores,Estado de Mexico,PuellaGame Doctores,11:00 - 23:00,5552639248,Everett,27669,25627
+542,Narvarte,Ciudad de Mexico,PuellaGame Narvarte,9:00 - 21:00,5518627172,Lunder,5795,31331
+543,Condesa,Ciudad de Mexico,PuellaGame Condesa,11:00 - 23:00,5598333687,Roth,08,985
+544,Centro,Monterrey,PuellaGame Centro,9:00 - 21:00,5590589592,Drewry,00,6
+545,Doctores,Estado de Mexico,PuellaGame Doctores,9:00 - 21:00,5589406633,Kim,2356,94865
+546,Polanco,Campeche,PuellaGame Polanco,10:00 - 22:00,5521177025,Gateway,6737,4939
+547,Doctores,Campeche,PuellaGame Doctores,11:00 - 23:00,5540318869,Thierer,3,672
+548,Narvarte,Ciudad de Mexico,PuellaGame Narvarte,10:00 - 22:00,5543351738,Sycamore,17,206
+549,Del Valle,Queretaro,PuellaGame Del Valle,10:00 - 22:00,5534542696,Loomis,550,6
+550,Narvarte,Estado de Mexico,PuellaGame Narvarte,10:00 - 22:00,5562765487,Division,67767,8
+551,Doctores,Morelos,PuellaGame Doctores,11:00 - 23:00,5544710001,Village Green,12663,5180
+552,Narvarte,Queretaro,PuellaGame Narvarte,9:00 - 21:00,5571000704,Texas,285,14
+553,Roma,Jalisco,PuellaGame Roma,10:00 - 22:00,5584980980,Derek,5,58
+554,Narvarte,Jalisco,PuellaGame Narvarte,10:00 - 22:00,5597703279,Laurel,163,07
+555,Juarez,Monterrey,PuellaGame Juarez,11:00 - 23:00,5578421807,Monica,434,5787
+556,Del Valle,Estado de Mexico,PuellaGame Del Valle,11:00 - 23:00,5585826864,Knutson,3276,7
+557,Polanco,Campeche,PuellaGame Polanco,10:00 - 22:00,5578886753,Lakeland,7918,29
+558,Narvarte,Campeche,PuellaGame Narvarte,9:00 - 21:00,5519565371,Bay,5,375
+559,Polanco,Jalisco,PuellaGame Polanco,10:00 - 22:00,5552032730,Bayside,16273,06594
+560,Centro,Campeche,PuellaGame Centro,11:00 - 23:00,5568350557,Emmet,013,69
+561,Condesa,Jalisco,PuellaGame Condesa,11:00 - 23:00,5553841053,Morrow,30,14549
+562,Doctores,Morelos,PuellaGame Doctores,9:00 - 21:00,5597792371,Leroy,4,0
+563,Centro,Monterrey,PuellaGame Centro,10:00 - 22:00,5512728739,Ryan,95,05
+564,Juarez,Ciudad de Mexico,PuellaGame Juarez,11:00 - 23:00,5577487197,Kinsman,3,451
+565,Doctores,Morelos,PuellaGame Doctores,9:00 - 21:00,5530395363,Ramsey,635,09
+566,Roma,Estado de Mexico,PuellaGame Roma,11:00 - 23:00,5514844824,Coleman,84765,0
+567,Juarez,Campeche,PuellaGame Juarez,11:00 - 23:00,5529614554,Drewry,5497,7981
+568,Del Valle,Campeche,PuellaGame Del Valle,9:00 - 21:00,5514394554,Luster,225,33863
+569,Coyoacan,Campeche,PuellaGame Coyoacan,10:00 - 22:00,5559166492,Old Shore,77,5415
+570,Condesa,Morelos,PuellaGame Condesa,10:00 - 22:00,5589956436,East,86728,1508
+571,Narvarte,Morelos,PuellaGame Narvarte,10:00 - 22:00,5581930670,Spaight,5,34295
+572,Condesa,Estado de Mexico,PuellaGame Condesa,11:00 - 23:00,5538708392,Pearson,242,2
+573,Centro,Estado de Mexico,PuellaGame Centro,9:00 - 21:00,5515948391,Carpenter,967,23
+574,Doctores,Jalisco,PuellaGame Doctores,11:00 - 23:00,5592722005,Mallory,7,10267
+575,Polanco,Ciudad de Mexico,PuellaGame Polanco,10:00 - 22:00,5519653654,Novick,4,6079
+576,Doctores,Jalisco,PuellaGame Doctores,11:00 - 23:00,5583673478,Columbus,31744,012
+577,Centro,Ciudad de Mexico,PuellaGame Centro,10:00 - 22:00,5557767258,Dixon,51154,33
+578,Coyoacan,Estado de Mexico,PuellaGame Coyoacan,11:00 - 23:00,5592848926,Delaware,7395,1854
+579,Doctores,Ciudad de Mexico,PuellaGame Doctores,10:00 - 22:00,5587561118,Packers,04851,390
+580,Coyoacan,Morelos,PuellaGame Coyoacan,10:00 - 22:00,5516607344,Moose,4087,0
+581,Condesa,Jalisco,PuellaGame Condesa,10:00 - 22:00,5520171595,Saint Paul,7,67
+582,Narvarte,Estado de Mexico,PuellaGame Narvarte,11:00 - 23:00,5573977000,Milwaukee,64506,19382
+583,Polanco,Queretaro,PuellaGame Polanco,10:00 - 22:00,5556140261,Londonderry,91343,4
+584,Condesa,Morelos,PuellaGame Condesa,10:00 - 22:00,5577803864,Schiller,13,850
+585,Roma,Jalisco,PuellaGame Roma,9:00 - 21:00,5511130538,Grayhawk,68253,2465
+586,Coyoacan,Monterrey,PuellaGame Coyoacan,10:00 - 22:00,5517771085,Truax,45211,9764
+587,Doctores,Monterrey,PuellaGame Doctores,10:00 - 22:00,5577296125,Merchant,58,00281
+588,Coyoacan,Morelos,PuellaGame Coyoacan,9:00 - 21:00,5596375061,7th,04,26602
+589,Polanco,Monterrey,PuellaGame Polanco,9:00 - 21:00,5588450732,Algoma,647,1382
+590,Polanco,Morelos,PuellaGame Polanco,9:00 - 21:00,5599224536,Hanover,96542,4
+591,Coyoacan,Queretaro,PuellaGame Coyoacan,10:00 - 22:00,5576334069,1st,721,5
+592,Narvarte,Morelos,PuellaGame Narvarte,9:00 - 21:00,5546602125,Tony,7391,4751
+593,Juarez,Campeche,PuellaGame Juarez,10:00 - 22:00,5594605108,Sachtjen,96687,187
+594,Condesa,Morelos,PuellaGame Condesa,11:00 - 23:00,5569197613,Petterle,18,460
+595,Condesa,Ciudad de Mexico,PuellaGame Condesa,11:00 - 23:00,5568781073,Hovde,0,372
+596,Centro,Campeche,PuellaGame Centro,10:00 - 22:00,5521532052,Old Shore,809,94
+597,Del Valle,Monterrey,PuellaGame Del Valle,11:00 - 23:00,5592601089,Dahle,78,701
+598,Narvarte,Jalisco,PuellaGame Narvarte,10:00 - 22:00,5585373612,Sycamore,956,44
+599,Narvarte,Morelos,PuellaGame Narvarte,9:00 - 21:00,5527050306,South,729,75207
+600,Juarez,Monterrey,PuellaGame Juarez,11:00 - 23:00,5512810846,Vernon,5,5
+601,Coyoacan,Campeche,PuellaGame Coyoacan,9:00 - 21:00,5533067234,Fieldstone,562,9
+602,Centro,Estado de Mexico,PuellaGame Centro,9:00 - 21:00,5574432500,Tennessee,8621,5
+603,Centro,Morelos,PuellaGame Centro,11:00 - 23:00,5558931877,Superior,6,05013
+604,Roma,Campeche,PuellaGame Roma,10:00 - 22:00,5559637275,Bartillon,27,157
+605,Del Valle,Monterrey,PuellaGame Del Valle,11:00 - 23:00,5533399257,Pond,89,5
+606,Coyoacan,Campeche,PuellaGame Coyoacan,9:00 - 21:00,5513920770,Sunbrook,55193,68817
+607,Centro,Morelos,PuellaGame Centro,9:00 - 21:00,5558946212,Michigan,50857,12
+608,Doctores,Monterrey,PuellaGame Doctores,10:00 - 22:00,5539103474,Arizona,48,3
+609,Roma,Ciudad de Mexico,PuellaGame Roma,10:00 - 22:00,5589728842,Dovetail,066,987
+610,Coyoacan,Queretaro,PuellaGame Coyoacan,9:00 - 21:00,5556617231,Pearson,8,31320
+611,Doctores,Monterrey,PuellaGame Doctores,9:00 - 21:00,5540149566,Moland,01,54178
+612,Roma,Monterrey,PuellaGame Roma,9:00 - 21:00,5521102159,Hollow Ridge,4875,95855
+613,Narvarte,Monterrey,PuellaGame Narvarte,11:00 - 23:00,5599755922,Porter,67032,6877
+614,Narvarte,Morelos,PuellaGame Narvarte,11:00 - 23:00,5585470046,Kedzie,1,5
+615,Polanco,Ciudad de Mexico,PuellaGame Polanco,9:00 - 21:00,5515679031,Gina,7984,5681
+616,Del Valle,Monterrey,PuellaGame Del Valle,11:00 - 23:00,5523741964,Northview,848,114
+617,Juarez,Jalisco,PuellaGame Juarez,11:00 - 23:00,5574470558,Walton,8527,82304
+618,Juarez,Ciudad de Mexico,PuellaGame Juarez,9:00 - 21:00,5579911876,Cordelia,13510,31
+619,Del Valle,Jalisco,PuellaGame Del Valle,9:00 - 21:00,5574659034,Swallow,5,3978
+620,Coyoacan,Ciudad de Mexico,PuellaGame Coyoacan,9:00 - 21:00,5522993346,Mitchell,83,22
+621,Centro,Campeche,PuellaGame Centro,10:00 - 22:00,5589334981,Sundown,4653,10
+622,Condesa,Monterrey,PuellaGame Condesa,10:00 - 22:00,5567727540,Dawn,1,88394
+623,Del Valle,Ciudad de Mexico,PuellaGame Del Valle,11:00 - 23:00,5564247722,Anzinger,8703,3
+624,Del Valle,Estado de Mexico,PuellaGame Del Valle,10:00 - 22:00,5514990637,Haas,10,3
+625,Centro,Ciudad de Mexico,PuellaGame Centro,11:00 - 23:00,5542645963,Hovde,552,269
+626,Polanco,Estado de Mexico,PuellaGame Polanco,11:00 - 23:00,5594028029,Dunning,38,02
+627,Del Valle,Morelos,PuellaGame Del Valle,11:00 - 23:00,5558893359,Vidon,47,37246
+628,Condesa,Jalisco,PuellaGame Condesa,10:00 - 22:00,5579468157,Dwight,77,0111
+629,Juarez,Ciudad de Mexico,PuellaGame Juarez,9:00 - 21:00,5588042756,Linden,1584,489
+630,Roma,Estado de Mexico,PuellaGame Roma,9:00 - 21:00,5535215530,Golf,323,37
+631,Condesa,Ciudad de Mexico,PuellaGame Condesa,11:00 - 23:00,5589784997,Morning,3803,203
+632,Del Valle,Morelos,PuellaGame Del Valle,9:00 - 21:00,5552863039,Montana,8,6
+633,Coyoacan,Ciudad de Mexico,PuellaGame Coyoacan,11:00 - 23:00,5542611935,Brentwood,0,3176
+634,Narvarte,Queretaro,PuellaGame Narvarte,11:00 - 23:00,5595671840,Londonderry,513,4873
+635,Coyoacan,Campeche,PuellaGame Coyoacan,9:00 - 21:00,5550140094,Sheridan,2688,98988
+636,Juarez,Campeche,PuellaGame Juarez,9:00 - 21:00,5589976292,Westerfield,32866,847
+637,Del Valle,Ciudad de Mexico,PuellaGame Del Valle,9:00 - 21:00,5559253367,Bashford,265,6
+638,Coyoacan,Estado de Mexico,PuellaGame Coyoacan,9:00 - 21:00,5553050043,Amoth,438,7
+639,Centro,Monterrey,PuellaGame Centro,10:00 - 22:00,5578235537,8th,3,5772
+640,Doctores,Campeche,PuellaGame Doctores,9:00 - 21:00,5558252275,Pankratz,93842,1
+641,Coyoacan,Monterrey,PuellaGame Coyoacan,10:00 - 22:00,5537267181,Sloan,891,42507
+642,Centro,Queretaro,PuellaGame Centro,9:00 - 21:00,5563846468,Mandrake,1,91
+643,Centro,Campeche,PuellaGame Centro,9:00 - 21:00,5524720330,Old Shore,2218,1
+644,Del Valle,Ciudad de Mexico,PuellaGame Del Valle,11:00 - 23:00,5575403629,Union,0,71
+645,Del Valle,Campeche,PuellaGame Del Valle,10:00 - 22:00,5548689534,Weeping Birch,8,744
+646,Centro,Ciudad de Mexico,PuellaGame Centro,11:00 - 23:00,5580612928,Westerfield,03728,58
+647,Condesa,Monterrey,PuellaGame Condesa,10:00 - 22:00,5590534437,Barby,4443,7
+648,Del Valle,Estado de Mexico,PuellaGame Del Valle,9:00 - 21:00,5564945444,Kennedy,03,7
+649,Narvarte,Campeche,PuellaGame Narvarte,10:00 - 22:00,5540531594,Lerdahl,7,5316
+650,Coyoacan,Campeche,PuellaGame Coyoacan,10:00 - 22:00,5581762922,Brentwood,29,6792
+651,Roma,Campeche,PuellaGame Roma,10:00 - 22:00,5529002704,Mallory,0688,0
+652,Juarez,Monterrey,PuellaGame Juarez,10:00 - 22:00,5525815492,Fallview,10577,61
+653,Coyoacan,Jalisco,PuellaGame Coyoacan,9:00 - 21:00,5584651131,Kedzie,399,851
+654,Del Valle,Campeche,PuellaGame Del Valle,11:00 - 23:00,5518401347,Everett,1280,81
+655,Centro,Campeche,PuellaGame Centro,10:00 - 22:00,5546613759,Hayes,7,97892
+656,Doctores,Queretaro,PuellaGame Doctores,11:00 - 23:00,5562187970,Little Fleur,67,6871
+657,Condesa,Jalisco,PuellaGame Condesa,9:00 - 21:00,5520340412,Stone Corner,1013,6
+658,Condesa,Ciudad de Mexico,PuellaGame Condesa,9:00 - 21:00,5595364019,Bunting,501,85681
+659,Narvarte,Monterrey,PuellaGame Narvarte,11:00 - 23:00,5560939644,Menomonie,6729,07
+660,Condesa,Campeche,PuellaGame Condesa,9:00 - 21:00,5566397895,Northland,95,02
+661,Centro,Campeche,PuellaGame Centro,11:00 - 23:00,5540271924,Calypso,79382,64661
+662,Centro,Monterrey,PuellaGame Centro,11:00 - 23:00,5531700819,Florence,95358,6
+663,Centro,Monterrey,PuellaGame Centro,9:00 - 21:00,5548725978,Dottie,3051,0
+664,Roma,Ciudad de Mexico,PuellaGame Roma,10:00 - 22:00,5522437700,Granby,78,15934
+665,Narvarte,Ciudad de Mexico,PuellaGame Narvarte,9:00 - 21:00,5515877439,Declaration,2572,1018
+666,Condesa,Queretaro,PuellaGame Condesa,11:00 - 23:00,5599253179,Crescent Oaks,49775,9819
+667,Narvarte,Ciudad de Mexico,PuellaGame Narvarte,10:00 - 22:00,5529907726,Monica,1,56
+668,Doctores,Jalisco,PuellaGame Doctores,11:00 - 23:00,5546200834,Coleman,817,80555
+669,Doctores,Morelos,PuellaGame Doctores,10:00 - 22:00,5556792743,Dapin,1,7
+670,Roma,Campeche,PuellaGame Roma,10:00 - 22:00,5551150824,Killdeer,9233,526
+671,Doctores,Estado de Mexico,PuellaGame Doctores,11:00 - 23:00,5591515261,Dennis,92265,4
+672,Condesa,Estado de Mexico,PuellaGame Condesa,9:00 - 21:00,5566631393,Lake View,87336,8022
+673,Centro,Morelos,PuellaGame Centro,11:00 - 23:00,5532423605,Eagan,08846,160
+674,Juarez,Queretaro,PuellaGame Juarez,11:00 - 23:00,5543149898,Barby,95,098
+675,Juarez,Morelos,PuellaGame Juarez,11:00 - 23:00,5574340294,Corry,9,79275
+676,Roma,Ciudad de Mexico,PuellaGame Roma,10:00 - 22:00,5534529602,Holy Cross,5868,4945
+677,Doctores,Monterrey,PuellaGame Doctores,10:00 - 22:00,5534588569,Lakewood,4,797
+678,Roma,Queretaro,PuellaGame Roma,10:00 - 22:00,5546643591,Judy,6262,23581
+679,Del Valle,Ciudad de Mexico,PuellaGame Del Valle,10:00 - 22:00,5564526480,Rowland,389,821
+680,Del Valle,Jalisco,PuellaGame Del Valle,11:00 - 23:00,5530274455,Farmco,587,11242
+681,Del Valle,Jalisco,PuellaGame Del Valle,9:00 - 21:00,5536481666,Brentwood,11,163
+682,Narvarte,Queretaro,PuellaGame Narvarte,10:00 - 22:00,5558867713,Dunning,939,72
+683,Doctores,Campeche,PuellaGame Doctores,10:00 - 22:00,5547194572,Butterfield,240,5964
+684,Coyoacan,Estado de Mexico,PuellaGame Coyoacan,9:00 - 21:00,5597150964,Lillian,533,15
+685,Polanco,Morelos,PuellaGame Polanco,10:00 - 22:00,5510034383,Vernon,35711,4
+686,Polanco,Estado de Mexico,PuellaGame Polanco,11:00 - 23:00,5521024307,Welch,41,75
+687,Polanco,Queretaro,PuellaGame Polanco,9:00 - 21:00,5591959334,Waywood,24,57324
+688,Doctores,Estado de Mexico,PuellaGame Doctores,9:00 - 21:00,5547984860,Reindahl,6,1
+689,Polanco,Campeche,PuellaGame Polanco,11:00 - 23:00,5520090357,Mcbride,3,4690
+690,Condesa,Queretaro,PuellaGame Condesa,9:00 - 21:00,5524992014,Packers,09,900
+691,Coyoacan,Campeche,PuellaGame Coyoacan,10:00 - 22:00,5557480268,Transport,853,24777
+692,Doctores,Campeche,PuellaGame Doctores,10:00 - 22:00,5513890008,Muir,33,785
+693,Doctores,Monterrey,PuellaGame Doctores,11:00 - 23:00,5590928528,Lotheville,7708,823
+694,Roma,Estado de Mexico,PuellaGame Roma,9:00 - 21:00,5570714375,Longview,65,4
+695,Doctores,Campeche,PuellaGame Doctores,10:00 - 22:00,5515907778,Donald,450,12
+696,Juarez,Monterrey,PuellaGame Juarez,9:00 - 21:00,5592023641,Kings,5,94
+697,Polanco,Estado de Mexico,PuellaGame Polanco,11:00 - 23:00,5528940982,Reinke,04358,8
+698,Del Valle,Ciudad de Mexico,PuellaGame Del Valle,10:00 - 22:00,5589853906,1st,2959,0
+699,Juarez,Ciudad de Mexico,PuellaGame Juarez,11:00 - 23:00,5565033019,Kipling,9,5363
+700,Centro,Ciudad de Mexico,PuellaGame Centro,10:00 - 22:00,5575368296,Dapin,3186,304
+701,Polanco,Campeche,PuellaGame Polanco,10:00 - 22:00,5591905460,Sycamore,47807,89
+702,Del Valle,Monterrey,PuellaGame Del Valle,9:00 - 21:00,5511240245,Shoshone,50955,7
+703,Roma,Estado de Mexico,PuellaGame Roma,11:00 - 23:00,5514962721,Pleasure,9,61
+704,Centro,Campeche,PuellaGame Centro,10:00 - 22:00,5597819481,Westport,297,5
+705,Polanco,Ciudad de Mexico,PuellaGame Polanco,11:00 - 23:00,5594922793,Brickson Park,95843,808
+706,Centro,Jalisco,PuellaGame Centro,9:00 - 21:00,5546694582,Carey,39,02005
+707,Centro,Campeche,PuellaGame Centro,10:00 - 22:00,5560337318,Graedel,578,7004
+708,Del Valle,Queretaro,PuellaGame Del Valle,9:00 - 21:00,5541896335,Pearson,28863,2
+709,Coyoacan,Queretaro,PuellaGame Coyoacan,9:00 - 21:00,5565529030,Nelson,13,35835
+710,Juarez,Queretaro,PuellaGame Juarez,10:00 - 22:00,5540319840,Quincy,83244,25112
+711,Coyoacan,Ciudad de Mexico,PuellaGame Coyoacan,10:00 - 22:00,5573010808,Butternut,660,32849
+712,Polanco,Jalisco,PuellaGame Polanco,11:00 - 23:00,5578876051,Fair Oaks,5327,41801
+713,Polanco,Campeche,PuellaGame Polanco,9:00 - 21:00,5577298146,Saint Paul,2285,70689
+714,Narvarte,Morelos,PuellaGame Narvarte,9:00 - 21:00,5587415897,Spenser,51936,080
+715,Juarez,Estado de Mexico,PuellaGame Juarez,11:00 - 23:00,5538904704,Sauthoff,789,3652
+716,Narvarte,Monterrey,PuellaGame Narvarte,10:00 - 22:00,5550130096,Gale,302,7
+717,Coyoacan,Queretaro,PuellaGame Coyoacan,11:00 - 23:00,5511694425,Corscot,5059,8496
+718,Polanco,Queretaro,PuellaGame Polanco,11:00 - 23:00,5570481712,Valley Edge,6892,73699
+719,Condesa,Jalisco,PuellaGame Condesa,9:00 - 21:00,5586633554,Clemons,347,434
+720,Del Valle,Ciudad de Mexico,PuellaGame Del Valle,10:00 - 22:00,5571893287,Evergreen,832,09689
+721,Del Valle,Jalisco,PuellaGame Del Valle,10:00 - 22:00,5551779243,Hintze,202,3617
+722,Doctores,Estado de Mexico,PuellaGame Doctores,11:00 - 23:00,5575894668,Nova,519,3
+723,Narvarte,Ciudad de Mexico,PuellaGame Narvarte,11:00 - 23:00,5596241674,Comanche,733,92
+724,Centro,Estado de Mexico,PuellaGame Centro,11:00 - 23:00,5597772033,Grover,13202,7
+725,Juarez,Campeche,PuellaGame Juarez,9:00 - 21:00,5523566584,Golf Course,3,313
+726,Doctores,Estado de Mexico,PuellaGame Doctores,9:00 - 21:00,5540786634,Straubel,4,3
+727,Centro,Morelos,PuellaGame Centro,11:00 - 23:00,5531867235,Carpenter,8710,49698
+728,Condesa,Queretaro,PuellaGame Condesa,10:00 - 22:00,5538372231,Northport,5510,2
+729,Centro,Ciudad de Mexico,PuellaGame Centro,10:00 - 22:00,5588300113,Raven,88,817
+730,Condesa,Monterrey,PuellaGame Condesa,9:00 - 21:00,5592854859,Jay,5,968
+731,Centro,Estado de Mexico,PuellaGame Centro,10:00 - 22:00,5532206822,Summit,0304,52
+732,Centro,Campeche,PuellaGame Centro,11:00 - 23:00,5538995199,Bluejay,60,291
+733,Polanco,Ciudad de Mexico,PuellaGame Polanco,10:00 - 22:00,5544832151,Express,80741,99
+734,Narvarte,Queretaro,PuellaGame Narvarte,10:00 - 22:00,5589702516,Homewood,6,47288
+735,Del Valle,Queretaro,PuellaGame Del Valle,11:00 - 23:00,5575366428,Jackson,4058,95
+736,Doctores,Monterrey,PuellaGame Doctores,9:00 - 21:00,5518955551,David,1,2
+737,Narvarte,Monterrey,PuellaGame Narvarte,11:00 - 23:00,5559949998,Homewood,4717,306
+738,Juarez,Jalisco,PuellaGame Juarez,11:00 - 23:00,5522104177,Riverside,44,17
+739,Doctores,Morelos,PuellaGame Doctores,10:00 - 22:00,5520219938,Continental,6439,0008
+740,Juarez,Estado de Mexico,PuellaGame Juarez,10:00 - 22:00,5586527381,Ohio,23,7
+741,Roma,Morelos,PuellaGame Roma,10:00 - 22:00,5542837989,Hazelcrest,28,25
+742,Condesa,Estado de Mexico,PuellaGame Condesa,11:00 - 23:00,5541378797,David,04133,41
+743,Del Valle,Jalisco,PuellaGame Del Valle,11:00 - 23:00,5542651599,Hansons,6059,82
+744,Centro,Morelos,PuellaGame Centro,9:00 - 21:00,5546323391,Shoshone,56952,79
+745,Del Valle,Monterrey,PuellaGame Del Valle,10:00 - 22:00,5510879842,5th,9,22970
+746,Del Valle,Jalisco,PuellaGame Del Valle,11:00 - 23:00,5523566487,Mockingbird,512,1
+747,Juarez,Campeche,PuellaGame Juarez,10:00 - 22:00,5533245298,Moose,94,1
+748,Polanco,Morelos,PuellaGame Polanco,10:00 - 22:00,5552580612,Mayer,125,12376
+749,Polanco,Estado de Mexico,PuellaGame Polanco,9:00 - 21:00,5541818349,Maple Wood,2,1
+750,Doctores,Ciudad de Mexico,PuellaGame Doctores,11:00 - 23:00,5514632957,Elka,7,0790
+751,Roma,Queretaro,PuellaGame Roma,10:00 - 22:00,5542572787,Calypso,4998,8
+752,Narvarte,Queretaro,PuellaGame Narvarte,9:00 - 21:00,5573445355,Fremont,24224,456
+753,Polanco,Campeche,PuellaGame Polanco,9:00 - 21:00,5517833048,Wayridge,1,614
+754,Centro,Estado de Mexico,PuellaGame Centro,10:00 - 22:00,5511037343,Nelson,06193,5267
+755,Doctores,Ciudad de Mexico,PuellaGame Doctores,10:00 - 22:00,5579115685,Nelson,755,14
+756,Condesa,Morelos,PuellaGame Condesa,11:00 - 23:00,5544803155,Cody,18,147
+757,Roma,Monterrey,PuellaGame Roma,10:00 - 22:00,5578904895,Lyons,282,93178
+758,Coyoacan,Ciudad de Mexico,PuellaGame Coyoacan,9:00 - 21:00,5577135539,Petterle,48651,15352
+759,Polanco,Campeche,PuellaGame Polanco,9:00 - 21:00,5598854620,Coleman,1,67018
+760,Juarez,Campeche,PuellaGame Juarez,11:00 - 23:00,5535049195,Doe Crossing,98556,3
+761,Doctores,Campeche,PuellaGame Doctores,10:00 - 22:00,5561271920,Mesta,79,42
+762,Del Valle,Ciudad de Mexico,PuellaGame Del Valle,9:00 - 21:00,5569854272,South,2,45
+763,Centro,Queretaro,PuellaGame Centro,9:00 - 21:00,5554679498,Monument,3797,0
+764,Centro,Ciudad de Mexico,PuellaGame Centro,9:00 - 21:00,5519080048,Del Sol,21,74241
+765,Roma,Jalisco,PuellaGame Roma,9:00 - 21:00,5546679587,Derek,4171,4
+766,Condesa,Ciudad de Mexico,PuellaGame Condesa,10:00 - 22:00,5546900714,Sunnyside,7752,613
+767,Condesa,Morelos,PuellaGame Condesa,10:00 - 22:00,5538533436,Sunbrook,4742,0530
+768,Del Valle,Queretaro,PuellaGame Del Valle,10:00 - 22:00,5583408307,Spenser,9,267
+769,Roma,Ciudad de Mexico,PuellaGame Roma,11:00 - 23:00,5577675973,Marcy,94,4
+770,Centro,Campeche,PuellaGame Centro,10:00 - 22:00,5561730607,Hagan,12,92
+771,Coyoacan,Queretaro,PuellaGame Coyoacan,10:00 - 22:00,5513114917,Becker,12,25
+772,Del Valle,Queretaro,PuellaGame Del Valle,11:00 - 23:00,5569279658,Rockefeller,03,7
+773,Condesa,Jalisco,PuellaGame Condesa,11:00 - 23:00,5577068168,Karstens,63201,65
+774,Narvarte,Morelos,PuellaGame Narvarte,11:00 - 23:00,5529066011,Gerald,14,5458
+775,Doctores,Ciudad de Mexico,PuellaGame Doctores,10:00 - 22:00,5514075034,Kedzie,2,6
+776,Juarez,Morelos,PuellaGame Juarez,10:00 - 22:00,5522138536,Cottonwood,35,29552
+777,Centro,Morelos,PuellaGame Centro,11:00 - 23:00,5567886462,Shopko,4,38
+778,Coyoacan,Morelos,PuellaGame Coyoacan,9:00 - 21:00,5522217035,Sunnyside,25,2841
+779,Del Valle,Jalisco,PuellaGame Del Valle,9:00 - 21:00,5578835810,Laurel,5291,02035
+780,Narvarte,Monterrey,PuellaGame Narvarte,11:00 - 23:00,5575814106,Golf View,12,3018
+781,Doctores,Ciudad de Mexico,PuellaGame Doctores,10:00 - 22:00,5569728682,Sunbrook,32,6449
+782,Doctores,Campeche,PuellaGame Doctores,11:00 - 23:00,5546539820,Brickson Park,11,4
+783,Narvarte,Jalisco,PuellaGame Narvarte,10:00 - 22:00,5574549087,Kings,3201,5
+784,Coyoacan,Morelos,PuellaGame Coyoacan,10:00 - 22:00,5542823948,Quincy,0244,13440
+785,Condesa,Monterrey,PuellaGame Condesa,9:00 - 21:00,5579413343,Charing Cross,611,4
+786,Polanco,Ciudad de Mexico,PuellaGame Polanco,10:00 - 22:00,5522805612,Valley Edge,799,8395
+787,Narvarte,Monterrey,PuellaGame Narvarte,10:00 - 22:00,5571528624,Dexter,90852,45
+788,Narvarte,Monterrey,PuellaGame Narvarte,10:00 - 22:00,5593430017,Valley Edge,25798,98037
+789,Polanco,Ciudad de Mexico,PuellaGame Polanco,10:00 - 22:00,5567050449,Colorado,97636,6343
+790,Roma,Jalisco,PuellaGame Roma,10:00 - 22:00,5549108571,Washington,418,30493
+791,Condesa,Queretaro,PuellaGame Condesa,11:00 - 23:00,5519433683,Jay,941,42272
+792,Centro,Ciudad de Mexico,PuellaGame Centro,9:00 - 21:00,5582020775,Anthes,77,8862
+793,Doctores,Monterrey,PuellaGame Doctores,11:00 - 23:00,5598277901,Sutteridge,56742,692
+794,Doctores,Jalisco,PuellaGame Doctores,11:00 - 23:00,5576309516,Sunbrook,96283,09
+795,Doctores,Campeche,PuellaGame Doctores,10:00 - 22:00,5545074948,Heffernan,68847,4626
+796,Narvarte,Morelos,PuellaGame Narvarte,11:00 - 23:00,5534596156,Sage,78,30
+797,Juarez,Campeche,PuellaGame Juarez,9:00 - 21:00,5594140499,Pepper Wood,33929,9
+798,Narvarte,Ciudad de Mexico,PuellaGame Narvarte,11:00 - 23:00,5542241960,Amoth,899,2
+799,Del Valle,Queretaro,PuellaGame Del Valle,11:00 - 23:00,5530106232,Jenna,37,26279
+800,Roma,Ciudad de Mexico,PuellaGame Roma,10:00 - 22:00,5575783471,Redwing,3,87799
+801,Roma,Monterrey,PuellaGame Roma,10:00 - 22:00,5510746116,Eliot,99844,67764
+802,Condesa,Monterrey,PuellaGame Condesa,11:00 - 23:00,5575967089,Barnett,12583,88278
+803,Coyoacan,Monterrey,PuellaGame Coyoacan,9:00 - 21:00,5579014288,Fuller,68,68
+804,Polanco,Queretaro,PuellaGame Polanco,11:00 - 23:00,5598512371,Homewood,4749,3
+805,Centro,Monterrey,PuellaGame Centro,10:00 - 22:00,5570113340,Anzinger,093,0
+806,Del Valle,Campeche,PuellaGame Del Valle,9:00 - 21:00,5526835221,Gina,62,4749
+807,Coyoacan,Queretaro,PuellaGame Coyoacan,11:00 - 23:00,5547994983,Thompson,29,8
+808,Juarez,Jalisco,PuellaGame Juarez,10:00 - 22:00,5544332757,Bunker Hill,76504,9110
+809,Juarez,Estado de Mexico,PuellaGame Juarez,9:00 - 21:00,5562902168,Tony,98466,928
+810,Roma,Monterrey,PuellaGame Roma,11:00 - 23:00,5569264797,Graceland,06,24203
+811,Condesa,Ciudad de Mexico,PuellaGame Condesa,10:00 - 22:00,5523223658,Charing Cross,6,502
+812,Del Valle,Estado de Mexico,PuellaGame Del Valle,11:00 - 23:00,5578705325,Moland,8051,340
+813,Narvarte,Queretaro,PuellaGame Narvarte,11:00 - 23:00,5589254893,Lakewood Gardens,8890,98
+814,Roma,Morelos,PuellaGame Roma,9:00 - 21:00,5522284906,Prairie Rose,2679,5514
+815,Roma,Morelos,PuellaGame Roma,11:00 - 23:00,5561856100,Forster,3047,328
+816,Del Valle,Ciudad de Mexico,PuellaGame Del Valle,10:00 - 22:00,5594236150,Northridge,2748,27
+817,Polanco,Estado de Mexico,PuellaGame Polanco,11:00 - 23:00,5599731976,Brown,360,8
+818,Doctores,Estado de Mexico,PuellaGame Doctores,11:00 - 23:00,5533401148,Muir,32874,3142
+819,Condesa,Jalisco,PuellaGame Condesa,11:00 - 23:00,5543251029,Rowland,03,571
+820,Del Valle,Monterrey,PuellaGame Del Valle,9:00 - 21:00,5593187180,Lawn,202,98
+821,Roma,Morelos,PuellaGame Roma,11:00 - 23:00,5523115696,Emmet,3766,57589
+822,Doctores,Monterrey,PuellaGame Doctores,9:00 - 21:00,5568263417,Dawn,901,82
+823,Del Valle,Morelos,PuellaGame Del Valle,9:00 - 21:00,5544943576,Cambridge,55967,17060
+824,Coyoacan,Monterrey,PuellaGame Coyoacan,10:00 - 22:00,5533513115,Meadow Valley,57885,72
+825,Doctores,Estado de Mexico,PuellaGame Doctores,11:00 - 23:00,5586723083,Forster,0971,2648
+826,Coyoacan,Estado de Mexico,PuellaGame Coyoacan,9:00 - 21:00,5530257965,1st,94,08
+827,Roma,Morelos,PuellaGame Roma,9:00 - 21:00,5527306777,Warrior,367,98
+828,Polanco,Campeche,PuellaGame Polanco,9:00 - 21:00,5594560426,Roth,58089,38413
+829,Juarez,Jalisco,PuellaGame Juarez,10:00 - 22:00,5535272804,Rigney,7645,6
+830,Centro,Queretaro,PuellaGame Centro,10:00 - 22:00,5584923419,Huxley,9,51
+831,Narvarte,Jalisco,PuellaGame Narvarte,9:00 - 21:00,5597942744,Bartelt,4,3391
+832,Roma,Queretaro,PuellaGame Roma,10:00 - 22:00,5540350988,Blaine,355,9
+833,Doctores,Morelos,PuellaGame Doctores,10:00 - 22:00,5566306230,Little Fleur,10880,633
+834,Narvarte,Estado de Mexico,PuellaGame Narvarte,11:00 - 23:00,5576777591,Namekagon,41348,3
+835,Polanco,Monterrey,PuellaGame Polanco,11:00 - 23:00,5571683032,Kingsford,15092,1815
+836,Polanco,Estado de Mexico,PuellaGame Polanco,10:00 - 22:00,5575045833,Service,0,2380
+837,Centro,Campeche,PuellaGame Centro,9:00 - 21:00,5547953015,David,9901,24
+838,Doctores,Campeche,PuellaGame Doctores,11:00 - 23:00,5553774077,School,1284,8
+839,Del Valle,Campeche,PuellaGame Del Valle,9:00 - 21:00,5552594338,Express,22,8
+840,Del Valle,Ciudad de Mexico,PuellaGame Del Valle,10:00 - 22:00,5546238360,Commercial,19,3096
+841,Condesa,Morelos,PuellaGame Condesa,10:00 - 22:00,5521902693,Swallow,0,886
+842,Centro,Jalisco,PuellaGame Centro,10:00 - 22:00,5556104152,Gina,60464,4907
+843,Condesa,Monterrey,PuellaGame Condesa,10:00 - 22:00,5528845002,Vermont,5,655
+844,Roma,Campeche,PuellaGame Roma,10:00 - 22:00,5526590841,Melvin,413,21430
+845,Narvarte,Monterrey,PuellaGame Narvarte,11:00 - 23:00,5577057974,Forest Dale,5738,77822
+846,Doctores,Jalisco,PuellaGame Doctores,11:00 - 23:00,5570546805,Hollow Ridge,2,96471
+847,Centro,Estado de Mexico,PuellaGame Centro,11:00 - 23:00,5528965087,Hayes,0874,256
+848,Centro,Estado de Mexico,PuellaGame Centro,10:00 - 22:00,5521890896,Clove,5505,30770
+849,Centro,Jalisco,PuellaGame Centro,9:00 - 21:00,5512224230,Merchant,600,7643
+850,Roma,Jalisco,PuellaGame Roma,11:00 - 23:00,5522326383,Anhalt,84,0
+851,Juarez,Queretaro,PuellaGame Juarez,10:00 - 22:00,5580510328,Nevada,35,30492
+852,Roma,Morelos,PuellaGame Roma,10:00 - 22:00,5540232602,Fairview,5296,52
+853,Centro,Ciudad de Mexico,PuellaGame Centro,11:00 - 23:00,5521419694,Sunbrook,1444,7
+854,Del Valle,Queretaro,PuellaGame Del Valle,11:00 - 23:00,5514464643,Jenifer,4,398
+855,Polanco,Monterrey,PuellaGame Polanco,11:00 - 23:00,5518294258,Comanche,03600,323
+856,Narvarte,Campeche,PuellaGame Narvarte,10:00 - 22:00,5532392689,Sunnyside,5,8135
+857,Polanco,Morelos,PuellaGame Polanco,10:00 - 22:00,5562937974,Moland,5,1676
+858,Roma,Jalisco,PuellaGame Roma,9:00 - 21:00,5521239959,Ilene,541,7
+859,Juarez,Campeche,PuellaGame Juarez,11:00 - 23:00,5520702989,Mesta,3,4980
+860,Doctores,Campeche,PuellaGame Doctores,10:00 - 22:00,5515411813,Anhalt,6156,38
+861,Centro,Morelos,PuellaGame Centro,9:00 - 21:00,5587846968,Warrior,4431,116
+862,Roma,Monterrey,PuellaGame Roma,9:00 - 21:00,5533631790,Talisman,729,8544
+863,Doctores,Queretaro,PuellaGame Doctores,10:00 - 22:00,5551598286,Forster,54,24
+864,Doctores,Monterrey,PuellaGame Doctores,11:00 - 23:00,5536582676,Bunker Hill,37686,83324
+865,Polanco,Monterrey,PuellaGame Polanco,9:00 - 21:00,5523285620,Grover,2363,62
+866,Polanco,Ciudad de Mexico,PuellaGame Polanco,11:00 - 23:00,5593853290,Kedzie,4463,964
+867,Doctores,Campeche,PuellaGame Doctores,10:00 - 22:00,5543150936,South,8,07680
+868,Roma,Morelos,PuellaGame Roma,11:00 - 23:00,5574852176,Redwing,59,3877
+869,Roma,Jalisco,PuellaGame Roma,10:00 - 22:00,5525491616,Lawn,7807,8
+870,Juarez,Queretaro,PuellaGame Juarez,11:00 - 23:00,5592539070,Pennsylvania,34134,8650
+871,Condesa,Ciudad de Mexico,PuellaGame Condesa,11:00 - 23:00,5584402130,Norway Maple,014,7
+872,Coyoacan,Estado de Mexico,PuellaGame Coyoacan,11:00 - 23:00,5533844696,Springview,8805,211
+873,Doctores,Morelos,PuellaGame Doctores,9:00 - 21:00,5543886176,Portage,086,69
+874,Narvarte,Campeche,PuellaGame Narvarte,10:00 - 22:00,5511886286,Carioca,3,8310
+875,Del Valle,Estado de Mexico,PuellaGame Del Valle,10:00 - 22:00,5570894254,Sachs,39,5619
+876,Condesa,Jalisco,PuellaGame Condesa,11:00 - 23:00,5579459196,Shelley,06,5852
+877,Coyoacan,Monterrey,PuellaGame Coyoacan,10:00 - 22:00,5596510356,Corscot,175,0
+878,Juarez,Ciudad de Mexico,PuellaGame Juarez,9:00 - 21:00,5552594129,Scofield,2591,7335
+879,Coyoacan,Monterrey,PuellaGame Coyoacan,10:00 - 22:00,5572862307,Wayridge,0536,442
+880,Coyoacan,Queretaro,PuellaGame Coyoacan,9:00 - 21:00,5594673433,Dixon,86648,4357
+881,Roma,Jalisco,PuellaGame Roma,11:00 - 23:00,5589318693,Amoth,1,7
+882,Narvarte,Monterrey,PuellaGame Narvarte,11:00 - 23:00,5516451624,Loeprich,80,9
+883,Doctores,Monterrey,PuellaGame Doctores,9:00 - 21:00,5523515180,Burning Wood,20411,42131
+884,Doctores,Monterrey,PuellaGame Doctores,10:00 - 22:00,5523410612,Truax,8309,154
+885,Juarez,Jalisco,PuellaGame Juarez,10:00 - 22:00,5519675236,Dakota,82934,0
+886,Juarez,Estado de Mexico,PuellaGame Juarez,9:00 - 21:00,5563031083,Oak,1,13729
+887,Del Valle,Morelos,PuellaGame Del Valle,11:00 - 23:00,5538815325,Moose,497,248
+888,Coyoacan,Morelos,PuellaGame Coyoacan,11:00 - 23:00,5553226383,Arrowood,796,8
+889,Condesa,Morelos,PuellaGame Condesa,10:00 - 22:00,5561492490,Burning Wood,43,5
+890,Juarez,Jalisco,PuellaGame Juarez,9:00 - 21:00,5552694028,Prentice,5467,3
+891,Condesa,Morelos,PuellaGame Condesa,11:00 - 23:00,5511779648,Blue Bill Park,9,860
+892,Condesa,Monterrey,PuellaGame Condesa,9:00 - 21:00,5549470974,Chinook,5,53204
+893,Centro,Morelos,PuellaGame Centro,10:00 - 22:00,5565123700,Green Ridge,0,591
+894,Doctores,Morelos,PuellaGame Doctores,11:00 - 23:00,5570698273,Lyons,203,72725
+895,Del Valle,Jalisco,PuellaGame Del Valle,11:00 - 23:00,5574995653,Karstens,9549,93
+896,Condesa,Monterrey,PuellaGame Condesa,10:00 - 22:00,5556132606,Roxbury,64489,9
+897,Narvarte,Estado de Mexico,PuellaGame Narvarte,11:00 - 23:00,5516172398,Linden,1,5532
+898,Coyoacan,Jalisco,PuellaGame Coyoacan,10:00 - 22:00,5568956855,Kingsford,494,5958
+899,Polanco,Jalisco,PuellaGame Polanco,11:00 - 23:00,5519761039,Center,314,6
+900,Juarez,Monterrey,PuellaGame Juarez,11:00 - 23:00,5595874771,Truax,17,4
+901,Roma,Ciudad de Mexico,PuellaGame Roma,11:00 - 23:00,5539633881,Delaware,0145,17
+902,Del Valle,Jalisco,PuellaGame Del Valle,11:00 - 23:00,5511949465,International,10130,189
+903,Polanco,Estado de Mexico,PuellaGame Polanco,11:00 - 23:00,5518196523,Golf,612,7306
+904,Polanco,Campeche,PuellaGame Polanco,11:00 - 23:00,5566398416,Anzinger,2,95
+905,Coyoacan,Ciudad de Mexico,PuellaGame Coyoacan,10:00 - 22:00,5529278902,Reinke,1,7
+906,Centro,Campeche,PuellaGame Centro,10:00 - 22:00,5563407219,Maywood,2154,27292
+907,Polanco,Queretaro,PuellaGame Polanco,11:00 - 23:00,5516829068,Fordem,095,10
+908,Doctores,Queretaro,PuellaGame Doctores,11:00 - 23:00,5560243594,Truax,77,690
+909,Roma,Estado de Mexico,PuellaGame Roma,11:00 - 23:00,5588560797,Oxford,25,6
+910,Doctores,Monterrey,PuellaGame Doctores,9:00 - 21:00,5576710716,Nevada,4,03
+911,Polanco,Jalisco,PuellaGame Polanco,10:00 - 22:00,5533503247,Milwaukee,384,65
+912,Roma,Morelos,PuellaGame Roma,10:00 - 22:00,5561790578,Vernon,122,0
+913,Juarez,Ciudad de Mexico,PuellaGame Juarez,9:00 - 21:00,5552219464,Donald,5280,59
+914,Doctores,Morelos,PuellaGame Doctores,11:00 - 23:00,5569962983,Gina,6,1681
+915,Condesa,Estado de Mexico,PuellaGame Condesa,10:00 - 22:00,5544045485,Mallard,5,5
+916,Del Valle,Queretaro,PuellaGame Del Valle,11:00 - 23:00,5563117686,Dryden,94977,69
+917,Roma,Jalisco,PuellaGame Roma,9:00 - 21:00,5540615656,Waubesa,4123,8995
+918,Condesa,Jalisco,PuellaGame Condesa,9:00 - 21:00,5583264534,Fremont,91609,98940
+919,Del Valle,Monterrey,PuellaGame Del Valle,10:00 - 22:00,5513029954,Oakridge,97859,07058
+920,Juarez,Estado de Mexico,PuellaGame Juarez,11:00 - 23:00,5589174781,Red Cloud,7194,9
+921,Roma,Estado de Mexico,PuellaGame Roma,9:00 - 21:00,5561139784,Longview,86893,7326
+922,Polanco,Jalisco,PuellaGame Polanco,10:00 - 22:00,5551857435,Ramsey,302,7
+923,Polanco,Campeche,PuellaGame Polanco,11:00 - 23:00,5542871258,Lake View,312,535
+924,Condesa,Ciudad de Mexico,PuellaGame Condesa,9:00 - 21:00,5584457866,Columbus,0321,14
+925,Coyoacan,Ciudad de Mexico,PuellaGame Coyoacan,11:00 - 23:00,5597136705,Holmberg,80378,67
+926,Juarez,Morelos,PuellaGame Juarez,9:00 - 21:00,5527298837,Mallory,13909,503
+927,Del Valle,Estado de Mexico,PuellaGame Del Valle,9:00 - 21:00,5556362061,Shasta,324,1
+928,Del Valle,Monterrey,PuellaGame Del Valle,10:00 - 22:00,5510814293,Briar Crest,0,7885
+929,Doctores,Campeche,PuellaGame Doctores,9:00 - 21:00,5586757082,Orin,96169,34827
+930,Condesa,Morelos,PuellaGame Condesa,9:00 - 21:00,5585456615,Truax,5639,4
+931,Polanco,Morelos,PuellaGame Polanco,10:00 - 22:00,5538609314,Vidon,2473,3
+932,Centro,Campeche,PuellaGame Centro,11:00 - 23:00,5519250959,8th,64,19
+933,Centro,Queretaro,PuellaGame Centro,10:00 - 22:00,5538731330,Thierer,69,3
+934,Coyoacan,Monterrey,PuellaGame Coyoacan,10:00 - 22:00,5539753330,Quincy,83,082
+935,Centro,Jalisco,PuellaGame Centro,9:00 - 21:00,5585094092,Independence,95,31
+936,Juarez,Ciudad de Mexico,PuellaGame Juarez,10:00 - 22:00,5540966831,Londonderry,5918,85
+937,Polanco,Campeche,PuellaGame Polanco,9:00 - 21:00,5548422251,Paget,8,469
+938,Coyoacan,Campeche,PuellaGame Coyoacan,10:00 - 22:00,5528095829,Jackson,32094,56202
+939,Del Valle,Jalisco,PuellaGame Del Valle,11:00 - 23:00,5574082727,Summit,25,78
+940,Polanco,Ciudad de Mexico,PuellaGame Polanco,11:00 - 23:00,5572359510,Springs,67195,08
+941,Coyoacan,Estado de Mexico,PuellaGame Coyoacan,11:00 - 23:00,5578662901,Briar Crest,9,79
+942,Juarez,Jalisco,PuellaGame Juarez,9:00 - 21:00,5573104924,Mockingbird,2717,618
+943,Polanco,Morelos,PuellaGame Polanco,10:00 - 22:00,5519310889,Dayton,172,79
+944,Condesa,Monterrey,PuellaGame Condesa,11:00 - 23:00,5584740835,Kennedy,7955,5
+945,Centro,Morelos,PuellaGame Centro,11:00 - 23:00,5561421322,Cherokee,5020,54730
+946,Coyoacan,Ciudad de Mexico,PuellaGame Coyoacan,9:00 - 21:00,5542553955,Nelson,42,78505
+947,Roma,Campeche,PuellaGame Roma,9:00 - 21:00,5576961701,Declaration,83094,29
+948,Polanco,Jalisco,PuellaGame Polanco,10:00 - 22:00,5581086187,Schlimgen,5381,2847
+949,Doctores,Jalisco,PuellaGame Doctores,9:00 - 21:00,5536501772,Milwaukee,4056,33
+950,Polanco,Queretaro,PuellaGame Polanco,10:00 - 22:00,5575723161,Spohn,24,13
+951,Doctores,Monterrey,PuellaGame Doctores,9:00 - 21:00,5549613161,Harper,05565,818
+952,Doctores,Ciudad de Mexico,PuellaGame Doctores,11:00 - 23:00,5562307780,Straubel,83,4912
+953,Polanco,Morelos,PuellaGame Polanco,9:00 - 21:00,5581260817,Sauthoff,761,4
+954,Coyoacan,Estado de Mexico,PuellaGame Coyoacan,9:00 - 21:00,5532428068,Fallview,82,9925
+955,Juarez,Queretaro,PuellaGame Juarez,9:00 - 21:00,5536654188,Nova,16300,456
+956,Condesa,Morelos,PuellaGame Condesa,9:00 - 21:00,5584437329,Ohio,7,225
+957,Condesa,Estado de Mexico,PuellaGame Condesa,11:00 - 23:00,5519280901,Pond,6,45
+958,Coyoacan,Ciudad de Mexico,PuellaGame Coyoacan,10:00 - 22:00,5543846055,Morrow,0722,1
+959,Narvarte,Monterrey,PuellaGame Narvarte,10:00 - 22:00,5531850724,Kinsman,002,5765
+960,Juarez,Monterrey,PuellaGame Juarez,11:00 - 23:00,5512321809,Westerfield,0,94
+961,Roma,Morelos,PuellaGame Roma,11:00 - 23:00,5588063614,Lawn,92825,17
+962,Narvarte,Queretaro,PuellaGame Narvarte,11:00 - 23:00,5519172522,Transport,132,3321
+963,Condesa,Monterrey,PuellaGame Condesa,9:00 - 21:00,5582889103,Maryland,44580,25
+964,Del Valle,Ciudad de Mexico,PuellaGame Del Valle,10:00 - 22:00,5524180475,Loeprich,46446,7
+965,Coyoacan,Ciudad de Mexico,PuellaGame Coyoacan,11:00 - 23:00,5592038441,Surrey,9,3
+966,Coyoacan,Ciudad de Mexico,PuellaGame Coyoacan,10:00 - 22:00,5575453535,Gina,851,9
+967,Del Valle,Jalisco,PuellaGame Del Valle,11:00 - 23:00,5551046805,Laurel,92,58
+968,Del Valle,Jalisco,PuellaGame Del Valle,11:00 - 23:00,5519076153,Harbort,00,8403
+969,Juarez,Queretaro,PuellaGame Juarez,10:00 - 22:00,5557415593,Judy,46433,542
+970,Condesa,Jalisco,PuellaGame Condesa,10:00 - 22:00,5594323799,Merry,0,807
+971,Roma,Queretaro,PuellaGame Roma,10:00 - 22:00,5569804592,Bayside,7,73845
+972,Polanco,Estado de Mexico,PuellaGame Polanco,10:00 - 22:00,5549527886,Gerald,17,8
+973,Juarez,Queretaro,PuellaGame Juarez,10:00 - 22:00,5535680099,Bunker Hill,5079,542
+974,Juarez,Campeche,PuellaGame Juarez,9:00 - 21:00,5595545633,Golf Course,6,414
+975,Roma,Monterrey,PuellaGame Roma,10:00 - 22:00,5581611548,Magdeline,9386,13
+976,Roma,Queretaro,PuellaGame Roma,10:00 - 22:00,5528434978,Petterle,12596,56605
+977,Juarez,Estado de Mexico,PuellaGame Juarez,9:00 - 21:00,5585101683,Mallory,3850,617
+978,Del Valle,Jalisco,PuellaGame Del Valle,9:00 - 21:00,5555397684,Burrows,61175,17
+979,Doctores,Campeche,PuellaGame Doctores,9:00 - 21:00,5572631345,Packers,4,7
+980,Centro,Morelos,PuellaGame Centro,11:00 - 23:00,5511031561,Goodland,5,8
+981,Coyoacan,Morelos,PuellaGame Coyoacan,9:00 - 21:00,5525899741,Leroy,0,94
+982,Del Valle,Jalisco,PuellaGame Del Valle,9:00 - 21:00,5564301153,Bartillon,6,4330
+983,Doctores,Monterrey,PuellaGame Doctores,11:00 - 23:00,5535638821,Namekagon,4,0756
+984,Narvarte,Monterrey,PuellaGame Narvarte,9:00 - 21:00,5546769250,Kenwood,34,137
+985,Condesa,Ciudad de Mexico,PuellaGame Condesa,10:00 - 22:00,5586585712,Browning,883,3375
+986,Doctores,Jalisco,PuellaGame Doctores,11:00 - 23:00,5532949646,Sutteridge,6,528
+987,Polanco,Estado de Mexico,PuellaGame Polanco,11:00 - 23:00,5574334093,Sutherland,726,7
+988,Narvarte,Morelos,PuellaGame Narvarte,11:00 - 23:00,5553586212,Bartillon,64304,8
+989,Condesa,Estado de Mexico,PuellaGame Condesa,11:00 - 23:00,5531740702,Garrison,54,0720
+990,Roma,Estado de Mexico,PuellaGame Roma,11:00 - 23:00,5511065418,Hayes,764,35
+991,Del Valle,Queretaro,PuellaGame Del Valle,11:00 - 23:00,5565254107,Tony,20012,947
+992,Coyoacan,Monterrey,PuellaGame Coyoacan,11:00 - 23:00,5569194686,Shoshone,6,6
+993,Juarez,Morelos,PuellaGame Juarez,10:00 - 22:00,5530064681,Scofield,3142,2
+994,Polanco,Queretaro,PuellaGame Polanco,9:00 - 21:00,5536329005,Maywood,32658,72064
+995,Polanco,Ciudad de Mexico,PuellaGame Polanco,9:00 - 21:00,5597749788,Farragut,29,676
+996,Doctores,Campeche,PuellaGame Doctores,9:00 - 21:00,5563976103,Acker,78879,117
+997,Roma,Ciudad de Mexico,PuellaGame Roma,9:00 - 21:00,5576285060,Manitowish,4,3
+998,Juarez,Jalisco,PuellaGame Juarez,11:00 - 23:00,5587989800,Farwell,6309,50827
+999,Roma,Estado de Mexico,PuellaGame Roma,10:00 - 22:00,5531974445,Stang,0,784
+1000,Centro,Estado de Mexico,PuellaGame Centro,9:00 - 21:00,5575924033,Menomonie,8,37428

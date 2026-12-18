@@ -1,0 +1,1001 @@
+idMaquina,idMantenimiento,rfc_Tecnico,fecha,Tipo,DescripcionProblema
+134,1,PUEL900100229,2003-10-05,Correctivo,Sistema de audio no funciona
+381,2,PUEL900100823,2016-01-21,Delectivo,Vibracion anormal
+348,3,PUEL900100426,2020-06-19,Delectivo,Desgaste natural
+207,4,PUEL900100066,2023-07-02,Proactivo,Sistema de audio no funciona
+187,5,PUEL900100734,2005-02-25,Preventivo,Limpieza general del gabinete
+427,6,PUEL900100001,2018-09-21,Predectivo,Pantalla sin imagen
+205,7,PUEL900100166,2024-02-21,Predectivo,Temperatura mas alta de lo habitual
+206,8,PUEL900100142,2025-03-07,Proactivo,Temperatura mas alta de lo habitual
+20,9,PUEL900100203,2022-03-06,Correctivo,Vibracion anormal
+398,10,PUEL900100302,2004-10-29,Predectivo,Vibracion anormal
+378,11,PUEL900100085,2006-09-03,Preventivo,Pantalla sin imagen
+181,12,PUEL900100028,2010-06-13,Correctivo,Sistema de audio no funciona
+145,13,PUEL900100066,2003-03-23,Modificativo,Desgaste natural
+97,14,PUEL900100143,2026-01-20,Proactivo,Pantalla sin imagen
+169,15,PUEL900100558,2010-02-12,Modificativo,Pantalla sin imagen
+68,16,PUEL900100003,2019-08-14,Predectivo,Temperatura mas alta de lo habitual
+411,17,PUEL900100607,2012-05-23,Predectivo,Sistema de audio no funciona
+221,18,PUEL900100039,2008-03-12,Delectivo,Desgaste natural
+166,19,PUEL900100305,2007-02-07,Correctivo,Sistema de audio no funciona
+430,20,PUEL900100752,2004-04-14,Modificativo,Pantalla sin imagen
+386,21,PUEL900100091,2002-02-09,Delectivo,Vibracion anormal
+237,22,PUEL900100079,2018-11-20,Predectivo,Temperatura mas alta de lo habitual
+113,23,PUEL900100001,2026-07-15,Modificativo,Sistema de audio no funciona
+256,24,PUEL900100818,2011-11-02,Correctivo,Botones sin respuesta
+243,25,PUEL900100805,2025-09-02,Delectivo,Temperatura mas alta de lo habitual
+464,26,PUEL900100001,2022-10-15,Predectivo,Desgaste natural
+212,27,PUEL900100103,2021-04-09,Preventivo,Sistema de audio no funciona
+446,28,PUEL900100001,2021-11-18,Proactivo,Vibracion anormal
+309,29,PUEL900100024,2012-10-07,Modificativo,Temperatura mas alta de lo habitual
+308,30,PUEL900100993,2024-03-21,Preventivo,Sistema de audio no funciona
+406,31,PUEL900100566,2007-11-29,Correctivo,Sistema de audio no funciona
+17,32,PUEL900100001,2025-01-28,Delectivo,Desgaste natural
+399,33,PUEL900100942,2017-03-31,Proactivo,Pantalla sin imagen
+271,34,PUEL900100291,2004-01-24,Predectivo,Acumulacion de polvo
+132,35,PUEL900100001,2020-04-24,Delectivo,Sistema de audio no funciona
+237,36,PUEL900100455,2009-09-25,Predectivo,Atasco en el mecanismo de pago
+305,37,PUEL900100016,2001-02-26,Delectivo,Lector de tarjetas intermitente
+428,38,PUEL900100333,2002-04-23,Correctivo,Vibracion anormal
+150,39,PUEL900100078,2002-07-18,Preventivo,Sistema de audio no funciona
+275,40,PUEL900100005,2024-04-04,Modificativo,Temperatura mas alta de lo habitual
+306,41,PUEL900100039,2001-09-01,Proactivo,Temperatura mas alta de lo habitual
+197,42,PUEL900100793,2012-05-24,Preventivo,Vibracion anormal
+210,43,PUEL900100109,2004-07-07,Correctivo,Cableado suelto
+181,44,PUEL900100554,2019-02-14,Predectivo,Desgaste natural
+392,45,PUEL900100004,2014-08-06,Delectivo,Acumulacion de polvo
+381,46,PUEL900100007,2005-04-23,Correctivo,Pantalla sin imagen
+63,47,PUEL900100411,2017-03-08,Preventivo,Vibracion anormal
+79,48,PUEL900100578,2001-05-20,Correctivo,Temperatura mas alta de lo habitual
+488,49,PUEL900100107,2012-12-15,Modificativo,Desgaste natural
+133,50,PUEL900100266,2008-02-14,Preventivo,Desgaste natural
+246,51,PUEL900100286,2003-09-02,Proactivo,Acumulacion de polvo
+490,52,PUEL900100217,2018-05-08,Correctivo,Acumulacion de polvo
+360,53,PUEL900100036,2013-02-02,Modificativo,Vibracion anormal
+20,54,PUEL900100276,2006-04-28,Predectivo,Acumulacion de polvo
+381,55,PUEL900100002,2010-03-26,Proactivo,Limpieza y revision preventiva
+421,56,PUEL900100354,2009-03-14,Delectivo,Desgaste natural
+159,57,PUEL900100243,2017-09-24,Modificativo,Sistema de audio no funciona
+69,58,PUEL900100127,2020-09-29,Correctivo,Temperatura mas alta de lo habitual
+382,59,PUEL900100037,2006-07-10,Predectivo,Sistema de audio no funciona
+289,60,PUEL900100633,2008-12-14,Preventivo,Sistema de audio no funciona
+469,61,PUEL900100058,2003-09-15,Proactivo,Acumulacion de polvo
+268,62,PUEL900100263,2023-12-18,Modificativo,Vibracion anormal
+5,63,PUEL900100531,2013-05-30,Predectivo,Vibracion anormal
+174,64,PUEL900100010,2017-11-05,Correctivo,Vibracion anormal
+204,65,PUEL900100399,2019-03-26,Correctivo,Temperatura mas alta de lo habitual
+321,66,PUEL900100091,2021-11-27,Delectivo,Pantalla sin imagen
+86,67,PUEL900100118,2002-08-31,Proactivo,Acumulacion de polvo
+260,68,PUEL900100404,2024-01-03,Proactivo,Sistema de audio no funciona
+267,69,PUEL900100144,2020-06-27,Delectivo,Temperatura mas alta de lo habitual
+457,70,PUEL900100001,2016-02-28,Modificativo,Sistema de audio no funciona
+291,71,PUEL900100377,2010-09-29,Delectivo,Desgaste natural
+52,72,PUEL900100263,2012-09-18,Modificativo,Sistema de audio no funciona
+7,73,PUEL900100037,2002-12-16,Predectivo,Desgaste natural
+147,74,PUEL900100099,2001-03-08,Preventivo,Acumulacion de polvo
+27,75,PUEL900100374,2022-08-19,Modificativo,Limpieza general del gabinete
+158,76,PUEL900100106,2023-04-16,Preventivo,Acumulacion de polvo
+484,77,PUEL900100003,2002-07-03,Proactivo,Vibracion anormal
+63,78,PUEL900100175,2001-12-04,Delectivo,Desgaste natural
+249,79,PUEL900100033,2007-11-08,Predectivo,Pantalla sin imagen
+197,80,PUEL900100037,2019-09-27,Delectivo,Desgaste natural
+96,81,PUEL900100334,2004-03-23,Correctivo,Pantalla sin imagen
+191,82,PUEL900100409,2001-09-19,Preventivo,Acumulacion de polvo
+295,83,PUEL900100111,2010-07-05,Modificativo,Pantalla sin imagen
+350,84,PUEL900100547,2017-08-25,Predectivo,Acumulacion de polvo
+397,85,PUEL900100027,2015-10-10,Predectivo,Sistema de audio no funciona
+139,86,PUEL900100014,2024-03-01,Predectivo,Vibracion anormal
+476,87,PUEL900100389,2013-12-23,Correctivo,Pantalla sin imagen
+495,88,PUEL900100507,2007-04-27,Correctivo,Pantalla sin imagen
+429,89,PUEL900100759,2012-06-19,Delectivo,Acumulacion de polvo
+201,90,PUEL900100614,2004-08-18,Delectivo,Sistema de audio no funciona
+441,91,PUEL900100336,2001-04-08,Predectivo,Acumulacion de polvo
+390,92,PUEL900100020,2019-09-24,Preventivo,Sistema de audio no funciona
+285,93,PUEL900100358,2022-06-04,Modificativo,Botones sin respuesta
+291,94,PUEL900100130,2004-08-07,Preventivo,Pantalla sin imagen
+215,95,PUEL900100231,2022-03-23,Preventivo,Pantalla sin imagen
+152,96,PUEL900100171,2016-02-24,Delectivo,Vibracion anormal
+118,97,PUEL900100361,2020-01-28,Preventivo,Desgaste natural
+488,98,PUEL900100001,2026-06-18,Predectivo,Acumulacion de polvo
+412,99,PUEL900100189,2001-06-23,Delectivo,Pantalla sin imagen
+76,100,PUEL900100157,2019-05-13,Correctivo,Vibracion anormal
+167,101,PUEL900100200,2009-08-04,Preventivo,Sistema de audio no funciona
+166,102,PUEL900100518,2011-02-05,Predectivo,Vibracion anormal
+339,103,PUEL900100002,2014-02-13,Modificativo,Temperatura mas alta de lo habitual
+131,104,PUEL900100518,2001-08-21,Predectivo,Acumulacion de polvo
+50,105,PUEL900100205,2024-02-16,Proactivo,Pantalla sin imagen
+372,106,PUEL900100016,2016-11-22,Preventivo,Acumulacion de polvo
+184,107,PUEL900100082,2014-07-10,Preventivo,Sistema de audio no funciona
+183,108,PUEL900100636,2008-12-08,Preventivo,Temperatura mas alta de lo habitual
+110,109,PUEL900100192,2005-02-17,Preventivo,Vibracion anormal
+138,110,PUEL900100342,2011-12-15,Proactivo,Desgaste natural
+259,111,PUEL900100017,2014-07-20,Proactivo,Desgaste natural
+119,112,PUEL900100019,2026-10-10,Delectivo,Pantalla sin imagen
+160,113,PUEL900100035,2012-03-24,Delectivo,Pantalla sin imagen
+377,114,PUEL900100182,2014-09-16,Correctivo,Acumulacion de polvo
+64,115,PUEL900100029,2025-05-09,Preventivo,Pantalla sin imagen
+333,116,PUEL900100054,2012-05-07,Proactivo,Atasco en el mecanismo de pago
+487,117,PUEL900100001,2001-06-29,Preventivo,Vibracion anormal
+338,118,PUEL900100013,2024-07-04,Proactivo,Sistema de audio no funciona
+405,119,PUEL900100058,2018-03-02,Modificativo,Sistema de audio no funciona
+199,120,PUEL900100708,2009-01-27,Predectivo,Desgaste natural
+35,121,PUEL900100017,2013-07-29,Preventivo,Acumulacion de polvo
+192,122,PUEL900100540,2010-07-26,Correctivo,Temperatura mas alta de lo habitual
+49,123,PUEL900100001,2010-08-19,Delectivo,Desgaste natural
+396,124,PUEL900100501,2010-07-31,Delectivo,Vibracion anormal
+306,125,PUEL900100381,2020-11-14,Proactivo,Acumulacion de polvo
+387,126,PUEL900100255,2003-04-15,Preventivo,Acumulacion de polvo
+443,127,PUEL900100001,2023-04-25,Predectivo,Temperatura mas alta de lo habitual
+340,128,PUEL900100001,2013-11-05,Preventivo,Lector de tarjetas intermitente
+84,129,PUEL900100991,2018-10-09,Predectivo,Pantalla sin imagen
+20,130,PUEL900100544,2003-02-14,Correctivo,Vibracion anormal
+283,131,PUEL900100224,2005-06-25,Delectivo,Vibracion anormal
+25,132,PUEL900100007,2025-08-06,Delectivo,Sistema de audio no funciona
+118,133,PUEL900100229,2011-10-21,Proactivo,Pantalla sin imagen
+187,134,PUEL900100532,2019-12-19,Delectivo,Desgaste natural
+159,135,PUEL900100875,2004-11-06,Predectivo,Sistema de audio no funciona
+405,136,PUEL900100171,2014-10-08,Modificativo,Temperatura mas alta de lo habitual
+268,137,PUEL900100719,2025-03-03,Preventivo,Temperatura mas alta de lo habitual
+216,138,PUEL900100001,2003-05-19,Correctivo,Desgaste natural
+323,139,PUEL900100002,2017-06-11,Predectivo,Vibracion anormal
+311,140,PUEL900100024,2001-03-27,Correctivo,Temperatura mas alta de lo habitual
+440,141,PUEL900100435,2025-01-13,Correctivo,Acumulacion de polvo
+470,142,PUEL900100186,2002-04-22,Modificativo,Temperatura mas alta de lo habitual
+10,143,PUEL900100230,2024-09-06,Correctivo,Vibracion anormal
+427,144,PUEL900100314,2020-02-25,Proactivo,Acumulacion de polvo
+18,145,PUEL900100783,2016-06-30,Modificativo,Desgaste natural
+428,146,PUEL900100020,2014-09-14,Modificativo,Desgaste natural
+180,147,PUEL900100097,2015-08-17,Delectivo,Sistema de audio no funciona
+488,148,PUEL900100444,2006-05-12,Modificativo,Acumulacion de polvo
+477,149,PUEL900100003,2007-07-29,Correctivo,Cableado suelto
+186,150,PUEL900100155,2002-05-18,Correctivo,Acumulacion de polvo
+385,151,PUEL900100003,2005-05-10,Preventivo,Acumulacion de polvo
+201,152,PUEL900100005,2009-01-24,Correctivo,Desgaste natural
+498,153,PUEL900100129,2003-07-22,Delectivo,Vibracion anormal
+24,154,PUEL900100026,2021-04-19,Delectivo,Limpieza y revision preventiva
+419,155,PUEL900100049,2020-10-13,Correctivo,Vibracion anormal
+450,156,PUEL900100001,2024-07-16,Proactivo,Desgaste natural
+361,157,PUEL900100105,2011-10-16,Correctivo,Pantalla sin imagen
+255,158,PUEL900100086,2024-07-31,Preventivo,Pantalla sin imagen
+327,159,PUEL900100079,2024-06-13,Correctivo,Acumulacion de polvo
+222,160,PUEL900100001,2000-12-30,Modificativo,Vibracion anormal
+14,161,PUEL900100213,2017-10-23,Preventivo,Vibracion anormal
+13,162,PUEL900100593,2006-07-17,Delectivo,Desgaste natural
+140,163,PUEL900100812,2022-06-16,Preventivo,Pantalla sin imagen
+298,164,PUEL900100057,2021-05-26,Delectivo,Vibracion anormal
+57,165,PUEL900100509,2024-09-14,Delectivo,Sistema de audio no funciona
+493,166,PUEL900100504,2012-10-06,Predectivo,Acumulacion de polvo
+126,167,PUEL900100006,2018-03-02,Preventivo,Sistema de audio no funciona
+232,168,PUEL900100426,2004-12-03,Correctivo,Acumulacion de polvo
+457,169,PUEL900100398,2004-08-19,Predectivo,Desgaste natural
+335,170,PUEL900100083,2024-10-20,Modificativo,Temperatura mas alta de lo habitual
+229,171,PUEL900100065,2002-12-25,Correctivo,Pantalla sin imagen
+418,172,PUEL900100080,2016-07-24,Modificativo,Vibracion anormal
+4,173,PUEL900100160,2006-11-07,Proactivo,Sistema de audio no funciona
+419,174,PUEL900100002,2014-11-02,Modificativo,Sistema de audio no funciona
+242,175,PUEL900100001,2025-12-24,Predectivo,Desgaste natural
+35,176,PUEL900100623,2019-12-26,Correctivo,Acumulacion de polvo
+325,177,PUEL900100001,2024-03-01,Proactivo,Limpieza general del gabinete
+218,178,PUEL900100463,2018-05-27,Modificativo,Temperatura mas alta de lo habitual
+48,179,PUEL900100020,2012-08-29,Preventivo,Vibracion anormal
+457,180,PUEL900100154,2020-04-27,Delectivo,Pantalla sin imagen
+10,181,PUEL900100360,2015-03-25,Correctivo,Desgaste natural
+348,182,PUEL900100033,2018-04-20,Proactivo,Pantalla sin imagen
+488,183,PUEL900100278,2021-03-01,Correctivo,Desgaste natural
+493,184,PUEL900100110,2013-12-22,Proactivo,Desgaste natural
+374,185,PUEL900100061,2003-05-27,Predectivo,Acumulacion de polvo
+398,186,PUEL900100168,2017-07-16,Proactivo,Pantalla sin imagen
+300,187,PUEL900100687,2014-08-10,Predectivo,Pantalla sin imagen
+490,188,PUEL900100352,2009-03-11,Correctivo,Desgaste natural
+294,189,PUEL900100359,2007-06-02,Preventivo,Acumulacion de polvo
+439,190,PUEL900100001,2005-06-17,Preventivo,Temperatura mas alta de lo habitual
+1,191,PUEL900100058,2004-02-03,Delectivo,Acumulacion de polvo
+262,192,PUEL900100001,2022-06-01,Delectivo,Acumulacion de polvo
+345,193,PUEL900100705,2012-09-07,Predectivo,Sistema de audio no funciona
+496,194,PUEL900100207,2014-04-20,Delectivo,Pantalla sin imagen
+282,195,PUEL900100234,2002-07-16,Correctivo,Sistema de audio no funciona
+68,196,PUEL900100215,2019-07-31,Proactivo,Pantalla sin imagen
+127,197,PUEL900100083,2005-10-13,Modificativo,Sistema de audio no funciona
+462,198,PUEL900100621,2025-03-25,Correctivo,Botones sin respuesta
+369,199,PUEL900100970,2017-08-28,Correctivo,Sistema de audio no funciona
+356,200,PUEL900100051,2022-04-15,Proactivo,Pantalla sin imagen
+490,201,PUEL900100065,2005-12-27,Delectivo,Desgaste natural
+83,202,PUEL900100148,2020-10-14,Predectivo,Temperatura mas alta de lo habitual
+227,203,PUEL900100015,2019-04-23,Delectivo,Atasco en el mecanismo de pago
+277,204,PUEL900100129,2001-07-29,Delectivo,Pantalla sin imagen
+499,205,PUEL900100013,2023-09-08,Predectivo,Pantalla sin imagen
+318,206,PUEL900100090,2024-02-07,Proactivo,Temperatura mas alta de lo habitual
+239,207,PUEL900100185,2021-12-31,Proactivo,Temperatura mas alta de lo habitual
+237,208,PUEL900100627,2014-12-07,Correctivo,Vibracion anormal
+308,209,PUEL900100010,2012-01-10,Predectivo,Lector de tarjetas intermitente
+164,210,PUEL900100090,2013-08-02,Proactivo,Acumulacion de polvo
+327,211,PUEL900100232,2015-07-05,Preventivo,Pantalla sin imagen
+201,212,PUEL900100003,2005-09-12,Delectivo,Acumulacion de polvo
+150,213,PUEL900100226,2008-04-04,Delectivo,Pantalla sin imagen
+92,214,PUEL900100069,2002-07-04,Delectivo,Desgaste natural
+238,215,PUEL900100001,2017-08-16,Preventivo,Desgaste natural
+157,216,PUEL900100011,2018-11-03,Preventivo,Sistema de audio no funciona
+134,217,PUEL900100016,2005-12-27,Modificativo,Vibracion anormal
+487,218,PUEL900100115,2002-08-21,Proactivo,Pantalla sin imagen
+221,219,PUEL900100109,2016-07-04,Predectivo,Vibracion anormal
+495,220,PUEL900100052,2001-11-21,Correctivo,Desgaste natural
+398,221,PUEL900100127,2012-12-24,Proactivo,Desgaste natural
+91,222,PUEL900100306,2011-07-21,Predectivo,Pantalla sin imagen
+368,223,PUEL900100032,2009-06-19,Proactivo,Vibracion anormal
+455,224,PUEL900100211,2016-06-09,Correctivo,Pantalla sin imagen
+409,225,PUEL900100077,2019-11-28,Proactivo,Desgaste natural
+368,226,PUEL900100011,2023-03-18,Delectivo,Temperatura mas alta de lo habitual
+185,227,PUEL900100228,2026-04-24,Correctivo,Vibracion anormal
+204,228,PUEL900100256,2025-11-30,Delectivo,Acumulacion de polvo
+83,229,PUEL900100483,2019-07-09,Proactivo,Vibracion anormal
+458,230,PUEL900100052,2024-04-02,Proactivo,Sistema de audio no funciona
+445,231,PUEL900100123,2023-03-20,Predectivo,Pantalla sin imagen
+494,232,PUEL900100144,2007-04-23,Delectivo,Acumulacion de polvo
+489,233,PUEL900100011,2008-12-23,Correctivo,Acumulacion de polvo
+352,234,PUEL900100316,2010-07-06,Proactivo,Sistema de audio no funciona
+174,235,PUEL900100946,2026-03-01,Delectivo,Acumulacion de polvo
+298,236,PUEL900100010,2023-10-05,Correctivo,Temperatura mas alta de lo habitual
+231,237,PUEL900100001,2011-04-23,Preventivo,Sistema de audio no funciona
+184,238,PUEL900100477,2007-12-24,Modificativo,Vibracion anormal
+304,239,PUEL900100010,2018-08-10,Proactivo,Acumulacion de polvo
+466,240,PUEL900100308,2019-11-16,Proactivo,Vibracion anormal
+99,241,PUEL900100002,2018-01-29,Delectivo,Vibracion anormal
+108,242,PUEL900100285,2022-10-27,Proactivo,Vibracion anormal
+192,243,PUEL900100001,2017-12-10,Delectivo,Pantalla sin imagen
+407,244,PUEL900100085,2021-12-07,Modificativo,Acumulacion de polvo
+358,245,PUEL900100375,2021-05-29,Proactivo,Vibracion anormal
+167,246,PUEL900100015,2023-05-12,Correctivo,Temperatura mas alta de lo habitual
+332,247,PUEL900100005,2016-05-15,Delectivo,Desgaste natural
+99,248,PUEL900100673,2017-06-23,Correctivo,Vibracion anormal
+173,249,PUEL900100082,2002-08-24,Correctivo,Temperatura mas alta de lo habitual
+431,250,PUEL900100353,2003-09-16,Proactivo,Temperatura mas alta de lo habitual
+259,251,PUEL900100006,2011-11-14,Correctivo,Pantalla sin imagen
+476,252,PUEL900100253,2022-02-15,Preventivo,Pantalla sin imagen
+196,253,PUEL900100611,2010-09-02,Correctivo,Acumulacion de polvo
+371,254,PUEL900100284,2013-05-14,Delectivo,Acumulacion de polvo
+206,255,PUEL900100001,2015-08-14,Preventivo,Desgaste natural
+438,256,PUEL900100011,2002-12-12,Proactivo,Desgaste natural
+26,257,PUEL900100344,2002-05-11,Predectivo,Vibracion anormal
+71,258,PUEL900100441,2020-10-18,Delectivo,Acumulacion de polvo
+498,259,PUEL900100116,2019-08-30,Predectivo,Cableado suelto
+408,260,PUEL900100055,2007-08-26,Delectivo,Sistema de audio no funciona
+253,261,PUEL900100915,2019-11-05,Predectivo,Temperatura mas alta de lo habitual
+257,262,PUEL900100145,2008-02-19,Proactivo,Limpieza y revision preventiva
+37,263,PUEL900100431,2005-05-25,Delectivo,Temperatura mas alta de lo habitual
+81,264,PUEL900100460,2024-10-20,Delectivo,Acumulacion de polvo
+484,265,PUEL900100026,2009-01-29,Correctivo,Limpieza general del gabinete
+389,266,PUEL900100223,2019-08-22,Delectivo,Vibracion anormal
+426,267,PUEL900100168,2012-07-19,Proactivo,Sistema de audio no funciona
+457,268,PUEL900100001,2025-05-17,Modificativo,Vibracion anormal
+47,269,PUEL900100018,2015-01-18,Preventivo,Acumulacion de polvo
+279,270,PUEL900100015,2009-08-01,Predectivo,Pantalla sin imagen
+148,271,PUEL900100059,2001-02-23,Preventivo,Acumulacion de polvo
+238,272,PUEL900100103,2004-02-15,Preventivo,Pantalla sin imagen
+470,273,PUEL900100003,2008-01-21,Proactivo,Desgaste natural
+20,274,PUEL900100001,2018-11-01,Preventivo,Desgaste natural
+230,275,PUEL900100392,2021-09-09,Modificativo,Acumulacion de polvo
+111,276,PUEL900100037,2004-04-19,Preventivo,Vibracion anormal
+396,277,PUEL900100039,2006-11-11,Proactivo,Desgaste natural
+260,278,PUEL900100005,2021-02-17,Delectivo,Temperatura mas alta de lo habitual
+364,279,PUEL900100554,2025-08-17,Correctivo,Desgaste natural
+158,280,PUEL900100010,2003-01-04,Preventivo,Sistema de audio no funciona
+108,281,PUEL900100060,2013-07-03,Delectivo,Temperatura mas alta de lo habitual
+402,282,PUEL900100088,2025-10-03,Predectivo,Vibracion anormal
+94,283,PUEL900100730,2001-06-20,Preventivo,Desgaste natural
+125,284,PUEL900100748,2025-04-29,Correctivo,Pantalla sin imagen
+240,285,PUEL900100007,2022-05-12,Proactivo,Vibracion anormal
+450,286,PUEL900100007,2016-01-13,Modificativo,Acumulacion de polvo
+416,287,PUEL900100392,2004-09-22,Correctivo,Sistema de audio no funciona
+139,288,PUEL900100028,2008-04-25,Predectivo,Temperatura mas alta de lo habitual
+201,289,PUEL900100086,2010-01-25,Preventivo,Vibracion anormal
+141,290,PUEL900100650,2002-08-23,Proactivo,Desgaste natural
+257,291,PUEL900100077,2007-02-24,Correctivo,Sistema de audio no funciona
+156,292,PUEL900100178,2002-11-28,Delectivo,Temperatura mas alta de lo habitual
+99,293,PUEL900100044,2011-08-13,Correctivo,Sistema de audio no funciona
+25,294,PUEL900100392,2022-05-14,Proactivo,Botones sin respuesta
+246,295,PUEL900100883,2014-11-17,Proactivo,Acumulacion de polvo
+317,296,PUEL900100016,2009-07-18,Predectivo,Vibracion anormal
+86,297,PUEL900100001,2021-10-21,Predectivo,Temperatura mas alta de lo habitual
+327,298,PUEL900100001,2021-05-14,Proactivo,Atasco en el mecanismo de pago
+495,299,PUEL900100001,2026-01-29,Proactivo,Acumulacion de polvo
+284,300,PUEL900100679,2002-01-22,Correctivo,Vibracion anormal
+422,301,PUEL900100147,2019-11-06,Modificativo,Lector de tarjetas intermitente
+164,302,PUEL900100450,2013-09-18,Predectivo,Vibracion anormal
+235,303,PUEL900100124,2023-05-08,Correctivo,Acumulacion de polvo
+267,304,PUEL900100028,2002-02-10,Delectivo,Vibracion anormal
+122,305,PUEL900100013,2024-05-12,Delectivo,Sistema de audio no funciona
+492,306,PUEL900100252,2022-01-30,Predectivo,Vibracion anormal
+487,307,PUEL900100796,2015-12-05,Proactivo,Desgaste natural
+390,308,PUEL900100052,2002-10-13,Predectivo,Desgaste natural
+163,309,PUEL900100066,2023-03-24,Correctivo,Temperatura mas alta de lo habitual
+330,310,PUEL900100049,2014-02-11,Correctivo,Pantalla sin imagen
+305,311,PUEL900100125,2007-06-17,Preventivo,Acumulacion de polvo
+76,312,PUEL900100004,2013-10-09,Correctivo,Desgaste natural
+110,313,PUEL900100179,2003-09-08,Delectivo,Sistema de audio no funciona
+358,314,PUEL900100028,2026-05-30,Proactivo,Sistema de audio no funciona
+143,315,PUEL900100529,2020-08-01,Predectivo,Temperatura mas alta de lo habitual
+349,316,PUEL900100001,2005-12-27,Correctivo,Pantalla sin imagen
+491,317,PUEL900100802,2009-11-07,Preventivo,Temperatura mas alta de lo habitual
+120,318,PUEL900100231,2009-02-28,Predectivo,Pantalla sin imagen
+248,319,PUEL900100053,2014-10-27,Correctivo,Desgaste natural
+69,320,PUEL900100507,2015-12-06,Delectivo,Temperatura mas alta de lo habitual
+258,321,PUEL900100027,2005-10-31,Predectivo,Temperatura mas alta de lo habitual
+464,322,PUEL900100056,2005-10-11,Preventivo,Temperatura mas alta de lo habitual
+449,323,PUEL900100297,2009-11-29,Correctivo,Desgaste natural
+366,324,PUEL900100001,2024-12-21,Predectivo,Vibracion anormal
+385,325,PUEL900100055,2001-01-27,Delectivo,Acumulacion de polvo
+25,326,PUEL900100469,2025-05-23,Modificativo,Temperatura mas alta de lo habitual
+153,327,PUEL900100409,2007-06-03,Correctivo,Vibracion anormal
+35,328,PUEL900100001,2015-11-09,Preventivo,Acumulacion de polvo
+302,329,PUEL900100924,2022-05-01,Correctivo,Desgaste natural
+494,330,PUEL900100001,2013-06-29,Predectivo,Pantalla sin imagen
+91,331,PUEL900100034,2011-05-24,Proactivo,Cableado suelto
+375,332,PUEL900100016,2017-08-03,Delectivo,Limpieza y revision preventiva
+103,333,PUEL900100049,2009-06-12,Correctivo,Acumulacion de polvo
+481,334,PUEL900100315,2020-02-20,Delectivo,Limpieza general del gabinete
+430,335,PUEL900100221,2004-07-26,Predectivo,Desgaste natural
+495,336,PUEL900100100,2023-06-11,Preventivo,Desgaste natural
+350,337,PUEL900100662,2008-08-13,Delectivo,Pantalla sin imagen
+225,338,PUEL900100397,2025-02-04,Proactivo,Acumulacion de polvo
+410,339,PUEL900100437,2004-08-16,Preventivo,Acumulacion de polvo
+411,340,PUEL900100001,2014-06-26,Preventivo,Pantalla sin imagen
+463,341,PUEL900100001,2003-08-02,Delectivo,Vibracion anormal
+465,342,PUEL900100133,2009-09-22,Delectivo,Pantalla sin imagen
+48,343,PUEL900100121,2007-07-27,Correctivo,Vibracion anormal
+453,344,PUEL900100783,2017-06-13,Delectivo,Sistema de audio no funciona
+139,345,PUEL900100061,2020-07-27,Preventivo,Pantalla sin imagen
+46,346,PUEL900100550,2011-07-10,Modificativo,Sistema de audio no funciona
+356,347,PUEL900100001,2025-08-07,Predectivo,Vibracion anormal
+482,348,PUEL900100214,2023-12-29,Preventivo,Desgaste natural
+451,349,PUEL900100308,2001-05-21,Modificativo,Desgaste natural
+18,350,PUEL900100923,2010-06-25,Proactivo,Vibracion anormal
+483,351,PUEL900100645,2007-06-21,Preventivo,Sistema de audio no funciona
+265,352,PUEL900100253,2002-04-09,Proactivo,Temperatura mas alta de lo habitual
+259,353,PUEL900100012,2021-01-13,Preventivo,Pantalla sin imagen
+441,354,PUEL900100526,2024-08-23,Predectivo,Pantalla sin imagen
+5,355,PUEL900100429,2016-07-02,Correctivo,Temperatura mas alta de lo habitual
+79,356,PUEL900100988,2022-03-12,Preventivo,Pantalla sin imagen
+261,357,PUEL900100003,2009-12-21,Correctivo,Sistema de audio no funciona
+342,358,PUEL900100551,2002-11-04,Preventivo,Acumulacion de polvo
+269,359,PUEL900100768,2001-10-22,Preventivo,Temperatura mas alta de lo habitual
+66,360,PUEL900100001,2012-07-15,Delectivo,Acumulacion de polvo
+181,361,PUEL900100828,2024-01-21,Modificativo,Pantalla sin imagen
+230,362,PUEL900100447,2026-03-21,Correctivo,Desgaste natural
+485,363,PUEL900100003,2018-06-29,Proactivo,Sistema de audio no funciona
+479,364,PUEL900100321,2025-12-22,Correctivo,Acumulacion de polvo
+388,365,PUEL900100372,2017-02-10,Predectivo,Acumulacion de polvo
+450,366,PUEL900100406,2016-09-02,Correctivo,Botones sin respuesta
+476,367,PUEL900100733,2002-08-09,Predectivo,Desgaste natural
+38,368,PUEL900100261,2006-03-03,Delectivo,Vibracion anormal
+314,369,PUEL900100151,2012-06-11,Modificativo,Vibracion anormal
+124,370,PUEL900100085,2021-07-06,Predectivo,Vibracion anormal
+258,371,PUEL900100504,2008-06-27,Proactivo,Pantalla sin imagen
+453,372,PUEL900100038,2018-02-16,Correctivo,Temperatura mas alta de lo habitual
+407,373,PUEL900100001,2015-01-15,Proactivo,Acumulacion de polvo
+416,374,PUEL900100694,2005-04-07,Proactivo,Temperatura mas alta de lo habitual
+389,375,PUEL900100001,2013-07-18,Predectivo,Desgaste natural
+138,376,PUEL900100422,2016-08-11,Modificativo,Sistema de audio no funciona
+496,377,PUEL900100021,2017-02-08,Correctivo,Sistema de audio no funciona
+425,378,PUEL900100297,2025-07-30,Delectivo,Acumulacion de polvo
+140,379,PUEL900100004,2004-04-18,Correctivo,Temperatura mas alta de lo habitual
+409,380,PUEL900100005,2017-05-26,Delectivo,Temperatura mas alta de lo habitual
+130,381,PUEL900100075,2006-07-16,Delectivo,Pantalla sin imagen
+285,382,PUEL900100295,2023-11-08,Correctivo,Desgaste natural
+245,383,PUEL900100073,2005-09-22,Modificativo,Pantalla sin imagen
+441,384,PUEL900100958,2008-05-22,Correctivo,Temperatura mas alta de lo habitual
+364,385,PUEL900100002,2007-08-13,Preventivo,Desgaste natural
+429,386,PUEL900100900,2016-06-25,Delectivo,Acumulacion de polvo
+446,387,PUEL900100028,2009-07-09,Preventivo,Temperatura mas alta de lo habitual
+53,388,PUEL900100876,2004-10-22,Predectivo,Sistema de audio no funciona
+110,389,PUEL900100589,2007-02-09,Preventivo,Vibracion anormal
+413,390,PUEL900100866,2012-08-19,Proactivo,Sistema de audio no funciona
+269,391,PUEL900100287,2001-10-19,Delectivo,Desgaste natural
+353,392,PUEL900100003,2014-08-13,Preventivo,Temperatura mas alta de lo habitual
+340,393,PUEL900100472,2009-11-28,Proactivo,Pantalla sin imagen
+311,394,PUEL900100139,2018-06-20,Correctivo,Temperatura mas alta de lo habitual
+414,395,PUEL900100012,2018-09-07,Delectivo,Pantalla sin imagen
+173,396,PUEL900100003,2017-11-06,Predectivo,Sistema de audio no funciona
+266,397,PUEL900100007,2000-12-24,Preventivo,Acumulacion de polvo
+436,398,PUEL900100306,2020-03-28,Predectivo,Desgaste natural
+493,399,PUEL900100001,2010-02-16,Modificativo,Acumulacion de polvo
+333,400,PUEL900100257,2005-12-18,Proactivo,Desgaste natural
+324,401,PUEL900100003,2012-10-28,Proactivo,Temperatura mas alta de lo habitual
+374,402,PUEL900100005,2010-05-23,Predectivo,Atasco en el mecanismo de pago
+153,403,PUEL900100001,2011-04-10,Correctivo,Sistema de audio no funciona
+64,404,PUEL900100458,2022-04-14,Predectivo,Desgaste natural
+204,405,PUEL900100649,2024-01-03,Correctivo,Lector de tarjetas intermitente
+331,406,PUEL900100195,2008-09-13,Predectivo,Temperatura mas alta de lo habitual
+299,407,PUEL900100256,2024-12-03,Correctivo,Vibracion anormal
+424,408,PUEL900100240,2016-07-11,Predectivo,Temperatura mas alta de lo habitual
+435,409,PUEL900100054,2011-09-23,Delectivo,Temperatura mas alta de lo habitual
+73,410,PUEL900100758,2013-04-12,Modificativo,Cableado suelto
+440,411,PUEL900100208,2003-09-26,Proactivo,Desgaste natural
+143,412,PUEL900100014,2011-08-06,Modificativo,Temperatura mas alta de lo habitual
+148,413,PUEL900100008,2003-07-24,Preventivo,Limpieza y revision preventiva
+414,414,PUEL900100069,2004-06-04,Preventivo,Vibracion anormal
+423,415,PUEL900100047,2015-09-16,Preventivo,Sistema de audio no funciona
+52,416,PUEL900100001,2011-10-08,Predectivo,Vibracion anormal
+404,417,PUEL900100277,2014-11-13,Correctivo,Temperatura mas alta de lo habitual
+189,418,PUEL900100296,2005-04-30,Predectivo,Sistema de audio no funciona
+16,419,PUEL900100018,2002-07-29,Correctivo,Acumulacion de polvo
+434,420,PUEL900100676,2007-01-21,Modificativo,Acumulacion de polvo
+286,421,PUEL900100001,2005-09-08,Preventivo,Vibracion anormal
+349,422,PUEL900100588,2022-11-11,Delectivo,Acumulacion de polvo
+110,423,PUEL900100003,2001-09-07,Delectivo,Sistema de audio no funciona
+91,424,PUEL900100276,2014-06-02,Predectivo,Temperatura mas alta de lo habitual
+234,425,PUEL900100310,2004-02-16,Modificativo,Desgaste natural
+2,426,PUEL900100294,2009-04-06,Correctivo,Vibracion anormal
+429,427,PUEL900100001,2006-09-30,Predectivo,Vibracion anormal
+201,428,PUEL900100053,2022-02-09,Proactivo,Acumulacion de polvo
+305,429,PUEL900100760,2006-12-16,Preventivo,Limpieza general del gabinete
+9,430,PUEL900100810,2016-02-23,Correctivo,Temperatura mas alta de lo habitual
+189,431,PUEL900100651,2018-08-04,Proactivo,Pantalla sin imagen
+204,432,PUEL900100005,2003-01-19,Predectivo,Pantalla sin imagen
+372,433,PUEL900100088,2026-09-17,Correctivo,Vibracion anormal
+80,434,PUEL900100192,2006-08-26,Correctivo,Sistema de audio no funciona
+329,435,PUEL900100016,2004-09-03,Delectivo,Botones sin respuesta
+332,436,PUEL900100025,2020-04-28,Preventivo,Temperatura mas alta de lo habitual
+365,437,PUEL900100016,2017-09-25,Predectivo,Sistema de audio no funciona
+109,438,PUEL900100582,2018-08-26,Delectivo,Pantalla sin imagen
+52,439,PUEL900100057,2008-07-27,Preventivo,Pantalla sin imagen
+449,440,PUEL900100548,2004-12-12,Predectivo,Temperatura mas alta de lo habitual
+196,441,PUEL900100899,2004-11-11,Preventivo,Vibracion anormal
+471,442,PUEL900100001,2019-12-24,Correctivo,Temperatura mas alta de lo habitual
+423,443,PUEL900100091,2019-02-17,Modificativo,Sistema de audio no funciona
+340,444,PUEL900100127,2015-01-19,Preventivo,Acumulacion de polvo
+219,445,PUEL900100005,2005-08-28,Delectivo,Vibracion anormal
+148,446,PUEL900100248,2005-04-11,Proactivo,Desgaste natural
+208,447,PUEL900100056,2024-12-13,Modificativo,Atasco en el mecanismo de pago
+178,448,PUEL900100350,2001-10-01,Modificativo,Temperatura mas alta de lo habitual
+85,449,PUEL900100034,2016-01-25,Preventivo,Pantalla sin imagen
+97,450,PUEL900100240,2004-03-02,Delectivo,Acumulacion de polvo
+125,451,PUEL900100190,2014-01-20,Delectivo,Sistema de audio no funciona
+92,452,PUEL900100026,2007-12-30,Correctivo,Desgaste natural
+79,453,PUEL900100014,2002-02-09,Modificativo,Acumulacion de polvo
+488,454,PUEL900100305,2010-04-15,Proactivo,Temperatura mas alta de lo habitual
+405,455,PUEL900100820,2026-02-06,Preventivo,Sistema de audio no funciona
+484,456,PUEL900100086,2022-11-14,Modificativo,Temperatura mas alta de lo habitual
+321,457,PUEL900100672,2019-01-23,Modificativo,Temperatura mas alta de lo habitual
+349,458,PUEL900100111,2004-04-24,Preventivo,Acumulacion de polvo
+410,459,PUEL900100072,2012-02-25,Predectivo,Pantalla sin imagen
+206,460,PUEL900100013,2017-05-30,Delectivo,Lector de tarjetas intermitente
+404,461,PUEL900100121,2002-07-09,Predectivo,Temperatura mas alta de lo habitual
+11,462,PUEL900100496,2010-10-16,Preventivo,Acumulacion de polvo
+440,463,PUEL900100586,2018-02-24,Predectivo,Vibracion anormal
+46,464,PUEL900100652,2018-01-16,Proactivo,Temperatura mas alta de lo habitual
+60,465,PUEL900100004,2000-12-25,Modificativo,Pantalla sin imagen
+73,466,PUEL900100060,2017-04-05,Preventivo,Vibracion anormal
+53,467,PUEL900100759,2005-02-17,Correctivo,Vibracion anormal
+209,468,PUEL900100001,2025-12-18,Modificativo,Sistema de audio no funciona
+2,469,PUEL900100297,2014-05-24,Correctivo,Temperatura mas alta de lo habitual
+193,470,PUEL900100881,2018-05-03,Proactivo,Sistema de audio no funciona
+296,471,PUEL900100278,2004-11-07,Modificativo,Temperatura mas alta de lo habitual
+170,472,PUEL900100003,2013-08-29,Proactivo,Sistema de audio no funciona
+257,473,PUEL900100086,2004-02-14,Modificativo,Vibracion anormal
+55,474,PUEL900100001,2014-09-15,Predectivo,Acumulacion de polvo
+51,475,PUEL900100001,2003-01-09,Correctivo,Desgaste natural
+284,476,PUEL900100001,2004-09-10,Preventivo,Vibracion anormal
+135,477,PUEL900100348,2017-03-15,Preventivo,Cableado suelto
+198,478,PUEL900100003,2018-12-29,Preventivo,Temperatura mas alta de lo habitual
+60,479,PUEL900100133,2014-02-26,Correctivo,Desgaste natural
+147,480,PUEL900100024,2001-12-04,Modificativo,Limpieza y revision preventiva
+15,481,PUEL900100029,2019-07-25,Correctivo,Vibracion anormal
+121,482,PUEL900100003,2012-12-31,Predectivo,Vibracion anormal
+102,483,PUEL900100804,2003-12-29,Delectivo,Pantalla sin imagen
+94,484,PUEL900100006,2024-09-26,Preventivo,Temperatura mas alta de lo habitual
+478,485,PUEL900100001,2020-11-19,Preventivo,Acumulacion de polvo
+416,486,PUEL900100527,2003-02-10,Delectivo,Vibracion anormal
+130,487,PUEL900100001,2017-08-06,Correctivo,Temperatura mas alta de lo habitual
+318,488,PUEL900100001,2002-11-06,Correctivo,Sistema de audio no funciona
+262,489,PUEL900100207,2022-02-27,Proactivo,Sistema de audio no funciona
+173,490,PUEL900100833,2006-05-02,Modificativo,Desgaste natural
+315,491,PUEL900100570,2003-11-02,Correctivo,Pantalla sin imagen
+122,492,PUEL900100719,2017-08-20,Modificativo,Acumulacion de polvo
+191,493,PUEL900100003,2001-01-14,Preventivo,Sistema de audio no funciona
+329,494,PUEL900100599,2016-10-22,Delectivo,Sistema de audio no funciona
+29,495,PUEL900100011,2011-10-21,Delectivo,Limpieza general del gabinete
+393,496,PUEL900100020,2018-12-14,Predectivo,Sistema de audio no funciona
+223,497,PUEL900100529,2007-10-06,Proactivo,Pantalla sin imagen
+393,498,PUEL900100047,2017-07-25,Modificativo,Temperatura mas alta de lo habitual
+182,499,PUEL900100018,2012-12-28,Proactivo,Desgaste natural
+96,500,PUEL900100121,2018-11-11,Preventivo,Sistema de audio no funciona
+314,501,PUEL900100001,2001-05-16,Correctivo,Acumulacion de polvo
+363,502,PUEL900100400,2023-10-27,Proactivo,Vibracion anormal
+170,503,PUEL900100404,2019-03-04,Preventivo,Pantalla sin imagen
+442,504,PUEL900100431,2004-01-13,Preventivo,Temperatura mas alta de lo habitual
+477,505,PUEL900100425,2021-01-26,Delectivo,Botones sin respuesta
+39,506,PUEL900100232,2019-03-13,Proactivo,Vibracion anormal
+450,507,PUEL900100283,2025-10-07,Correctivo,Vibracion anormal
+412,508,PUEL900100015,2014-08-19,Proactivo,Temperatura mas alta de lo habitual
+379,509,PUEL900100112,2019-10-18,Delectivo,Atasco en el mecanismo de pago
+10,510,PUEL900100856,2019-09-13,Proactivo,Pantalla sin imagen
+289,511,PUEL900100076,2022-01-05,Preventivo,Temperatura mas alta de lo habitual
+172,512,PUEL900100143,2025-10-26,Correctivo,Lector de tarjetas intermitente
+413,513,PUEL900100514,2010-08-25,Proactivo,Pantalla sin imagen
+344,514,PUEL900100034,2003-03-03,Preventivo,Sistema de audio no funciona
+468,515,PUEL900100174,2022-12-14,Predectivo,Pantalla sin imagen
+424,516,PUEL900100041,2024-06-17,Modificativo,Pantalla sin imagen
+319,517,PUEL900100597,2022-01-11,Proactivo,Pantalla sin imagen
+173,518,PUEL900100050,2015-01-23,Modificativo,Desgaste natural
+480,519,PUEL900100001,2003-01-25,Proactivo,Vibracion anormal
+218,520,PUEL900100001,2013-03-20,Correctivo,Vibracion anormal
+445,521,PUEL900100581,2026-06-01,Preventivo,Sistema de audio no funciona
+484,522,PUEL900100001,2026-10-18,Correctivo,Acumulacion de polvo
+362,523,PUEL900100733,2005-02-21,Predectivo,Vibracion anormal
+323,524,PUEL900100172,2013-09-23,Delectivo,Temperatura mas alta de lo habitual
+105,525,PUEL900100035,2024-05-30,Preventivo,Temperatura mas alta de lo habitual
+368,526,PUEL900100251,2013-04-03,Delectivo,Acumulacion de polvo
+289,527,PUEL900100001,2008-05-08,Modificativo,Sistema de audio no funciona
+64,528,PUEL900100212,2003-03-14,Delectivo,Temperatura mas alta de lo habitual
+343,529,PUEL900100206,2001-11-30,Preventivo,Temperatura mas alta de lo habitual
+409,530,PUEL900100032,2004-08-30,Delectivo,Pantalla sin imagen
+472,531,PUEL900100004,2013-03-26,Correctivo,Temperatura mas alta de lo habitual
+3,532,PUEL900100061,2013-08-12,Predectivo,Temperatura mas alta de lo habitual
+71,533,PUEL900100008,2016-10-27,Proactivo,Sistema de audio no funciona
+157,534,PUEL900100478,2015-04-21,Modificativo,Temperatura mas alta de lo habitual
+364,535,PUEL900100239,2002-11-19,Proactivo,Pantalla sin imagen
+86,536,PUEL900100116,2010-03-31,Predectivo,Temperatura mas alta de lo habitual
+283,537,PUEL900100666,2011-05-11,Correctivo,Sistema de audio no funciona
+63,538,PUEL900100533,2017-04-22,Proactivo,Cableado suelto
+121,539,PUEL900100780,2007-11-10,Preventivo,Vibracion anormal
+461,540,PUEL900100525,2012-11-03,Delectivo,Sistema de audio no funciona
+434,541,PUEL900100004,2025-08-18,Delectivo,Limpieza y revision preventiva
+152,542,PUEL900100001,2005-05-14,Modificativo,Sistema de audio no funciona
+94,543,PUEL900100953,2002-03-18,Preventivo,Limpieza general del gabinete
+135,544,PUEL900100071,2017-04-25,Correctivo,Pantalla sin imagen
+61,545,PUEL900100849,2010-01-08,Proactivo,Temperatura mas alta de lo habitual
+264,546,PUEL900100348,2019-12-29,Correctivo,Sistema de audio no funciona
+458,547,PUEL900100399,2004-12-07,Proactivo,Vibracion anormal
+187,548,PUEL900100099,2023-08-30,Predectivo,Vibracion anormal
+377,549,PUEL900100053,2024-06-05,Preventivo,Sistema de audio no funciona
+389,550,PUEL900100003,2023-11-14,Delectivo,Desgaste natural
+110,551,PUEL900100096,2005-05-02,Proactivo,Pantalla sin imagen
+467,552,PUEL900100832,2004-06-05,Modificativo,Temperatura mas alta de lo habitual
+102,553,PUEL900100030,2019-12-22,Predectivo,Sistema de audio no funciona
+236,554,PUEL900100043,2015-12-29,Delectivo,Temperatura mas alta de lo habitual
+255,555,PUEL900100494,2012-03-21,Preventivo,Vibracion anormal
+10,556,PUEL900100967,2024-11-14,Modificativo,Vibracion anormal
+438,557,PUEL900100034,2022-11-29,Delectivo,Desgaste natural
+414,558,PUEL900100030,2021-01-31,Delectivo,Pantalla sin imagen
+49,559,PUEL900100942,2001-04-06,Predectivo,Botones sin respuesta
+258,560,PUEL900100258,2012-01-25,Predectivo,Vibracion anormal
+120,561,PUEL900100001,2021-07-08,Predectivo,Desgaste natural
+76,562,PUEL900100025,2023-11-25,Modificativo,Desgaste natural
+326,563,PUEL900100899,2015-07-25,Modificativo,Pantalla sin imagen
+1,564,PUEL900100987,2007-11-04,Modificativo,Acumulacion de polvo
+193,565,PUEL900100099,2008-02-01,Delectivo,Vibracion anormal
+393,566,PUEL900100110,2017-03-02,Preventivo,Pantalla sin imagen
+228,567,PUEL900100335,2005-08-17,Correctivo,Temperatura mas alta de lo habitual
+33,568,PUEL900100110,2005-06-29,Proactivo,Vibracion anormal
+239,569,PUEL900100264,2022-07-06,Delectivo,Sistema de audio no funciona
+25,570,PUEL900100222,2009-05-01,Modificativo,Acumulacion de polvo
+150,571,PUEL900100215,2009-08-25,Preventivo,Sistema de audio no funciona
+167,572,PUEL900100282,2008-05-27,Predectivo,Atasco en el mecanismo de pago
+34,573,PUEL900100093,2021-07-07,Proactivo,Sistema de audio no funciona
+255,574,PUEL900100031,2018-07-02,Modificativo,Acumulacion de polvo
+167,575,PUEL900100007,2001-02-05,Preventivo,Temperatura mas alta de lo habitual
+323,576,PUEL900100001,2004-03-14,Modificativo,Desgaste natural
+387,577,PUEL900100002,2001-11-05,Preventivo,Desgaste natural
+147,578,PUEL900100050,2008-09-15,Preventivo,Temperatura mas alta de lo habitual
+350,579,PUEL900100414,2023-06-09,Predectivo,Vibracion anormal
+173,580,PUEL900100068,2008-02-29,Correctivo,Acumulacion de polvo
+80,581,PUEL900100947,2020-04-07,Preventivo,Acumulacion de polvo
+428,582,PUEL900100306,2015-07-07,Predectivo,Acumulacion de polvo
+232,583,PUEL900100003,2016-02-09,Delectivo,Pantalla sin imagen
+256,584,PUEL900100995,2019-08-24,Preventivo,Pantalla sin imagen
+246,585,PUEL900100001,2011-11-11,Correctivo,Vibracion anormal
+150,586,PUEL900100060,2012-05-05,Modificativo,Temperatura mas alta de lo habitual
+255,587,PUEL900100001,2014-04-28,Correctivo,Pantalla sin imagen
+103,588,PUEL900100358,2014-12-10,Proactivo,Acumulacion de polvo
+118,589,PUEL900100014,2015-07-24,Correctivo,Pantalla sin imagen
+457,590,PUEL900100368,2013-04-05,Proactivo,Vibracion anormal
+204,591,PUEL900100001,2006-06-02,Correctivo,Lector de tarjetas intermitente
+244,592,PUEL900100305,2008-02-03,Proactivo,Temperatura mas alta de lo habitual
+403,593,PUEL900100006,2005-01-05,Preventivo,Desgaste natural
+359,594,PUEL900100045,2022-05-10,Correctivo,Temperatura mas alta de lo habitual
+5,595,PUEL900100354,2020-04-10,Correctivo,Vibracion anormal
+24,596,PUEL900100014,2005-07-28,Preventivo,Acumulacion de polvo
+199,597,PUEL900100002,2007-05-10,Proactivo,Sistema de audio no funciona
+197,598,PUEL900100253,2007-09-30,Modificativo,Temperatura mas alta de lo habitual
+106,599,PUEL900100889,2007-10-08,Correctivo,Sistema de audio no funciona
+364,600,PUEL900100005,2002-01-29,Proactivo,Pantalla sin imagen
+303,601,PUEL900100006,2017-10-24,Delectivo,Cableado suelto
+461,602,PUEL900100137,2005-05-29,Delectivo,Limpieza y revision preventiva
+240,603,PUEL900100039,2015-10-25,Proactivo,Pantalla sin imagen
+266,604,PUEL900100945,2011-09-14,Predectivo,Vibracion anormal
+127,605,PUEL900100752,2003-08-28,Modificativo,Sistema de audio no funciona
+216,606,PUEL900100076,2025-06-06,Predectivo,Limpieza general del gabinete
+385,607,PUEL900100794,2020-09-25,Predectivo,Temperatura mas alta de lo habitual
+484,608,PUEL900100018,2011-10-08,Proactivo,Vibracion anormal
+17,609,PUEL900100097,2010-02-02,Proactivo,Sistema de audio no funciona
+475,610,PUEL900100118,2024-09-30,Correctivo,Acumulacion de polvo
+394,611,PUEL900100007,2013-06-10,Correctivo,Vibracion anormal
+295,612,PUEL900100078,2012-11-05,Preventivo,Desgaste natural
+407,613,PUEL900100280,2025-03-29,Modificativo,Desgaste natural
+325,614,PUEL900100003,2014-08-10,Correctivo,Pantalla sin imagen
+228,615,PUEL900100006,2018-05-05,Delectivo,Vibracion anormal
+472,616,PUEL900100540,2008-12-08,Delectivo,Temperatura mas alta de lo habitual
+81,617,PUEL900100042,2019-05-21,Proactivo,Acumulacion de polvo
+483,618,PUEL900100255,2016-07-30,Correctivo,Temperatura mas alta de lo habitual
+270,619,PUEL900100009,2010-03-21,Predectivo,Pantalla sin imagen
+153,620,PUEL900100839,2001-07-10,Delectivo,Acumulacion de polvo
+488,621,PUEL900100214,2001-12-16,Predectivo,Acumulacion de polvo
+171,622,PUEL900100211,2025-05-27,Correctivo,Pantalla sin imagen
+447,623,PUEL900100645,2015-03-05,Modificativo,Vibracion anormal
+185,624,PUEL900100044,2002-08-31,Proactivo,Vibracion anormal
+62,625,PUEL900100084,2013-09-09,Proactivo,Vibracion anormal
+432,626,PUEL900100122,2013-11-01,Delectivo,Desgaste natural
+23,627,PUEL900100179,2001-10-05,Modificativo,Sistema de audio no funciona
+121,628,PUEL900100968,2001-11-07,Correctivo,Desgaste natural
+48,629,PUEL900100006,2010-06-25,Delectivo,Acumulacion de polvo
+58,630,PUEL900100001,2024-07-13,Proactivo,Temperatura mas alta de lo habitual
+268,631,PUEL900100326,2015-09-07,Modificativo,Sistema de audio no funciona
+426,632,PUEL900100021,2024-04-23,Delectivo,Desgaste natural
+186,633,PUEL900100389,2021-07-22,Modificativo,Temperatura mas alta de lo habitual
+343,634,PUEL900100864,2019-10-29,Preventivo,Sistema de audio no funciona
+133,635,PUEL900100058,2026-10-24,Modificativo,Desgaste natural
+497,636,PUEL900100077,2011-05-07,Correctivo,Acumulacion de polvo
+388,637,PUEL900100003,2006-09-23,Predectivo,Sistema de audio no funciona
+135,638,PUEL900100013,2022-09-16,Proactivo,Sistema de audio no funciona
+359,639,PUEL900100001,2020-01-29,Correctivo,Temperatura mas alta de lo habitual
+91,640,PUEL900100002,2022-02-02,Modificativo,Temperatura mas alta de lo habitual
+201,641,PUEL900100152,2006-10-23,Delectivo,Vibracion anormal
+152,642,PUEL900100001,2010-05-21,Predectivo,Desgaste natural
+119,643,PUEL900100487,2009-12-28,Preventivo,Acumulacion de polvo
+237,644,PUEL900100007,2003-07-07,Proactivo,Pantalla sin imagen
+494,645,PUEL900100283,2017-12-11,Preventivo,Sistema de audio no funciona
+27,646,PUEL900100224,2019-03-02,Correctivo,Acumulacion de polvo
+88,647,PUEL900100001,2018-12-22,Preventivo,Botones sin respuesta
+458,648,PUEL900100261,2022-04-21,Proactivo,Pantalla sin imagen
+346,649,PUEL900100012,2022-01-05,Preventivo,Acumulacion de polvo
+16,650,PUEL900100153,2025-02-11,Modificativo,Pantalla sin imagen
+242,651,PUEL900100319,2001-01-27,Proactivo,Temperatura mas alta de lo habitual
+337,652,PUEL900100007,2026-04-07,Modificativo,Pantalla sin imagen
+145,653,PUEL900100772,2020-01-19,Correctivo,Vibracion anormal
+135,654,PUEL900100612,2012-12-21,Preventivo,Desgaste natural
+53,655,PUEL900100293,2015-01-30,Delectivo,Atasco en el mecanismo de pago
+311,656,PUEL900100367,2015-01-05,Delectivo,Acumulacion de polvo
+105,657,PUEL900100002,2006-08-24,Modificativo,Sistema de audio no funciona
+491,658,PUEL900100001,2021-05-27,Proactivo,Vibracion anormal
+442,659,PUEL900100333,2012-02-13,Preventivo,Acumulacion de polvo
+48,660,PUEL900100254,2019-08-31,Correctivo,Vibracion anormal
+429,661,PUEL900100115,2004-08-17,Proactivo,Lector de tarjetas intermitente
+19,662,PUEL900100114,2006-07-27,Modificativo,Sistema de audio no funciona
+284,663,PUEL900100190,2025-07-08,Predectivo,Vibracion anormal
+342,664,PUEL900100923,2013-09-23,Predectivo,Desgaste natural
+305,665,PUEL900100907,2026-06-23,Modificativo,Desgaste natural
+29,666,PUEL900100346,2025-06-23,Delectivo,Vibracion anormal
+336,667,PUEL900100963,2003-10-14,Proactivo,Acumulacion de polvo
+115,668,PUEL900100596,2006-04-16,Preventivo,Temperatura mas alta de lo habitual
+25,669,PUEL900100039,2019-11-17,Preventivo,Cableado suelto
+242,670,PUEL900100024,2012-08-22,Modificativo,Desgaste natural
+335,671,PUEL900100463,2004-06-15,Preventivo,Acumulacion de polvo
+203,672,PUEL900100002,2026-06-18,Delectivo,Acumulacion de polvo
+480,673,PUEL900100001,2021-10-02,Modificativo,Vibracion anormal
+160,674,PUEL900100744,2014-09-07,Correctivo,Sistema de audio no funciona
+308,675,PUEL900100052,2003-08-23,Predectivo,Desgaste natural
+278,676,PUEL900100721,2003-01-09,Preventivo,Pantalla sin imagen
+426,677,PUEL900100153,2016-06-11,Predectivo,Temperatura mas alta de lo habitual
+35,678,PUEL900100697,2018-11-20,Preventivo,Vibracion anormal
+415,679,PUEL900100119,2017-09-30,Modificativo,Pantalla sin imagen
+389,680,PUEL900100077,2012-02-24,Preventivo,Temperatura mas alta de lo habitual
+272,681,PUEL900100055,2002-03-24,Correctivo,Acumulacion de polvo
+29,682,PUEL900100379,2007-09-03,Delectivo,Vibracion anormal
+486,683,PUEL900100016,2020-04-27,Predectivo,Vibracion anormal
+216,684,PUEL900100388,2015-08-21,Modificativo,Vibracion anormal
+334,685,PUEL900100524,2015-11-19,Preventivo,Sistema de audio no funciona
+454,686,PUEL900100430,2022-07-23,Predectivo,Sistema de audio no funciona
+431,687,PUEL900100420,2005-01-06,Modificativo,Limpieza y revision preventiva
+327,688,PUEL900100539,2025-05-26,Predectivo,Limpieza general del gabinete
+279,689,PUEL900100410,2015-11-01,Proactivo,Pantalla sin imagen
+178,690,PUEL900100018,2015-03-25,Preventivo,Desgaste natural
+333,691,PUEL900100264,2017-06-18,Modificativo,Pantalla sin imagen
+228,692,PUEL900100300,2006-03-23,Modificativo,Sistema de audio no funciona
+9,693,PUEL900100072,2017-04-09,Proactivo,Sistema de audio no funciona
+185,694,PUEL900100001,2007-10-11,Proactivo,Sistema de audio no funciona
+443,695,PUEL900100001,2009-12-12,Correctivo,Pantalla sin imagen
+148,696,PUEL900100148,2017-04-21,Preventivo,Temperatura mas alta de lo habitual
+250,697,PUEL900100162,2026-03-17,Modificativo,Pantalla sin imagen
+414,698,PUEL900100532,2026-05-12,Predectivo,Vibracion anormal
+237,699,PUEL900100494,2024-01-30,Modificativo,Vibracion anormal
+134,700,PUEL900100018,2022-08-18,Proactivo,Acumulacion de polvo
+275,701,PUEL900100001,2021-01-08,Preventivo,Botones sin respuesta
+497,702,PUEL900100001,2005-10-27,Preventivo,Acumulacion de polvo
+22,703,PUEL900100119,2004-07-07,Modificativo,Pantalla sin imagen
+277,704,PUEL900100006,2017-04-04,Proactivo,Temperatura mas alta de lo habitual
+432,705,PUEL900100051,2025-03-22,Modificativo,Sistema de audio no funciona
+392,706,PUEL900100062,2007-08-26,Predectivo,Sistema de audio no funciona
+102,707,PUEL900100286,2022-11-17,Correctivo,Pantalla sin imagen
+142,708,PUEL900100111,2004-08-11,Proactivo,Atasco en el mecanismo de pago
+367,709,PUEL900100016,2024-10-30,Correctivo,Lector de tarjetas intermitente
+89,710,PUEL900100001,2005-09-25,Correctivo,Desgaste natural
+247,711,PUEL900100609,2006-01-17,Correctivo,Vibracion anormal
+249,712,PUEL900100001,2025-08-22,Proactivo,Sistema de audio no funciona
+48,713,PUEL900100001,2010-10-26,Predectivo,Acumulacion de polvo
+408,714,PUEL900100723,2016-04-26,Preventivo,Desgaste natural
+52,715,PUEL900100044,2002-04-08,Delectivo,Sistema de audio no funciona
+188,716,PUEL900100176,2019-10-23,Preventivo,Vibracion anormal
+297,717,PUEL900100320,2001-05-18,Predectivo,Temperatura mas alta de lo habitual
+72,718,PUEL900100789,2009-06-21,Predectivo,Temperatura mas alta de lo habitual
+219,719,PUEL900100068,2015-05-06,Predectivo,Desgaste natural
+78,720,PUEL900100002,2008-11-26,Delectivo,Vibracion anormal
+93,721,PUEL900100287,2014-02-19,Modificativo,Desgaste natural
+325,722,PUEL900100841,2026-09-16,Proactivo,Cableado suelto
+350,723,PUEL900100507,2024-01-14,Preventivo,Limpieza y revision preventiva
+355,724,PUEL900100587,2008-12-01,Delectivo,Vibracion anormal
+175,725,PUEL900100009,2025-12-23,Predectivo,Temperatura mas alta de lo habitual
+68,726,PUEL900100001,2004-03-27,Modificativo,Desgaste natural
+309,727,PUEL900100002,2001-12-15,Predectivo,Temperatura mas alta de lo habitual
+415,728,PUEL900100027,2010-01-21,Proactivo,Sistema de audio no funciona
+107,729,PUEL900100640,2003-04-18,Preventivo,Limpieza general del gabinete
+66,730,PUEL900100076,2006-01-31,Predectivo,Pantalla sin imagen
+13,731,PUEL900100200,2014-05-15,Correctivo,Sistema de audio no funciona
+381,732,PUEL900100028,2025-04-01,Predectivo,Pantalla sin imagen
+492,733,PUEL900100379,2019-05-12,Proactivo,Sistema de audio no funciona
+449,734,PUEL900100164,2017-04-07,Modificativo,Pantalla sin imagen
+200,735,PUEL900100601,2002-04-29,Correctivo,Acumulacion de polvo
+68,736,PUEL900100557,2024-05-19,Modificativo,Sistema de audio no funciona
+416,737,PUEL900100018,2017-09-26,Proactivo,Sistema de audio no funciona
+80,738,PUEL900100511,2023-10-08,Preventivo,Pantalla sin imagen
+343,739,PUEL900100007,2012-10-30,Correctivo,Vibracion anormal
+433,740,PUEL900100040,2012-03-08,Proactivo,Desgaste natural
+319,741,PUEL900100166,2013-01-25,Proactivo,Acumulacion de polvo
+316,742,PUEL900100202,2005-11-12,Proactivo,Desgaste natural
+59,743,PUEL900100128,2018-09-26,Predectivo,Temperatura mas alta de lo habitual
+3,744,PUEL900100001,2026-07-15,Modificativo,Pantalla sin imagen
+18,745,PUEL900100098,2005-09-29,Preventivo,Pantalla sin imagen
+188,746,PUEL900100878,2011-11-10,Delectivo,Sistema de audio no funciona
+379,747,PUEL900100019,2001-07-09,Modificativo,Sistema de audio no funciona
+328,748,PUEL900100006,2023-02-15,Preventivo,Botones sin respuesta
+147,749,PUEL900100149,2011-12-04,Preventivo,Pantalla sin imagen
+329,750,PUEL900100166,2016-03-17,Delectivo,Sistema de audio no funciona
+453,751,PUEL900100587,2017-01-22,Preventivo,Acumulacion de polvo
+271,752,PUEL900100549,2010-08-11,Predectivo,Desgaste natural
+128,753,PUEL900100309,2012-10-27,Predectivo,Atasco en el mecanismo de pago
+20,754,PUEL900100204,2019-07-06,Proactivo,Pantalla sin imagen
+443,755,PUEL900100032,2017-05-30,Proactivo,Temperatura mas alta de lo habitual
+15,756,PUEL900100688,2026-07-21,Proactivo,Lector de tarjetas intermitente
+148,757,PUEL900100005,2006-03-01,Delectivo,Sistema de audio no funciona
+432,758,PUEL900100007,2010-01-24,Correctivo,Desgaste natural
+246,759,PUEL900100096,2015-05-25,Correctivo,Desgaste natural
+2,760,PUEL900100012,2009-12-03,Predectivo,Sistema de audio no funciona
+388,761,PUEL900100012,2012-11-05,Correctivo,Vibracion anormal
+55,762,PUEL900100173,2016-07-27,Correctivo,Temperatura mas alta de lo habitual
+279,763,PUEL900100224,2024-09-13,Modificativo,Vibracion anormal
+430,764,PUEL900100052,2007-10-15,Preventivo,Acumulacion de polvo
+134,765,PUEL900100516,2008-05-26,Modificativo,Pantalla sin imagen
+175,766,PUEL900100208,2016-04-02,Modificativo,Acumulacion de polvo
+265,767,PUEL900100009,2017-01-02,Correctivo,Vibracion anormal
+473,768,PUEL900100659,2007-09-15,Preventivo,Sistema de audio no funciona
+415,769,PUEL900100001,2002-06-23,Preventivo,Acumulacion de polvo
+10,770,PUEL900100909,2004-10-01,Modificativo,Acumulacion de polvo
+486,771,PUEL900100179,2011-08-04,Preventivo,Desgaste natural
+122,772,PUEL900100001,2017-09-18,Correctivo,Desgaste natural
+398,773,PUEL900100029,2003-10-12,Delectivo,Vibracion anormal
+405,774,PUEL900100507,2021-07-07,Modificativo,Desgaste natural
+479,775,PUEL900100303,2013-03-22,Proactivo,Vibracion anormal
+468,776,PUEL900100023,2001-09-06,Delectivo,Temperatura mas alta de lo habitual
+106,777,PUEL900100387,2002-06-28,Delectivo,Vibracion anormal
+116,778,PUEL900100021,2023-05-14,Correctivo,Acumulacion de polvo
+167,779,PUEL900100008,2004-06-27,Correctivo,Vibracion anormal
+61,780,PUEL900100002,2015-01-31,Correctivo,Acumulacion de polvo
+176,781,PUEL900100019,2003-02-10,Proactivo,Vibracion anormal
+93,782,PUEL900100575,2013-11-03,Delectivo,Acumulacion de polvo
+298,783,PUEL900100018,2017-04-26,Proactivo,Temperatura mas alta de lo habitual
+131,784,PUEL900100851,2024-06-05,Modificativo,Desgaste natural
+439,785,PUEL900100080,2023-09-24,Preventivo,Vibracion anormal
+38,786,PUEL900100136,2020-03-04,Preventivo,Acumulacion de polvo
+282,787,PUEL900100433,2005-11-09,Preventivo,Desgaste natural
+105,788,PUEL900100155,2019-12-01,Modificativo,Acumulacion de polvo
+497,789,PUEL900100591,2004-04-21,Predectivo,Sistema de audio no funciona
+434,790,PUEL900100333,2003-06-18,Modificativo,Vibracion anormal
+245,791,PUEL900100001,2024-02-19,Preventivo,Pantalla sin imagen
+320,792,PUEL900100301,2019-05-04,Modificativo,Desgaste natural
+294,793,PUEL900100236,2008-09-24,Delectivo,Sistema de audio no funciona
+392,794,PUEL900100365,2016-07-08,Proactivo,Pantalla sin imagen
+74,795,PUEL900100001,2023-11-02,Modificativo,Desgaste natural
+115,796,PUEL900100003,2020-01-19,Delectivo,Vibracion anormal
+9,797,PUEL900100849,2001-09-15,Delectivo,Pantalla sin imagen
+92,798,PUEL900100536,2006-03-22,Modificativo,Desgaste natural
+124,799,PUEL900100021,2005-03-05,Predectivo,Sistema de audio no funciona
+229,800,PUEL900100001,2026-07-05,Proactivo,Sistema de audio no funciona
+274,801,PUEL900100005,2018-09-22,Preventivo,Vibracion anormal
+313,802,PUEL900100255,2020-03-11,Correctivo,Pantalla sin imagen
+432,803,PUEL900100059,2016-10-15,Correctivo,Cableado suelto
+253,804,PUEL900100685,2004-08-23,Correctivo,Temperatura mas alta de lo habitual
+313,805,PUEL900100005,2013-03-11,Proactivo,Temperatura mas alta de lo habitual
+499,806,PUEL900100131,2026-01-12,Proactivo,Limpieza y revision preventiva
+49,807,PUEL900100296,2007-02-17,Correctivo,Vibracion anormal
+145,808,PUEL900100418,2006-06-09,Delectivo,Pantalla sin imagen
+45,809,PUEL900100700,2023-11-29,Delectivo,Temperatura mas alta de lo habitual
+136,810,PUEL900100279,2010-09-11,Delectivo,Temperatura mas alta de lo habitual
+129,811,PUEL900100233,2012-11-14,Correctivo,Desgaste natural
+181,812,PUEL900100573,2015-10-04,Delectivo,Pantalla sin imagen
+36,813,PUEL900100560,2012-05-01,Predectivo,Vibracion anormal
+73,814,PUEL900100511,2024-10-20,Predectivo,Acumulacion de polvo
+266,815,PUEL900100852,2011-05-24,Preventivo,Acumulacion de polvo
+263,816,PUEL900100001,2019-02-15,Modificativo,Temperatura mas alta de lo habitual
+439,817,PUEL900100102,2014-08-25,Modificativo,Vibracion anormal
+106,818,PUEL900100035,2016-03-12,Predectivo,Sistema de audio no funciona
+271,819,PUEL900100001,2026-10-22,Preventivo,Desgaste natural
+45,820,PUEL900100001,2008-08-15,Correctivo,Desgaste natural
+155,821,PUEL900100200,2020-04-16,Delectivo,Limpieza general del gabinete
+371,822,PUEL900100012,2008-09-15,Predectivo,Desgaste natural
+440,823,PUEL900100029,2023-09-17,Proactivo,Desgaste natural
+455,824,PUEL900100314,2020-02-03,Proactivo,Desgaste natural
+449,825,PUEL900100499,2006-07-31,Predectivo,Acumulacion de polvo
+82,826,PUEL900100001,2012-12-14,Modificativo,Desgaste natural
+283,827,PUEL900100670,2006-06-20,Modificativo,Desgaste natural
+290,828,PUEL900100001,2018-01-28,Correctivo,Sistema de audio no funciona
+425,829,PUEL900100261,2014-01-16,Modificativo,Acumulacion de polvo
+300,830,PUEL900100301,2009-08-27,Proactivo,Vibracion anormal
+268,831,PUEL900100450,2002-07-01,Modificativo,Temperatura mas alta de lo habitual
+135,832,PUEL900100029,2005-04-20,Proactivo,Temperatura mas alta de lo habitual
+333,833,PUEL900100504,2014-01-07,Modificativo,Temperatura mas alta de lo habitual
+152,834,PUEL900100466,2026-07-27,Preventivo,Sistema de audio no funciona
+241,835,PUEL900100071,2024-04-30,Delectivo,Acumulacion de polvo
+361,836,PUEL900100379,2010-03-31,Predectivo,Pantalla sin imagen
+370,837,PUEL900100073,2005-07-24,Correctivo,Temperatura mas alta de lo habitual
+310,838,PUEL900100129,2006-12-31,Modificativo,Pantalla sin imagen
+204,839,PUEL900100002,2016-05-17,Predectivo,Acumulacion de polvo
+216,840,PUEL900100358,2021-07-05,Predectivo,Vibracion anormal
+263,841,PUEL900100011,2008-11-10,Delectivo,Vibracion anormal
+418,842,PUEL900100455,2020-06-17,Preventivo,Temperatura mas alta de lo habitual
+118,843,PUEL900100975,2024-09-09,Predectivo,Temperatura mas alta de lo habitual
+478,844,PUEL900100267,2017-07-18,Modificativo,Sistema de audio no funciona
+292,845,PUEL900100288,2011-03-24,Preventivo,Pantalla sin imagen
+236,846,PUEL900100001,2012-01-22,Delectivo,Acumulacion de polvo
+198,847,PUEL900100001,2006-06-04,Correctivo,Pantalla sin imagen
+155,848,PUEL900100333,2022-05-26,Proactivo,Sistema de audio no funciona
+424,849,PUEL900100059,2011-02-06,Correctivo,Acumulacion de polvo
+271,850,PUEL900100673,2011-01-13,Predectivo,Temperatura mas alta de lo habitual
+291,851,PUEL900100191,2014-03-26,Preventivo,Pantalla sin imagen
+225,852,PUEL900100102,2020-06-09,Proactivo,Sistema de audio no funciona
+477,853,PUEL900100020,2008-07-10,Preventivo,Pantalla sin imagen
+43,854,PUEL900100411,2001-01-08,Preventivo,Temperatura mas alta de lo habitual
+84,855,PUEL900100247,2002-11-30,Correctivo,Vibracion anormal
+47,856,PUEL900100323,2018-10-04,Preventivo,Sistema de audio no funciona
+393,857,PUEL900100859,2011-09-06,Delectivo,Pantalla sin imagen
+238,858,PUEL900100868,2022-06-08,Preventivo,Desgaste natural
+50,859,PUEL900100069,2012-11-18,Modificativo,Temperatura mas alta de lo habitual
+361,860,PUEL900100017,2022-10-26,Delectivo,Temperatura mas alta de lo habitual
+39,861,PUEL900100058,2019-06-12,Correctivo,Sistema de audio no funciona
+199,862,PUEL900100852,2025-08-03,Proactivo,Acumulacion de polvo
+461,863,PUEL900100937,2024-08-25,Modificativo,Desgaste natural
+144,864,PUEL900100021,2016-06-03,Modificativo,Desgaste natural
+391,865,PUEL900100449,2008-11-04,Preventivo,Botones sin respuesta
+127,866,PUEL900100161,2005-01-25,Predectivo,Atasco en el mecanismo de pago
+322,867,PUEL900100339,2020-09-19,Modificativo,Sistema de audio no funciona
+4,868,PUEL900100026,2012-06-23,Modificativo,Pantalla sin imagen
+473,869,PUEL900100169,2002-01-14,Preventivo,Pantalla sin imagen
+232,870,PUEL900100109,2020-01-05,Modificativo,Lector de tarjetas intermitente
+425,871,PUEL900100181,2023-02-10,Predectivo,Acumulacion de polvo
+498,872,PUEL900100059,2016-03-30,Modificativo,Pantalla sin imagen
+272,873,PUEL900100376,2007-08-13,Predectivo,Acumulacion de polvo
+248,874,PUEL900100139,2016-10-17,Correctivo,Temperatura mas alta de lo habitual
+261,875,PUEL900100060,2001-04-15,Correctivo,Pantalla sin imagen
+153,876,PUEL900100001,2018-09-22,Predectivo,Acumulacion de polvo
+311,877,PUEL900100220,2009-03-24,Predectivo,Vibracion anormal
+348,878,PUEL900100077,2018-11-05,Delectivo,Pantalla sin imagen
+373,879,PUEL900100564,2004-09-10,Modificativo,Vibracion anormal
+197,880,PUEL900100570,2011-09-29,Correctivo,Sistema de audio no funciona
+246,881,PUEL900100359,2004-01-30,Predectivo,Acumulacion de polvo
+226,882,PUEL900100612,2005-07-24,Delectivo,Vibracion anormal
+15,883,PUEL900100225,2010-11-30,Modificativo,Desgaste natural
+269,884,PUEL900100501,2004-06-10,Preventivo,Vibracion anormal
+190,885,PUEL900100001,2013-06-04,Proactivo,Acumulacion de polvo
+378,886,PUEL900100001,2018-03-20,Modificativo,Temperatura mas alta de lo habitual
+244,887,PUEL900100411,2019-10-23,Delectivo,Temperatura mas alta de lo habitual
+376,888,PUEL900100952,2017-06-22,Correctivo,Vibracion anormal
+458,889,PUEL900100001,2026-06-08,Modificativo,Acumulacion de polvo
+10,890,PUEL900100003,2025-12-05,Proactivo,Acumulacion de polvo
+434,891,PUEL900100588,2014-09-12,Preventivo,Cableado suelto
+68,892,PUEL900100004,2007-07-22,Delectivo,Pantalla sin imagen
+398,893,PUEL900100077,2009-03-23,Preventivo,Vibracion anormal
+430,894,PUEL900100166,2021-03-18,Delectivo,Pantalla sin imagen
+217,895,PUEL900100502,2010-08-20,Proactivo,Limpieza y revision preventiva
+344,896,PUEL900100065,2007-09-13,Preventivo,Limpieza general del gabinete
+4,897,PUEL900100063,2013-12-28,Preventivo,Pantalla sin imagen
+295,898,PUEL900100006,2022-10-07,Correctivo,Temperatura mas alta de lo habitual
+86,899,PUEL900100052,2024-06-04,Proactivo,Pantalla sin imagen
+206,900,PUEL900100448,2020-03-23,Modificativo,Vibracion anormal
+485,901,PUEL900100041,2004-02-15,Delectivo,Pantalla sin imagen
+295,902,PUEL900100013,2004-03-20,Predectivo,Vibracion anormal
+382,903,PUEL900100043,2002-05-09,Delectivo,Sistema de audio no funciona
+470,904,PUEL900100082,2014-11-05,Proactivo,Vibracion anormal
+305,905,PUEL900100068,2001-09-30,Proactivo,Sistema de audio no funciona
+371,906,PUEL900100348,2011-09-26,Delectivo,Pantalla sin imagen
+234,907,PUEL900100006,2021-02-09,Predectivo,Vibracion anormal
+495,908,PUEL900100026,2001-10-26,Predectivo,Desgaste natural
+149,909,PUEL900100250,2015-04-03,Predectivo,Acumulacion de polvo
+275,910,PUEL900100145,2003-02-02,Proactivo,Desgaste natural
+477,911,PUEL900100013,2016-01-02,Delectivo,Acumulacion de polvo
+297,912,PUEL900100052,2017-04-09,Predectivo,Acumulacion de polvo
+361,913,PUEL900100005,2020-09-20,Predectivo,Temperatura mas alta de lo habitual
+297,914,PUEL900100053,2005-08-13,Correctivo,Desgaste natural
+311,915,PUEL900100849,2001-10-19,Correctivo,Temperatura mas alta de lo habitual
+176,916,PUEL900100161,2007-07-27,Modificativo,Temperatura mas alta de lo habitual
+257,917,PUEL900100154,2021-04-20,Predectivo,Botones sin respuesta
+108,918,PUEL900100336,2026-03-03,Predectivo,Desgaste natural
+315,919,PUEL900100713,2016-02-18,Preventivo,Pantalla sin imagen
+72,920,PUEL900100245,2011-05-13,Correctivo,Desgaste natural
+105,921,PUEL900100007,2016-05-20,Proactivo,Vibracion anormal
+52,922,PUEL900100792,2024-05-21,Modificativo,Acumulacion de polvo
+480,923,PUEL900100868,2014-04-01,Modificativo,Atasco en el mecanismo de pago
+329,924,PUEL900100003,2004-07-17,Delectivo,Lector de tarjetas intermitente
+234,925,PUEL900100284,2017-01-23,Predectivo,Desgaste natural
+101,926,PUEL900100348,2012-01-05,Correctivo,Vibracion anormal
+179,927,PUEL900100878,2021-05-07,Preventivo,Pantalla sin imagen
+378,928,PUEL900100124,2002-01-02,Proactivo,Sistema de audio no funciona
+470,929,PUEL900100001,2008-09-03,Preventivo,Vibracion anormal
+422,930,PUEL900100347,2010-12-09,Delectivo,Temperatura mas alta de lo habitual
+61,931,PUEL900100109,2015-03-21,Proactivo,Pantalla sin imagen
+197,932,PUEL900100042,2025-01-12,Modificativo,Sistema de audio no funciona
+387,933,PUEL900100600,2022-04-09,Preventivo,Desgaste natural
+447,934,PUEL900100034,2006-11-26,Correctivo,Acumulacion de polvo
+97,935,PUEL900100970,2026-09-27,Correctivo,Pantalla sin imagen
+288,936,PUEL900100136,2003-04-04,Modificativo,Pantalla sin imagen
+149,937,PUEL900100004,2009-06-30,Preventivo,Temperatura mas alta de lo habitual
+269,938,PUEL900100016,2006-02-14,Proactivo,Temperatura mas alta de lo habitual
+458,939,PUEL900100952,2013-09-05,Modificativo,Sistema de audio no funciona
+321,940,PUEL900100005,2005-03-07,Proactivo,Pantalla sin imagen
+414,941,PUEL900100459,2024-03-17,Predectivo,Temperatura mas alta de lo habitual
+169,942,PUEL900100523,2024-12-14,Correctivo,Acumulacion de polvo
+37,943,PUEL900100405,2006-05-23,Modificativo,Temperatura mas alta de lo habitual
+452,944,PUEL900100001,2022-04-18,Preventivo,Cableado suelto
+23,945,PUEL900100930,2026-01-06,Modificativo,Temperatura mas alta de lo habitual
+119,946,PUEL900100789,2001-02-12,Modificativo,Vibracion anormal
+492,947,PUEL900100247,2021-08-06,Modificativo,Pantalla sin imagen
+205,948,PUEL900100111,2005-05-04,Delectivo,Limpieza y revision preventiva
+260,949,PUEL900100019,2011-07-18,Preventivo,Sistema de audio no funciona
+68,950,PUEL900100936,2017-07-23,Preventivo,Sistema de audio no funciona
+261,951,PUEL900100041,2003-09-13,Modificativo,Desgaste natural
+229,952,PUEL900100300,2016-08-22,Modificativo,Limpieza general del gabinete
+377,953,PUEL900100247,2018-05-28,Proactivo,Pantalla sin imagen
+231,954,PUEL900100002,2004-08-15,Preventivo,Sistema de audio no funciona
+211,955,PUEL900100070,2015-08-10,Delectivo,Acumulacion de polvo
+40,956,PUEL900100005,2010-07-25,Delectivo,Desgaste natural
+464,957,PUEL900100036,2006-08-07,Modificativo,Pantalla sin imagen
+438,958,PUEL900100057,2015-12-13,Preventivo,Acumulacion de polvo
+66,959,PUEL900100191,2023-03-03,Modificativo,Pantalla sin imagen
+449,960,PUEL900100001,2005-01-23,Delectivo,Desgaste natural
+21,961,PUEL900100013,2025-06-22,Modificativo,Pantalla sin imagen
+67,962,PUEL900100098,2025-03-23,Delectivo,Pantalla sin imagen
+324,963,PUEL900100012,2026-09-22,Preventivo,Vibracion anormal
+452,964,PUEL900100491,2022-08-22,Proactivo,Temperatura mas alta de lo habitual
+183,965,PUEL900100011,2026-05-19,Preventivo,Pantalla sin imagen
+371,966,PUEL900100446,2024-02-19,Preventivo,Sistema de audio no funciona
+217,967,PUEL900100025,2003-01-22,Predectivo,Desgaste natural
+353,968,PUEL900100607,2008-10-20,Preventivo,Sistema de audio no funciona
+271,969,PUEL900100534,2020-03-26,Predectivo,Acumulacion de polvo
+212,970,PUEL900100174,2020-07-19,Modificativo,Temperatura mas alta de lo habitual
+446,971,PUEL900100788,2021-10-25,Modificativo,Vibracion anormal
+474,972,PUEL900100167,2005-10-29,Preventivo,Vibracion anormal
+65,973,PUEL900100053,2015-12-02,Preventivo,Temperatura mas alta de lo habitual
+228,974,PUEL900100010,2022-06-29,Proactivo,Sistema de audio no funciona
+74,975,PUEL900100407,2007-06-27,Predectivo,Vibracion anormal
+107,976,PUEL900100491,2004-03-20,Modificativo,Sistema de audio no funciona
+314,977,PUEL900100480,2007-10-31,Correctivo,Pantalla sin imagen
+96,978,PUEL900100001,2003-09-08,Preventivo,Botones sin respuesta
+69,979,PUEL900100041,2024-09-07,Preventivo,Temperatura mas alta de lo habitual
+83,980,PUEL900100001,2022-12-27,Correctivo,Desgaste natural
+431,981,PUEL900100050,2021-10-26,Preventivo,Pantalla sin imagen
+367,982,PUEL900100009,2019-11-17,Correctivo,Atasco en el mecanismo de pago
+162,983,PUEL900100002,2006-01-08,Preventivo,Lector de tarjetas intermitente
+205,984,PUEL900100326,2011-10-13,Proactivo,Pantalla sin imagen
+494,985,PUEL900100373,2025-04-10,Correctivo,Pantalla sin imagen
+88,986,PUEL900100010,2026-08-21,Modificativo,Acumulacion de polvo
+367,987,PUEL900100694,2002-08-14,Delectivo,Acumulacion de polvo
+82,988,PUEL900100175,2026-07-25,Proactivo,Vibracion anormal
+83,989,PUEL900100643,2012-04-06,Proactivo,Desgaste natural
+287,990,PUEL900100627,2006-09-25,Proactivo,Sistema de audio no funciona
+277,991,PUEL900100535,2004-10-03,Correctivo,Vibracion anormal
+464,992,PUEL900100011,2009-07-13,Correctivo,Desgaste natural
+49,993,PUEL900100001,2022-03-12,Proactivo,Desgaste natural
+35,994,PUEL900100214,2017-04-17,Correctivo,Sistema de audio no funciona
+358,995,PUEL900100015,2014-03-17,Proactivo,Sistema de audio no funciona
+52,996,PUEL900100003,2018-07-16,Preventivo,Temperatura mas alta de lo habitual
+355,997,PUEL900100013,2004-01-09,Preventivo,Desgaste natural
+350,998,PUEL900100783,2021-08-28,Proactivo,Pantalla sin imagen
+399,999,PUEL900100748,2022-03-01,Delectivo,Temperatura mas alta de lo habitual
+20,1000,PUEL900100040,2006-11-04,Preventivo,Vibracion anormal
