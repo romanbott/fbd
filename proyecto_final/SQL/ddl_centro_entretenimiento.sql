@@ -1,9 +1,6 @@
 -- Proyecto final: Centro de Entretenimiento Familiar (PuellaGame)
 -- Archivo: ddl_centro_entretenimiento.sql
--- Estado inicial: copia de practicas/8/SQL/DDL.sql.
--- TODO: agregar Visita, VIP, Cliente.Puntos, VentaTarjeta si se aprueba,
---       índice único de tarjeta activa, CHECK de múltiplos de 10,
---       dominios y clave natural de Inventario.
+-- Esquema de la base de datos: tablas, restricciones, comentarios y vistas.
 -- Orden recomendado: ddl -> dml -> progdb -> dql.
 --
 
@@ -868,3 +865,30 @@ COMMENT ON CONSTRAINT fk_canje_encargado ON Canje IS 'Conserva el historial de c
 COMMENT ON CONSTRAINT fk_inventario_premio ON Inventario IS 'No se puede borrar un premio con inventario. Se usa Estatus para retirarlo.';
 COMMENT ON CONSTRAINT fk_mantenimiento_tecnico ON Mantenimiento IS 'No se puede borrar un técnico con mantenimientos registrados.';
 COMMENT ON CONSTRAINT fk_gerente_sucursal ON Gerente IS 'No se puede borrar una sucursal con gerente asignado.';
+
+-- Vistas derivadas para visitas y VIP
+
+-- Una visita es única por cliente, sucursal y fecha.
+CREATE VIEW v_visita AS
+SELECT DISTINCT
+       p.idCliente,
+       m.idSucursal,
+       p.fecha
+FROM Partida p
+JOIN Maquina m ON p.idMaquina = m.idMaquina;
+
+-- Un cliente es VIP en el mes M+1 si tiene al menos 10 visitas en el mes M.
+CREATE VIEW v_vip_mensual AS
+WITH visitas AS (
+    SELECT idCliente,
+           EXTRACT(YEAR FROM fecha) AS anio,
+           EXTRACT(MONTH FROM fecha) AS mes,
+           COUNT(*) AS visitas
+    FROM v_visita
+    GROUP BY idCliente, anio, mes
+)
+SELECT idCliente,
+       CASE WHEN mes = 12 THEN anio + 1 ELSE anio END AS anio_vip,
+       CASE WHEN mes = 12 THEN 1 ELSE mes + 1 END AS mes_vip
+FROM visitas
+WHERE visitas >= 10;

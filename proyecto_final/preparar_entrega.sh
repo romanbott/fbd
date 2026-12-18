@@ -3,9 +3,12 @@
 # Compila y empaqueta los entregables del Proyecto Final.
 #
 # Uso:
-#   ./preparar_entrega.sh             # compila reporte y README, y genera el zip
+#   ./preparar_entrega.sh             # compila el reporte y genera el zip
 #   ./preparar_entrega.sh --no-build  # solo empaqueta los PDF existentes
 #   ./preparar_entrega.sh --render    # vuelve a renderizar los diagramas antes de compilar
+#
+# El README de entrega se toma de la raíz del repositorio:
+#   ../README_DoblesComillas.pdf
 #
 # Estructura del zip:
 #   ProyectoFinal_DoblesComillas.zip
@@ -32,8 +35,8 @@ OUTPUT_ZIP="$SCRIPT_DIR/ProyectoFinal_DoblesComillas.zip"
 
 REPORT_TEX="$SCRIPT_DIR/reporte_centro_entretenimiento.tex"
 REPORT_PDF="$SCRIPT_DIR/reporte_centro_entretenimiento.pdf"
-README_TEX="$SCRIPT_DIR/README_DoblesComillas.tex"
-README_PDF="$SCRIPT_DIR/README_DoblesComillas.pdf"
+README_TEX="$SCRIPT_DIR/../README_DoblesComillas.tex"
+README_PDF="$SCRIPT_DIR/../README_DoblesComillas.pdf"
 
 SQL_DIR="$SCRIPT_DIR/SQL"
 DIAG_DIR="$SCRIPT_DIR/Diagramas"
@@ -81,7 +84,7 @@ done
 
 # Renderizar diagramas si se solicita.
 if [[ "$RENDER" -eq 1 ]]; then
-	RENDERER="$SCRIPT_DIR/../../tools/render/drawio-render.js"
+	RENDERER="$SCRIPT_DIR/../tools/render/drawio-render.js"
 
 	if ! command -v node >/dev/null 2>&1; then
 		echo "No se encontró node. No se pueden renderizar los diagramas." >&2
@@ -118,12 +121,16 @@ if [[ -f "$SCRIPT_DIR/herramientas/armar_dql.sh" ]]; then
 	bash "$SCRIPT_DIR/herramientas/armar_dql.sh"
 fi
 
-# Compilar PDFs si se solicita.
+# Armar progdb a partir de funciones, procedimientos y disparadores.
+if [[ -f "$SCRIPT_DIR/herramientas/armar_progdb.sh" ]]; then
+	echo "Armando SQL/progdb_centro_entretenimiento.sql..."
+	bash "$SCRIPT_DIR/herramientas/armar_progdb.sh"
+fi
+
+# Compilar el reporte si se solicita.
 if [[ "$BUILD" -eq 1 ]]; then
 	echo "Compilando reporte..."
 	( cd "$SCRIPT_DIR" && latexmk -pdf -interaction=nonstopmode reporte_centro_entretenimiento.tex )
-	echo "Compilando README..."
-	( cd "$SCRIPT_DIR" && latexmk -pdf -interaction=nonstopmode README_DoblesComillas.tex )
 fi
 
 # Verificar archivos base.
@@ -172,8 +179,8 @@ if find "$SCRIPT_DIR/secciones" -name '*.tex' -newer "$REPORT_PDF" -print -quit 
 	echo "Advertencia: hay secciones .tex más recientes que el reporte PDF. Recompila antes de empacar." >&2
 fi
 
-if [[ "$README_TEX" -nt "$README_PDF" ]]; then
-	echo "Advertencia: README_DoblesComillas.tex es más reciente que el PDF." >&2
+if [[ -f "$README_TEX" && "$README_TEX" -nt "$README_PDF" ]]; then
+	echo "Advertencia: el README global tiene cambios más recientes que su PDF." >&2
 fi
 
 for base in "${DIAGRAM_BASES[@]}"; do
