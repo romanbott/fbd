@@ -397,7 +397,7 @@ ALTER TABLE Tecnico ADD COLUMN Estatus varchar(20) DEFAULT 'Activo' NOT NULL;
 -- Cliente
 ALTER TABLE Cliente ADD CONSTRAINT ck_cliente_nombre CHECK (Nombre <> '');
 ALTER TABLE Cliente ADD CONSTRAINT ck_cliente_paterno CHECK (Paterno <> '');
-ALTER TABLE Cliente ADD CONSTRAINT ck_cliente_sexo CHECK (Sexo IN ('Male', 'Female'));
+ALTER TABLE Cliente ADD CONSTRAINT ck_cliente_sexo CHECK (Sexo IN ('femenino', 'masculino', 'no binario'));
 ALTER TABLE Cliente ADD CONSTRAINT ck_cliente_estatus CHECK (Estatus IN ('Activo', 'Inactivo', 'Bloqueado'));
 
 -- Telefonos y correos de clientes
@@ -436,11 +436,10 @@ ALTER TABLE Partida ADD CONSTRAINT ck_partida_puntaje CHECK (Puntaje >= 0 AND Pu
 
 -- Canje
 ALTER TABLE Canje ADD CONSTRAINT ck_canje_puntos CHECK (PuntosUtilizados > 0);
-ALTER TABLE Canje ADD CONSTRAINT ck_canje_cantidad CHECK (CantidadPremiosObtenidos BETWEEN 1 AND 5);
 
 -- Premio
 ALTER TABLE Premio ADD CONSTRAINT ck_premio_puntos CHECK (PuntosNecesarios >= 0 AND ValorAprox >= 0);
-ALTER TABLE Premio ADD CONSTRAINT ck_premio_rango CHECK (RangoEdad IN ('3-12 Infantil', '3-17 Juvenil', '18+ Adulto'));
+ALTER TABLE Premio ADD CONSTRAINT ck_premio_rango CHECK (RangoEdad IN ('3-12 Infantil', '13-17 Juvenil', '18+ Adulto'));
 ALTER TABLE Premio ADD CONSTRAINT ck_premio_categoria CHECK (Categoria IN ('Bajo', 'Medio', 'Grande'));
 ALTER TABLE Premio ADD CONSTRAINT ck_premio_nombre CHECK (Nombre <> '');
 ALTER TABLE Premio ADD CONSTRAINT ck_premio_estatus CHECK (Estatus IN ('Activo', 'Descontinuado', 'Archivado'));
