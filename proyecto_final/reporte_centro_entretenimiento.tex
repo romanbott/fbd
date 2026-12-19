@@ -195,7 +195,15 @@
 \end{center}
 
 \clearpage
-\tableofcontents
+\begingroup
+\vspace*{\fill}
+\noindent\makebox[\textwidth][c]{%
+	\begin{minipage}{0.6\textwidth}
+		\tableofcontents
+	\end{minipage}%
+}
+\par\vspace*{\fill}
+\endgroup
 \clearpage
 
 \input{secciones/01_requerimientos}
