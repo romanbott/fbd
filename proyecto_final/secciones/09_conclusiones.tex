@@ -1,5 +1,13 @@
 \section{Conclusiones}
 
-% TODO: incluir las conclusiones del proyecto y los indicadores obtenidos.
+El proyecto permitió recorrer un sistema de tamaño considerable desde el análisis de requerimientos hasta una producción simulada, pasando por el modelo entidad-relación, el modelo relacional, la normalización, la implementación en PostgreSQL, el poblamiento y la explotación mediante consultas. Buena parte del resultado se construyó sobre entregables directos de las prácticas del semestre: el análisis, los modelos, las restricciones, la programación y las consultas se retomaron y ajustaron en el proyecto final. Esos avances no fueron un trámite previo, sino componentes que se reutilizaron directamente; descuidar o posponer el trabajo de laboratorio habría implicado rehacer partes completas o, al menos, enfrentar el proyecto con menos tiempo y más dificultades.
 
-\textit{Pendiente de redacción.}
+El esquema final quedó formado por 26 relaciones en 3NF, 6 funciones, 6 procedimientos almacenados y 8 disparadores; el poblamiento reunió 30,322 filas y las 18 consultas desarrolladas devolvieron al menos 50 filas cada una.
+
+El tiempo dedicado a afinar el modelo relacional resultó una inversión recuperada en el resto del trabajo. Un modelo cuidado sirvió como base para definir las tablas, facilitó la implementación de restricciones y dejó la normalización resuelta casi como consecuencia directa del diseño. Omitir esta etapa habría trasladado los problemas al poblamiento, la programación y las consultas, donde corregirlos habría sido mucho más costoso.
+
+El poblamiento mostró que generar datos sintéticos coherentes es un problema en sí mismo. \textit{Mockaroo} fue útil para obtener volumen y variedad, pero resultó insuficiente cuando aparecieron reglas de negocio complejas y tablas relacionadas: sus datos por tabla no respetaban saldos, puntos, inventario, edades ni llaves foráneas. La solución fue construir un simulador en Python que delega las validaciones y los cálculos a los procedimientos y disparadores, y se limita a recrear la operación cotidiana del negocio. Así, los datos finales son consistentes y reproducibles.
+
+La programación almacenada fue una pieza central del proyecto. Los procedimientos y disparadores no solo concentraron las reglas de negocio y protegieron la integridad de los datos, sino que permitieron poblar la base usando la misma lógica que usaría un sistema real. En un sistema en producción, este tipo de programación es vital para evitar inconsistencias y reutilizar las reglas desde distintas aplicaciones.
+
+La experiencia del semestre acercó al equipo a un sistema de tamaño considerable, desde el diseño hasta una producción simulada. El trabajo permitió comprobar que el modelo, los datos y la lógica del gestor se sostienen entre sí, y que una base bien diseñada y poblada también habilita el análisis operativo. Las consultas y figuras desarrolladas muestran que es posible obtener información útil sobre sucursales, clientes, premios, mantenimiento y uso de máquinas, aunque los resultados deben leerse como ilustrativos por tratarse de datos simulados.
