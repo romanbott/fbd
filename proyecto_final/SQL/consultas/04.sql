@@ -1,5 +1,5 @@
 -- Consulta 04
--- Muestra la cantidad de recargas, el monto recaudado y el método de pago más utilizado en cada sucursal
+-- Total recaudado por sucursal y método de pago más utilizado según el número de recargas
 WITH pagos AS (
     SELECT
         s.idSucursal,
@@ -14,11 +14,34 @@ WITH pagos AS (
         s.idSucursal,
         s.Nombre,
         r.MetodoPago
+),
+totales AS (
+    SELECT
+        idSucursal,
+        Sucursal,
+        SUM(TotalRecargas)::bigint AS TotalRecargas,
+        SUM(MontoRecaudado) AS MontoRecaudado
+    FROM pagos
+    GROUP BY idSucursal, Sucursal
+),
+metodos AS (
+    SELECT
+        idSucursal,
+        MetodoPago,
+        ROW_NUMBER() OVER (
+            PARTITION BY idSucursal
+            ORDER BY TotalRecargas DESC, MontoRecaudado DESC, MetodoPago ASC
+        ) AS posicion
+    FROM pagos
 )
 SELECT
-    Sucursal,
-    MetodoPago,
-    TotalRecargas,
-    MontoRecaudado
-FROM pagos
-ORDER BY Sucursal, TotalRecargas DESC;
+    t.idSucursal,
+    t.Sucursal,
+    t.TotalRecargas,
+    t.MontoRecaudado,
+    m.MetodoPago AS MetodoPagoMasUtilizado
+FROM totales t
+INNER JOIN metodos m
+    ON m.idSucursal = t.idSucursal
+    AND m.posicion = 1
+ORDER BY t.MontoRecaudado DESC, t.idSucursal ASC;
