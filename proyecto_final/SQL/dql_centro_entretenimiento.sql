@@ -121,6 +121,23 @@ LEFT JOIN Premio p ON p.idPremio = i.idPremio
 ORDER BY s.idSucursal, i.idArticulo;
 
 
+-- Consulta 04bis
+-- Ranking de los juegos según partidas jugadas e ingresos
+SELECT
+    j.idJuego,
+    j.Nombre AS Juego,
+    j.Tipo,
+    j.Costo,
+    COUNT(p.idPartida) AS TotalPartidas,
+    COUNT(DISTINCT p.idCliente) AS JugadoresDistintos,
+    COUNT(p.idPartida) * j.Costo AS IngresosEstimados
+FROM Juego j
+JOIN Maquina m
+    ON j.idJuego = m.idJuego
+JOIN Partida p
+    ON m.idMaquina = p.idMaquina
+GROUP BY j.idJuego, j.Nombre, j.Tipo, j.Costo
+ORDER BY TotalPartidas DESC;
 -- Consulta 5
 SELECT
     rfc,
@@ -145,6 +162,30 @@ SELECT
 ORDER BY paterno ASC, nombre ASC;
 
 
+-- Consulta 05bis
+-- Muestra la cantidad de recargas, el monto recaudado y el método de pago más utilizado en cada sucursal
+WITH pagos AS (
+    SELECT
+        s.idSucursal,
+        s.Nombre AS Sucursal,
+        r.MetodoPago,
+        COUNT(r.idRecarga) AS TotalRecargas,
+        SUM(r.MontoAbonar) AS MontoRecaudado
+    FROM Sucursal s
+    JOIN Recarga r
+        ON s.idSucursal = r.idSucursal
+    GROUP BY
+        s.idSucursal,
+        s.Nombre,
+        r.MetodoPago
+)
+SELECT
+    Sucursal,
+    MetodoPago,
+    TotalRecargas,
+    MontoRecaudado
+FROM pagos
+ORDER BY Sucursal, TotalRecargas DESC;
 -- Consulta 6
 SELECT 
     c.idCliente, 
@@ -390,3 +431,15 @@ LEFT JOIN recargas r ON r.idSucursal = s.idSucursal
 LEFT JOIN canjes c ON c.idSucursal = s.idSucursal
 ORDER BY balance DESC, s.idSucursal ASC;
 
+-- Consulta 20
+-- Actividad en todas las sucursales durante 2026
+SELECT
+    p.fecha::date AS fecha,
+    COUNT(p.idPartida) AS total_partidas,
+    COUNT(DISTINCT p.idCliente) AS jugadores_distintos,
+    SUM(p.PuntosGanados) AS puntos_generados
+FROM Partida p
+WHERE p.fecha >= DATE '2026-01-01'
+  AND p.fecha < DATE '2027-01-01'
+GROUP BY p.fecha::date
+ORDER BY fecha ASC;
