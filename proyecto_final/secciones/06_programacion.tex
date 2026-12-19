@@ -1,6 +1,6 @@
 \section{Programación de la base de datos}
 
-La base de datos de PuellaGame se implementó en PostgreSQL con objetos escritos en PL/pgSQL. El archivo \texttt{SQL/progdb\_centro\_entretenimiento.sql} reúne las seis funciones, los seis procedimientos almacenados, las cuatro funciones de disparador y los ocho disparadores del sistema. Este archivo se genera con \texttt{herramientas/armar\_progdb.sh} a partir de los archivos individuales de \texttt{SQL/progdb/}. Todos los parámetros son explícitos y las validaciones de negocio se concentran en los disparadores, de modo que las mismas reglas se aplican tanto a llamadas a procedimientos como a inserciones directas.
+La base de datos de PuellaGame se implementó en PostgreSQL con objetos escritos en PL/pgSQL. El script de procedimientos y disparadores reúne las seis funciones, los seis procedimientos almacenados, las cuatro funciones de disparador y los ocho disparadores del sistema. Todos los parámetros son explícitos y las validaciones de negocio se concentran en los disparadores, de modo que las mismas reglas se aplican tanto a llamadas a procedimientos como a inserciones directas.
 
 \subsection*{Funciones}
 
