@@ -5,6 +5,8 @@
     \item Atributos derivados: Los atributos \textit{Edad} y \textit{esVIP} los consideramos como derivados, pues \textit{Edad} la podemos sacar de \textit{FechaNacimiento} y \textit{esVIP} lo podemos obtener del conteo de visitas del jugador.
 
     \item El atributo \textit{Materno} de la entidad \textit{Cliente} no tiene restricción \textit{NOT NULL}, pues hay personas con un solo apellido.
+
+    \item Cobro de emisión de tarjeta: La base de datos solo registra las recargas que modifican el saldo de la tarjeta. El cobro de emisión de \$20 MXN se procesa fuera de la base, en el punto de atención, porque el esquema no incluye una tabla de cargos o ventas. El procedimiento \code{sp_crear_tarjeta} sí registra la recarga inicial de \$10 MXN.
     
     \item Gerente y Sucursal: Interpretamos que un Gerente administraría una sola Sucursal y que una Sucursal sería administrada por un solo Gerente.
 

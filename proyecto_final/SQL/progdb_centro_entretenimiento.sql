@@ -631,6 +631,10 @@ BEGIN
         RAISE EXCEPTION 'El premio no tiene puntos configurados';
     END IF;
 
+    IF NEW.PuntosUtilizados < 20 THEN
+        RAISE EXCEPTION 'El canje debe utilizar al menos 20 puntos';
+    END IF;
+
     IF fn_puntos_cliente(NEW.idCliente) < NEW.PuntosUtilizados THEN
         RAISE EXCEPTION 'El cliente % no tiene puntos suficientes', NEW.idCliente;
     END IF;

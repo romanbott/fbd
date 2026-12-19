@@ -21,7 +21,7 @@ rng = random.Random(SEED)
 
 VOLUMEN_PARTIDAS = 3000
 POOL_MAQUINAS_PROPORCION = 0.6
-TARGET_CANJES = 1500
+TARGET_CANJES = 1700
 PREMIO_POR_RANGO = 22
 POOL_SUCURSALES = 60
 
@@ -34,7 +34,7 @@ RANGOS_NACIMIENTO = [
     (dt.date(2009, 1, 1), dt.date(2012, 12, 31)),
     (dt.date(1966, 1, 1), dt.date(2006, 12, 31)),
 ]
-METODOS = ["Efectivo", "Tarjeta Debito", "Tarjeta Credito", "Transferencia"]
+METODOS = ["Efectivo", "Tarjeta Debito", "Tarjeta Credito", "Paypal"]
 
 
 def leer_csv(name: str) -> pd.DataFrame:
@@ -156,13 +156,17 @@ def cargar_juego(engine, juego: pd.DataFrame) -> int:
 
 
 def cargar_premio(engine, premio: pd.DataFrame) -> int:
-    """Asigna puntos necesarios y valor aproximado a cada premio e inserta Premio."""
+    """Asigna puntos, categoría y valor aproximado a cada premio e inserta Premio."""
     premio["PuntosNecesarios"] = rng.choices(
-        [10, 20, 50, 100, 500, 1000],
-        weights=[55, 30, 10, 3, 1, 1],
+        [20, 50, 100, 500, 1000, 2000, 4000, 10000],
+        weights=[45, 25, 15, 8, 4, 2, 1, 1],
         k=len(premio),
     )
     premio["ValorAprox"] = premio["PuntosNecesarios"] / 2
+    premio["Categoria"] = [
+        "Bajo" if puntos <= 1000 else ("Medio" if puntos < 4000 else "Grande")
+        for puntos in premio["PuntosNecesarios"]
+    ]
     return insertar_tabla(engine, "Premio", premio)
 
 

@@ -411,7 +411,7 @@ ALTER TABLE Tarjeta ADD CONSTRAINT ck_tarjeta_estatus CHECK (Estatus IN ('Activa
 -- Recarga
 ALTER TABLE Recarga ADD CONSTRAINT ck_recarga_monto CHECK (MontoAbonar > 0);
 ALTER TABLE Recarga ADD CONSTRAINT ck_recarga_metodo CHECK (
-    MetodoPago IN ('Efectivo', 'Tarjeta Debito', 'Tarjeta Credito', 'Transferencia')
+    MetodoPago IN ('Efectivo', 'Tarjeta Debito', 'Tarjeta Credito', 'Paypal')
 );
 
 -- Sucursal
@@ -428,7 +428,7 @@ ALTER TABLE Maquina ADD CONSTRAINT ck_maquina_estado CHECK (Estado IN ('Activa',
 -- Juego
 ALTER TABLE Juego ADD CONSTRAINT ck_juego_nombre CHECK (Nombre <> '');
 ALTER TABLE Juego ADD CONSTRAINT ck_juego_tipo CHECK (Tipo IN ('destreza', 'velocidad', 'disparos', 'ritmo'));
-ALTER TABLE Juego ADD CONSTRAINT ck_juego_costo CHECK (Costo > 0);
+ALTER TABLE Juego ADD CONSTRAINT ck_juego_costo CHECK (Costo > 0 AND MOD(Costo, 10) = 0);
 ALTER TABLE Juego ADD CONSTRAINT ck_juego_estatus CHECK (Estatus IN ('Activo', 'Descontinuado', 'Archivado'));
 
 -- Partida
@@ -438,9 +438,14 @@ ALTER TABLE Partida ADD CONSTRAINT ck_partida_puntaje CHECK (Puntaje >= 0 AND Pu
 ALTER TABLE Canje ADD CONSTRAINT ck_canje_puntos CHECK (PuntosUtilizados > 0);
 
 -- Premio
-ALTER TABLE Premio ADD CONSTRAINT ck_premio_puntos CHECK (PuntosNecesarios >= 0 AND ValorAprox >= 0);
+ALTER TABLE Premio ADD CONSTRAINT ck_premio_puntos CHECK (PuntosNecesarios >= 20 AND ValorAprox >= 0);
 ALTER TABLE Premio ADD CONSTRAINT ck_premio_rango CHECK (RangoEdad IN ('3-12 Infantil', '13-17 Juvenil', '18+ Adulto'));
 ALTER TABLE Premio ADD CONSTRAINT ck_premio_categoria CHECK (Categoria IN ('Bajo', 'Medio', 'Grande'));
+ALTER TABLE Premio ADD CONSTRAINT ck_premio_categoria_puntos CHECK (
+    (Categoria = 'Bajo' AND PuntosNecesarios BETWEEN 20 AND 1000)
+    OR (Categoria = 'Medio' AND PuntosNecesarios BETWEEN 1001 AND 3999)
+    OR (Categoria = 'Grande' AND PuntosNecesarios >= 4000)
+);
 ALTER TABLE Premio ADD CONSTRAINT ck_premio_nombre CHECK (Nombre <> '');
 ALTER TABLE Premio ADD CONSTRAINT ck_premio_estatus CHECK (Estatus IN ('Activo', 'Descontinuado', 'Archivado'));
 

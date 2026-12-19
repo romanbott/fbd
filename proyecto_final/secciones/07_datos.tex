@@ -163,7 +163,7 @@ El script reemplaza el costo original por un valor entre 10 y 100, siempre múlt
 
 \subsubsection*{Puntos y valor de los premios}
 
-El script asigna los puntos necesarios con una distribución ponderada hacia valores alcanzables: 10, 20, 50, 100, 500 y 1,000. Después calcula \code{ValorAprox} como la mitad de \code{PuntosNecesarios}, de acuerdo con la relación definida en las reglas de negocio.
+El script asigna los puntos necesarios con una distribución ponderada hacia valores alcanzables: 20, 50, 100, 500, 1,000, 2,000, 4,000 y 10,000. Después calcula \code{ValorAprox} como la mitad de \code{PuntosNecesarios} y asigna \code{Categoria} según el rango de puntos: Bajo de 20 a 1,000, Medio de 1,001 a 3,999 y Grande de 4,000 en adelante.
 
 \subsubsection*{Estados de las máquinas}
 
@@ -187,7 +187,7 @@ La generación de partidas toma los clientes y puntajes del archivo fuente de pa
 
 \subsubsection*{Canjes}
 
-La generación de canjes toma 1,500 intentos del archivo fuente de canjes y les asigna clientes con partidas. El script calcula el rango de edad a partir de \code{FechaNacimiento} y selecciona 22 premios por rango junto con su sucursal de inventario. Cada intento recibe un premio y una sucursal compatibles con el rango del cliente y una fecha aleatoria de 2026. Después se llama a \code{sp_realizar_canje}, que valida edad, puntos disponibles, estatus del premio e inventario, calcula \code{PuntosUtilizados} y descuenta las existencias. Se aceptaron 1,329 de los 1,500 intentos.
+La generación de canjes toma 1,700 intentos del archivo fuente de canjes y les asigna clientes con partidas. El script calcula el rango de edad a partir de \code{FechaNacimiento} y selecciona 22 premios por rango junto con su sucursal de inventario. Cada intento recibe un premio y una sucursal compatibles con el rango del cliente y una fecha aleatoria de 2026. Después se llama a \code{sp_realizar_canje}, que valida edad, puntos disponibles, estatus del premio e inventario, calcula \code{PuntosUtilizados} y descuenta las existencias. Se aceptaron 1,128 de los 1,700 intentos.
 
 \subsubsection*{Rechazos y resultados de la corrida}
 
@@ -197,7 +197,7 @@ Cada llamada se ejecuta con conversión explícita de parámetros y los errores 
     \item \code{sp_crear_tarjeta}: 1,000/1,000.
     \item \code{sp_registrar_recarga}: 2,000/2,000.
     \item \code{sp_registrar_partida}: 2,993/3,000.
-    \item \code{sp_realizar_canje}: 1,329/1,500.
+    \item \code{sp_realizar_canje}: 1,128/1,700.
 \end{itemize}
 
 Todas las tablas contienen al menos 1,000 filas. El volcado final se entrega como el script DML del proyecto.

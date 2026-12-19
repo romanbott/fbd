@@ -15,7 +15,7 @@ Este directorio contiene los 26 CSV fuente de Mockaroo, el script único de simu
 - `sp_crear_tarjeta`: 1,000/1,000.
 - `sp_registrar_recarga`: 2,000/2,000.
 - `sp_registrar_partida`: 2,993/3,000.
-- `sp_realizar_canje`: 1,329/1,500.
+- `sp_realizar_canje`: 1,128/1,700.
 - Todas las tablas tienen al menos 1,000 filas en el dump.
 
 ### Consultas
@@ -25,11 +25,11 @@ Este directorio contiene los 26 CSV fuente de Mockaroo, el script único de simu
 02   1000
 03    315
 04   1000
-05    194
-06    806
+05    193
+06    807
 07   1000
 08     60
-09     66
+09     63
 10   1776
 11    199
 12   2790

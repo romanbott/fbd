@@ -46,7 +46,7 @@ Esta sección describe cada relación del modelo relacional con el dominio de su
     \item \textbf{Recarga.}
     \begin{itemize}
         \item \textbf{Llave primaria:} \code{idRecarga} (\code{int}).
-        \item \textbf{Atributos:} \code{fecha} (\code{date}), \code{hora} (\code{time}), \code{MontoAbonar} (\code{decimal(8,2)}, estrictamente mayor que cero) y \code{MetodoPago} (\code{varchar(30)}), todos \sqlkw{NOT NULL}. \code{MetodoPago} solo admite Efectivo, Tarjeta Debito, Tarjeta Credito y Transferencia.
+        \item \textbf{Atributos:} \code{fecha} (\code{date}), \code{hora} (\code{time}), \code{MontoAbonar} (\code{decimal(8,2)}, estrictamente mayor que cero) y \code{MetodoPago} (\code{varchar(30)}), todos \sqlkw{NOT NULL}. \code{MetodoPago} solo admite Efectivo, Tarjeta Debito, Tarjeta Credito y Paypal.
         \item \textbf{Llaves foráneas:} \code{idSucursal}, \code{idCliente}, \code{idTarjeta} y \code{rfc_cajero} (\code{varchar(13)}) son \sqlkw{NOT NULL}:
         \begin{itemize}
             \item \code{idSucursal} hacia \code{Sucursal}.
@@ -75,7 +75,7 @@ Esta sección describe cada relación del modelo relacional con el dominio de su
     \item \textbf{Juego.}
     \begin{itemize}
         \item \textbf{Llave primaria:} \code{idJuego} (\code{int}).
-        \item \textbf{Atributos:} \code{Nombre} (\code{varchar(100)}, no vacío), \code{Tipo} (\code{varchar(15)}) y \code{Costo} (\code{decimal(8,2)}), todos \sqlkw{NOT NULL}. \code{Tipo} solo admite destreza, velocidad, disparos y ritmo. \code{Costo} debe ser mayor que cero.
+        \item \textbf{Atributos:} \code{Nombre} (\code{varchar(100)}, no vacío), \code{Tipo} (\code{varchar(15)}) y \code{Costo} (\code{decimal(8,2)}), todos \sqlkw{NOT NULL}. \code{Tipo} solo admite destreza, velocidad, disparos y ritmo. \code{Costo} debe ser mayor que cero y múltiplo de 10.
         \item \textbf{Estatus:} admite Activo, Descontinuado y Archivado, con \enquote{Activo} por omisión.
         \item \textbf{Llaves foráneas:} ninguna.
     \end{itemize}
@@ -101,8 +101,8 @@ Esta sección describe cada relación del modelo relacional con el dominio de su
     \item \textbf{Premio.}
     \begin{itemize}
         \item \textbf{Llave primaria:} \code{idPremio} (\code{int}).
-        \item \textbf{Atributos:} \code{Nombre} (\code{varchar(100)}, no vacío), \code{PuntosNecesarios} (\code{int}), \code{ValorAprox} (\code{decimal(8,2)}), \code{RangoEdad} (\code{varchar(20)}) y \code{Categoria} (\code{varchar(10)}), todos \sqlkw{NOT NULL}. \code{PuntosNecesarios} y \code{ValorAprox} deben ser mayores o iguales a cero.
-        \item \textbf{Dominios enumerados:} \code{RangoEdad} admite \enquote{3-12 Infantil}, \enquote{13-17 Juvenil} y \enquote{18+ Adulto}. \code{Categoria} admite Bajo, Medio y Grande.
+        \item \textbf{Atributos:} \code{Nombre} (\code{varchar(100)}, no vacío), \code{PuntosNecesarios} (\code{int}), \code{ValorAprox} (\code{decimal(8,2)}), \code{RangoEdad} (\code{varchar(20)}) y \code{Categoria} (\code{varchar(10)}), todos \sqlkw{NOT NULL}. \code{PuntosNecesarios} debe ser al menos 20 y \code{ValorAprox} debe ser mayor o igual a cero.
+        \item \textbf{Dominios enumerados:} \code{RangoEdad} admite \enquote{3-12 Infantil}, \enquote{13-17 Juvenil} y \enquote{18+ Adulto}. \code{Categoria} admite Bajo, Medio y Grande, y debe corresponder con \code{PuntosNecesarios}: Bajo de 20 a 1,000, Medio de 1,001 a 3,999 y Grande de 4,000 en adelante.
         \item \textbf{Estatus:} admite Activo, Descontinuado y Archivado, con \enquote{Activo} por omisión.
         \item \textbf{Llaves foráneas:} ninguna.
     \end{itemize}
