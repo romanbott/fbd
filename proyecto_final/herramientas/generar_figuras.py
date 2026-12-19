@@ -113,6 +113,37 @@ FIGURAS = [
         "xlabel": "Unidades canjeadas",
         "ylabel": "Premio",
     },
+    {
+        "archivo": "consulta_19_balance_sucursal.pdf",
+        "titulo": "Sucursales con mayor balance",
+        "sql": """
+            WITH recargas AS (
+                SELECT idSucursal,
+                       SUM(MontoAbonar) AS total_recargado
+                FROM Recarga
+                GROUP BY idSucursal
+            ),
+            canjes AS (
+                SELECT c.idSucursal,
+                       SUM(c.CantidadPremiosObtenidos * p.ValorAprox) AS total_valor_canjes
+                FROM Canje c
+                INNER JOIN Premio p ON p.idPremio = c.idPremio
+                GROUP BY c.idSucursal
+            )
+            SELECT s.Nombre AS sucursal,
+                   COALESCE(r.total_recargado, 0) - COALESCE(c.total_valor_canjes, 0) AS balance
+            FROM Sucursal s
+            LEFT JOIN recargas r ON r.idSucursal = s.idSucursal
+            LEFT JOIN canjes c ON c.idSucursal = s.idSucursal
+            ORDER BY balance DESC, s.idSucursal ASC
+            LIMIT 10
+        """,
+        "tipo": "barh",
+        "x": "sucursal",
+        "y": "balance",
+        "xlabel": "Balance (MXN)",
+        "ylabel": "Sucursal",
+    },
 ]
 
 
