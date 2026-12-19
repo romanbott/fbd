@@ -3,9 +3,9 @@
 \contentsline {section}{\numberline {2}Decisiones de diseño y suposiciones}{5}{section.2}%
 \contentsline {section}{\numberline {3}Modelo Entidad-Relación}{6}{section.3}%
 \contentsline {section}{\numberline {4}Modelo relacional}{12}{section.4}%
-\contentsline {section}{\numberline {5}Normalización}{17}{section.5}%
-\contentsline {section}{\numberline {6}Programación de la base de datos}{19}{section.6}%
-\contentsline {section}{\numberline {7}Poblamiento de la base de datos}{21}{section.7}%
-\contentsline {section}{\numberline {8}Consultas y reportes}{29}{section.8}%
-\contentsline {section}{\numberline {9}Conclusiones}{50}{section.9}%
-\contentsline {section}{\numberline {A}Lista de archivos y datos del equipo}{51}{section.A}%
+\contentsline {section}{\numberline {5}Normalización}{18}{section.5}%
+\contentsline {section}{\numberline {6}Programación de la base de datos}{20}{section.6}%
+\contentsline {section}{\numberline {7}Poblamiento de la base de datos}{23}{section.7}%
+\contentsline {section}{\numberline {8}Consultas y reportes}{31}{section.8}%
+\contentsline {section}{\numberline {9}Conclusiones}{52}{section.9}%
+\contentsline {section}{\numberline {A}Lista de archivos y datos del equipo}{53}{section.A}%

@@ -79,7 +79,9 @@
 % Página de mayor tamaño para un diagrama. Se usa el bloque probado en las
 % prácticas 5 y 8. Requiere compilar con pdfLaTeX.
 % #1 = título, #2 = archivo, #3 = etiqueta, #4 = nota opcional.
+\newlength{\vsizeRespaldo}
 \newcommand{\paginaDiagrama}[4]{%
+	\setlength{\vsizeRespaldo}{\vsize}%
 	\begingroup
 	\clearpage
 	\pdfpagewidth=35cm
@@ -93,7 +95,7 @@
 	\setlength{\headheight}{0pt}
 	\setlength{\headsep}{0pt}
 	\setlength{\topmargin}{\dimexpr(\pdfpageheight-\textheight)/2 - 1in\relax}
-	\thispagestyle{empty}
+	\pagestyle{empty}
 	\vspace*{\fill}
 	\centering
 	\includegraphics[width=\textwidth,height=0.90\textheight,keepaspectratio]{#2}
@@ -107,10 +109,12 @@
 	\fi
 	\vspace*{\fill}
 	\clearpage
+	\endgroup
 	\restoregeometry
 	\pdfpagewidth=\paperwidth
 	\pdfpageheight=\paperheight
-	\endgroup
+	\setlength{\vsize}{\vsizeRespaldo}%
+	\pagestyle{fancy}
 }
 
 % Página de mayor tamaño para tablas que no caben en el ancho normal.

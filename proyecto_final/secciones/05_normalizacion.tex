@@ -1,3 +1,5 @@
+\begingroup
+\setlength{\emergencystretch}{3em}
 \section{Normalización}
 
 El modelo relacional de PuellaGame ya se encuentra en tercera forma normal (3NF).
@@ -16,8 +18,8 @@ que las entidades débiles y las relaciones multivaluadas se encuentren separada
 en sus propias relaciones.
 
 Los atributos calculados que forman parte del historial de operaciones
-(\code{Tarjeta.Saldo}, \code{Partida.PuntosGanados} y
-\code{Canje.PuntosUtilizados}) se conservan como valores históricos. Su valor
+(\code{Tarjeta.Saldo}, \allowbreak \code{Partida.PuntosGanados} y
+\allowbreak \code{Canje.PuntosUtilizados}) se conservan como valores históricos. Su valor
 se determina al registrar la operación mediante los procedimientos y
 disparadores de la base de datos, por lo que no introducen dependencias
 parciales ni transitivas entre los atributos base de una misma relación.
@@ -52,25 +54,25 @@ inicio determina al resto de los atributos de la relación.
 \begin{itemize}
     \item \textbf{Entidades con llave simple:}
     \begin{itemize}
-        \item \code{Cliente}: \code{idCliente -> Nombre, Paterno, Materno, FechaNacimiento, Sexo, Estatus}.
-        \item \code{Sucursal}: \code{idSucursal -> Nombre, Horario, Telefono, Calle, NumExterior, NumInterior, Colonia, Estado, Estatus}.
-        \item \code{Juego}: \code{idJuego -> Nombre, Tipo, Costo, Estatus}.
-        \item \code{Premio}: \code{idPremio -> PuntosNecesarios, ValorAprox, RangoEdad, Categoria, Nombre, Estatus}.
-        \item \code{Maquina}: \code{idMaquina -> idSucursal, idJuego, Estado}.
+        \item \code{Cliente}: \code{idCliente -> Nombre}, \code{Paterno}, \code{Materno}, \code{FechaNacimiento}, \code{Sexo}, \code{Estatus}.
+        \item \code{Sucursal}: \code{idSucursal -> Nombre}, \code{Horario}, \code{Telefono}, \code{Calle}, \code{NumExterior}, \code{NumInterior}, \code{Colonia}, \code{Estado}, \code{Estatus}.
+        \item \code{Juego}: \code{idJuego -> Nombre}, \code{Tipo}, \code{Costo}, \code{Estatus}.
+        \item \code{Premio}: \code{idPremio -> PuntosNecesarios}, \code{ValorAprox}, \code{RangoEdad}, \code{Categoria}, \code{Nombre}, \code{Estatus}.
+        \item \code{Maquina}: \code{idMaquina -> idSucursal}, \code{idJuego}, \code{Estado}.
         \item \code{Cajero}, \code{EncargadoDePremio} y \code{Tecnico}: su llave natural \code{rfc} determina sus atributos propios.
         \item \code{Gerente}: \code{rfc} es la llave primaria y \code{idSucursal} también es llave candidata por la restricción de unicidad; sus atributos no dependen de otro atributo que no sea llave candidata.
     \end{itemize}
     \item \textbf{Entidades débiles y relaciones compuestas:}
     \begin{itemize}
-        \item \code{Tarjeta}: \code{(idCliente, idTarjeta) -> Saldo, rfc_cajero, Estatus}.
-        \item \code{Inventario}: \code{(idSucursal, idArticulo) -> idPremio, CantidadDisponible}.
-        \item \code{Mantenimiento}: \code{(idMaquina, idMantenimiento) -> fecha, Tipo, DescripcionProblema, rfc_Tecnico}.
+        \item \code{Tarjeta}: \code{(idCliente, idTarjeta) -> Saldo}, \code{rfc_cajero}, \code{Estatus}.
+        \item \code{Inventario}: \code{(idSucursal, idArticulo) -> idPremio}, \code{CantidadDisponible}.
+        \item \code{Mantenimiento}: \code{(idMaquina, idMantenimiento) -> fecha}, \code{Tipo}, \code{DescripcionProblema}, \code{rfc_Tecnico}.
     \end{itemize}
     \item \textbf{Relaciones históricas con llave sustituta:}
     \begin{itemize}
-        \item \code{Recarga}: \code{idRecarga -> idSucursal, idCliente, idTarjeta, rfc_cajero, fecha, hora, MontoAbonar, MetodoPago}.
-        \item \code{Partida}: \code{idPartida -> idMaquina, idCliente, idTarjeta, fecha, hora, Puntaje, PuntosGanados}.
-        \item \code{Canje}: \code{idCanje -> idSucursal, idCliente, idPremio, rfc_EncargadoDePremio, fecha, hora, PuntosUtilizados, CantidadPremiosObtenidos}.
+        \item \code{Recarga}: \code{idRecarga -> idSucursal}, \code{idCliente}, \code{idTarjeta}, \code{rfc_cajero}, \code{fecha}, \code{hora}, \code{MontoAbonar}, \code{MetodoPago}.
+        \item \code{Partida}: \code{idPartida -> idMaquina}, \code{idCliente}, \code{idTarjeta}, \code{fecha}, \code{hora}, \code{Puntaje}, \code{PuntosGanados}.
+        \item \code{Canje}: \code{idCanje -> idSucursal}, \code{idCliente}, \code{idPremio}, \code{rfc_EncargadoDePremio}, \code{fecha}, \code{hora}, \code{PuntosUtilizados}, \code{CantidadPremiosObtenidos}.
     \end{itemize}
     \item \textbf{Relaciones solo de llave:}
     \code{Telefono_Cliente}, \code{Correo_Cliente}, las relaciones de teléfonos y correos de empleados y \code{Certificacion_Tecnico} no tienen atributos que no pertenezcan a una llave.
@@ -87,9 +89,9 @@ En las relaciones con llave compuesta se verifica que los atributos que no
 pertenecen a una llave candidata dependan de la llave completa:
 
 \begin{itemize}
-    \item En \code{Tarjeta}, \code{idCliente} por sí solo no determina \code{Saldo}, \code{rfc_cajero} ni \code{Estatus}, porque un cliente puede tener más de una tarjeta en su historial. La dependencia requiere la pareja \code{(idCliente, idTarjeta)}.
-    \item En \code{Inventario}, una sucursal puede tener varios artículos, por lo que \code{idSucursal} no determina \code{idPremio} ni \code{CantidadDisponible}. La dependencia es sobre \code{(idSucursal, idArticulo)}.
-    \item En \code{Mantenimiento}, una máquina puede tener varios mantenimientos, por lo que \code{idMaquina} no determina los datos de un mantenimiento específico. La dependencia es sobre \code{(idMaquina, idMantenimiento)}.
+    \item En \code{Tarjeta}, \code{idCliente} por sí solo no determina \code{Saldo}, \code{rfc_cajero} ni \code{Estatus}, porque un cliente puede tener más de una tarjeta en su historial. La dependencia requiere la pareja (\code{idCliente}, \code{idTarjeta}).
+    \item En \code{Inventario}, una sucursal puede tener varios artículos, por lo que \code{idSucursal} no determina \code{idPremio} ni \code{CantidadDisponible}. La dependencia es sobre (\code{idSucursal}, \code{idArticulo}).
+    \item En \code{Mantenimiento}, una máquina puede tener varios mantenimientos, por lo que \code{idMaquina} no determina los datos de un mantenimiento específico. La dependencia es sobre (\code{idMaquina}, \code{idMantenimiento}).
     \item Las relaciones formadas únicamente por llaves no tienen atributos fuera de las llaves; por lo tanto, también cumplen 2NF.
 \end{itemize}
 
@@ -132,3 +134,4 @@ decomposiciones ni cambios al DDL porque el modelo relacional original ya
 elimina grupos repetidos, dependencias parciales y dependencias transitivas.
 El esquema normalizado coincide con el modelo relacional presentado en este
 reporte.
+\endgroup
