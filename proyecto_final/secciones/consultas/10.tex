@@ -1,8 +1,9 @@
 \subsection*{Consulta 10}
 
-% TODO: describir la pregunta y la conclusión.
+\emph{¿Qué empleados tienen un salario superior al promedio de todo el personal?}
+
 \sqlfile{SQL/consultas/10.sql}
 
 \input{secciones/consultas/tablas/10}
 
-% TODO: incluir la conclusión.
+La consulta reúne al personal de las cuatro subentidades de Empleado mediante \code{UNION ALL}, calcula el salario promedio del conjunto y conserva a quienes superan ese promedio, ordenados de mayor a menor salario. Así se identifica la parte del personal con percepciones por encima de la media general.

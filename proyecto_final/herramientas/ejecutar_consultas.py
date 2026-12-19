@@ -3,7 +3,7 @@
 # dependencies = ["pandas", "psycopg[binary]", "sqlalchemy"]
 # ///
 
-"""Ejecuta las consultas SQL y genera tablas LaTeX con las primeras cinco filas."""
+"""Ejecuta las consultas SQL y genera tablas LaTeX con una muestra de resultados."""
 
 import datetime as dt
 import decimal
@@ -20,6 +20,61 @@ DSN = "postgresql://postgres:sim@127.0.0.1:15432/puellagame_sim"
 MAX_FILAS = 5
 MAX_FILAS_ANCHA = 20
 COLUMNAS_PAGINA_ANCHA = 9
+
+ENCABEZADOS = {
+    "idsucursal": "ID de sucursal",
+    "sucursal": "Sucursal",
+    "totalmaquinas": "Total de máquinas",
+    "juegosdisponibles": "Juegos disponibles",
+    "tiposdejuego": "Tipos de juego",
+    "maquinasactivas": "Máquinas activas",
+    "totalpartidas": "Total de partidas",
+    "clientesatendidos": "Clientes atendidos",
+    "promediopartidasporcliente": "Promedio de partidas por cliente",
+    "idjuego": "ID de juego",
+    "juego": "Juego",
+    "tipo": "Tipo",
+    "costo": "Costo",
+    "jugadoresdistintos": "Jugadores distintos",
+    "ingresosestimados": "Ingresos estimados",
+    "totalrecargas": "Total de recargas",
+    "montorecaudado": "Monto recaudado",
+    "metodopagomasutilizado": "Método de pago más utilizado",
+    "idcliente": "ID de cliente",
+    "nombre": "Nombre",
+    "paterno": "Paterno",
+    "materno": "Materno",
+    "maquinas_activas": "Máquinas activas",
+    "total_recargado": "Total recargado",
+    "categoria": "Categoría",
+    "unidades": "Unidades",
+    "salario": "Salario",
+    "anio": "Año",
+    "mes": "Mes",
+    "visitas": "Visitas",
+    "anio_vip": "Año VIP",
+    "mes_vip": "Mes VIP",
+    "puntos_disponibles": "Puntos disponibles",
+    "rfc": "RFC",
+    "areaespecialidad": "Área de especialidad",
+    "total_mantenimientos": "Total de mantenimientos",
+    "maquinas_atendidas": "Máquinas atendidas",
+    "tipos_mantenimiento": "Tipos de mantenimiento",
+    "primer_mantenimiento": "Primer mantenimiento",
+    "ultimo_mantenimiento": "Último mantenimiento",
+    "posicion": "Posición",
+    "partidas_jugadas": "Partidas jugadas",
+    "puntos_ganados": "Puntos ganados",
+    "idmaquina": "ID de máquina",
+    "total_partidas": "Total de partidas",
+    "clientes_distintos": "Clientes distintos",
+    "ultima_partida": "Última partida",
+    "total_valor_canjes": "Valor de canjes",
+    "balance": "Balance",
+    "resultado": "Resultado",
+    "fecha": "Fecha",
+    "puntos_generados": "Puntos generados",
+}
 
 
 def crear_engine():
@@ -46,6 +101,9 @@ def escapar_latex(texto: str) -> str:
 
 def encabezado(columna) -> str:
     """Convierte el nombre de una columna en un encabezado legible."""
+    clave = str(columna).strip().lower()
+    if clave in ENCABEZADOS:
+        return ENCABEZADOS[clave]
     texto = str(columna).replace("_", " ").strip()
     return texto[:1].upper() + texto[1:]
 
