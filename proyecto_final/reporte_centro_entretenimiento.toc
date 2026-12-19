@@ -7,5 +7,5 @@
 \contentsline {section}{\numberline {6}Programación de la base de datos}{19}{section.6}%
 \contentsline {section}{\numberline {7}Poblamiento de la base de datos}{21}{section.7}%
 \contentsline {section}{\numberline {8}Consultas y reportes}{29}{section.8}%
-\contentsline {section}{\numberline {9}Conclusiones}{51}{section.9}%
-\contentsline {section}{\numberline {A}Lista de archivos y datos del equipo}{52}{section.A}%
+\contentsline {section}{\numberline {9}Conclusiones}{49}{section.9}%
+\contentsline {section}{\numberline {A}Lista de archivos y datos del equipo}{50}{section.A}%

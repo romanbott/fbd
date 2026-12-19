@@ -18,7 +18,8 @@ CONSULTAS_DIR = PROJECT_DIR / "SQL" / "consultas"
 TABLAS_DIR = PROJECT_DIR / "secciones" / "consultas" / "tablas"
 DSN = "postgresql://postgres:sim@127.0.0.1:15432/puellagame_sim"
 MAX_FILAS = 5
-ANCHO_TABLA_PAGINA_ANCHA = 85
+MAX_FILAS_ANCHA = 20
+COLUMNAS_PAGINA_ANCHA = 9
 
 
 def crear_engine():
@@ -107,7 +108,9 @@ def formatear_valor(valor) -> str:
 
 def generar_tabla(df: pd.DataFrame, nombre: str) -> str:
     """Genera el contenido LaTeX de la tabla con las primeras filas."""
-    tabla = df.head(MAX_FILAS)
+    es_ancha = len(df.columns) >= COLUMNAS_PAGINA_ANCHA
+    filas_mostradas = MAX_FILAS_ANCHA if es_ancha else MAX_FILAS
+    tabla = df.head(filas_mostradas)
     columnas = list(tabla.columns)
     alineaciones = [
         "r" if pd.api.types.is_numeric_dtype(tabla[columna]) else "l"
@@ -122,24 +125,13 @@ def generar_tabla(df: pd.DataFrame, nombre: str) -> str:
         " & ".join(formatear_valor(valor) for valor in fila) + r" \\"
         for fila in tabla.itertuples(index=False, name=None)
     ]
-    textos = [
-        [formatear_valor(valor) for valor in fila]
-        for fila in tabla.itertuples(index=False, name=None)
-    ]
-    ancho_estimado = sum(
-        max(
-            *(len(linea) for linea in lineas_encabezado(columna)),
-            *(len(fila[indice]) for fila in textos),
-        )
-        for indice, columna in enumerate(columnas)
-    )
     lineas = [
         r"\begin{table}[H]",
         r"\centering",
         r"\small",
         r"\setlength{\tabcolsep}{5pt}",
         r"\rowcolors{2}{white}{tablacebra}",
-        f"\\caption{{Consulta {nombre}: primeras {MAX_FILAS} filas de {len(df):,} resultados.}}",
+        f"\\caption{{Consulta {nombre}: primeras {filas_mostradas} filas de {len(df):,} resultados.}}",
         f"\\label{{tab:consulta_{nombre}}}",
         f"\\begin{{tabular}}{{{alineacion}}}",
         r"\toprule",
@@ -152,7 +144,7 @@ def generar_tabla(df: pd.DataFrame, nombre: str) -> str:
         r"\end{table}",
     ]
     tabla_tex = "\n".join(lineas) + "\n"
-    if ancho_estimado > ANCHO_TABLA_PAGINA_ANCHA:
+    if es_ancha:
         tabla_tex = (
             "\\begin{paginaTablaAncha}\n"
             + tabla_tex
