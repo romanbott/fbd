@@ -152,6 +152,43 @@ def crear_engine():
     return create_engine(DSN.replace("postgresql://", "postgresql+psycopg://", 1))
 
 
+def graficar_actividad_diaria(engine) -> None:
+    """Genera la figura de actividad diaria de la consulta 20."""
+    archivo = FIGURAS_DIR / "consulta_20_actividad_diaria.pdf"
+    sql = (PROJECT_DIR / "SQL" / "consultas" / "20.sql").read_text(encoding="utf-8")
+    df = pd.read_sql(sql, engine)
+    df["fecha"] = pd.to_datetime(df["fecha"])
+
+    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(9, 6), sharex=True)
+
+    ax1.plot(df["fecha"], df["total_partidas"], color="#4C72B0", label="Partidas")
+    ax1.plot(
+        df["fecha"],
+        df["jugadores_distintos"],
+        color="#DD8452",
+        label="Jugadores distintos",
+    )
+    ax1.set_title("Actividad diaria en 2026")
+    ax1.set_ylabel("Partidas / jugadores")
+    ax1.grid(axis="y", alpha=0.25)
+    ax1.spines["top"].set_visible(False)
+    ax1.spines["right"].set_visible(False)
+    ax1.legend(frameon=False)
+
+    ax2.plot(df["fecha"], df["puntos_generados"], color="#55A868")
+    ax2.set_xlabel("Fecha")
+    ax2.set_ylabel("Puntos generados")
+    ax2.grid(axis="y", alpha=0.25)
+    ax2.spines["top"].set_visible(False)
+    ax2.spines["right"].set_visible(False)
+
+    fig.tight_layout()
+    fig.autofmt_xdate()
+    fig.savefig(archivo, bbox_inches="tight")
+    plt.close(fig)
+    print(f"{archivo.name}: {len(df)} filas")
+
+
 def main() -> None:
     """Ejecuta las consultas de cada figura y guarda las gráficas en PDF."""
     FIGURAS_DIR.mkdir(parents=True, exist_ok=True)
@@ -184,6 +221,7 @@ def main() -> None:
             fig.savefig(destino, bbox_inches="tight")
             plt.close(fig)
             print(f"{destino.name}: {len(df)} filas")
+        graficar_actividad_diaria(engine)
     finally:
         engine.dispose()
 

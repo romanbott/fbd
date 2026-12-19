@@ -4,52 +4,6 @@
 -- No editar este archivo a mano. Editar los archivos de SQL/consultas/.
 --
 
--- Consulta 1
-SELECT *
-    FROM juego
-    WHERE tipo IN ('ritmo', 'velocidad')
-        AND costo <= 30
-    ORDER BY costo ASC, nombre ASC;
-
-
--- Consulta 01bis
--- Cantidad de sucursales por estado, con su estatus y contabilizando las máquinas instaladas.
-WITH maquinas AS (
-    SELECT
-        idSucursal,
-        COUNT(*) AS TotalMaquinas,
-        COUNT(*) FILTER (
-            WHERE Estado = 'Activa'
-        ) AS MaquinasActivas
-    FROM Maquina
-    GROUP BY idSucursal
-)
-SELECT
-    s.Estado,
-    COUNT(*) AS TotalSucursales,
-    COUNT(*) FILTER (
-        WHERE s.Estatus = 'Activa'
-    ) AS SucursalesActivas,
-    COUNT(*) FILTER (
-        WHERE s.Estatus = 'Inactiva'
-    ) AS SucursalesInactivas,
-    SUM(m.TotalMaquinas) AS TotalMaquinas,
-    SUM(m.MaquinasActivas) AS MaquinasActivas
-FROM Sucursal s
-LEFT JOIN maquinas m
-    ON s.idSucursal = m.idSucursal
-GROUP BY s.Estado
-ORDER BY TotalSucursales DESC;
--- Consulta 2
-SELECT
-    nombre,
-    valoraprox AS valor_monetario,
-    puntosnecesarios AS puntos_requeridos
-    FROM premio
-    WHERE rangoedad = '18+ Adulto'
-      AND categoria IN ('Medio');
-
-
 -- Consulta 02bis
 -- Cantidad de máquinas, juegos diferentes y tipos de juego disponibles en cada sucursal.
 SELECT
@@ -68,18 +22,6 @@ LEFT JOIN Juego j
     ON m.idJuego = j.idJuego
 GROUP BY s.idSucursal, s.Nombre
 ORDER BY TotalMaquinas DESC;
-
--- Consulta 3
-SELECT
-    s.idsucursal,
-    s.nombre AS sucursal,
-    m.idmaquina,
-    m.estado
-FROM maquina m
-INNER JOIN sucursal s ON m.idsucursal = s.idsucursal
-WHERE m.estado IN ('Mantenimiento', 'Baja')
-ORDER BY s.idsucursal ASC, m.estado ASC, m.idmaquina;
-
 
 -- Consulta 03bis
 -- Número de partidas, clientes distintos y promedio de partidas por cliente en cada sucursal en noviembre de 2026.
@@ -107,20 +49,6 @@ FROM Sucursal s
 LEFT JOIN actividad a
     ON s.idSucursal = a.idSucursal
 ORDER BY TotalPartidas DESC NULLS LAST;
--- Consulta 4
-SELECT 
-    s.idSucursal,
-    s.Nombre AS sucursal,
-    i.idArticulo,
-    i.idPremio,
-    p.Nombre AS premio,
-    i.CantidadDisponible
-FROM Sucursal s
-LEFT JOIN Inventario i ON i.idSucursal = s.idSucursal
-LEFT JOIN Premio p ON p.idPremio = i.idPremio
-ORDER BY s.idSucursal, i.idArticulo;
-
-
 -- Consulta 04bis
 -- Ranking de los juegos según partidas jugadas e ingresos
 SELECT
@@ -138,30 +66,6 @@ JOIN Partida p
     ON m.idMaquina = p.idMaquina
 GROUP BY j.idJuego, j.Nombre, j.Tipo, j.Costo
 ORDER BY TotalPartidas DESC;
--- Consulta 5
-SELECT
-    rfc,
-    nombre,
-    paterno,
-    materno,
-    horariotrabajo,
-    'Cajero' AS puesto
-    FROM cajero
-
-UNION ALL
-
-SELECT
-    rfc,
-    nombre,
-    paterno,
-    materno,
-    horariotrabajo,
-    'Encargado de premios' AS puesto
-    FROM encargadodepremio
-
-ORDER BY paterno ASC, nombre ASC;
-
-
 -- Consulta 05bis
 -- Muestra la cantidad de recargas, el monto recaudado y el método de pago más utilizado en cada sucursal
 WITH pagos AS (
@@ -219,28 +123,6 @@ SELECT
         AND m.estado = 'Activa'
     GROUP BY s.idsucursal, s.nombre
     ORDER BY s.idsucursal ASC;
-
-
--- Consulta 9
-SELECT
-    j.nombre AS juego,
-    j.tipo,
-    MIN(p.puntaje) AS puntos_minimos,
-    MAX(p.puntaje) AS puntos_maximos,
-    AVG(p.puntaje) AS promedio_puntos
-    FROM juego j
-    INNER JOIN maquina m ON j.idjuego = m.idjuego
-    INNER JOIN partida p ON m.idmaquina = p.idmaquina
-    GROUP BY j.idjuego, j.nombre, j.tipo
-    ORDER BY promedio_puntos DESC;
-
-
--- Consulta 10
-SELECT
-    SUM(montoabonar) AS dinero_obtenido
-    FROM recarga
-    WHERE fecha >= '2026-11-01'
-    AND fecha < '2026-12-01';
 
 
 -- Consulta 10bis
