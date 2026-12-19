@@ -1,10 +1,11 @@
--- Consulta 7
+-- Consulta 07
 SELECT
-    c.idCliente,
-    c.Nombre,
-    c.Paterno,
-    c.Materno
-    FROM Cliente c
-    WHERE NOT EXISTS ( SELECT 1 FROM Canje cj WHERE cj.idcliente = c.idcliente )
-    ORDER BY c.paterno ASC, c.nombre ASC;
+    s.idsucursal,
+    s.nombre AS sucursal,
+    COUNT(m.idmaquina) AS maquinas_activas
+    FROM sucursal s
+    LEFT JOIN maquina m ON s.idsucursal = m.idsucursal
+        AND m.estado = 'Activa'
+    GROUP BY s.idsucursal, s.nombre
+    ORDER BY s.idsucursal ASC;
 

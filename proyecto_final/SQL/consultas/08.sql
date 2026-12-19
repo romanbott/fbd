@@ -1,11 +1,12 @@
--- Consulta 8
+-- Consulta 08
+-- Total recargado por sucursal durante noviembre de 2026.
 SELECT
-    s.idsucursal,
-    s.nombre AS sucursal,
-    COUNT(m.idmaquina) AS maquinas_activas
-    FROM sucursal s
-    LEFT JOIN maquina m ON s.idsucursal = m.idsucursal
-        AND m.estado = 'Activa'
-    GROUP BY s.idsucursal, s.nombre
-    ORDER BY s.idsucursal ASC;
-
+    s.idSucursal,
+    s.Nombre AS sucursal,
+    SUM(r.MontoAbonar) AS total_recargado
+FROM Recarga r
+INNER JOIN Sucursal s ON s.idSucursal = r.idSucursal
+WHERE r.fecha >= DATE '2026-11-01'
+  AND r.fecha < DATE '2026-12-01'
+GROUP BY s.idSucursal, s.Nombre
+ORDER BY total_recargado DESC, s.idSucursal ASC;

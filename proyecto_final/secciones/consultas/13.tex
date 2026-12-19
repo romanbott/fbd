@@ -1,8 +1,11 @@
 \subsection*{Consulta 13}
 
-% TODO: describir la pregunta y la conclusión.
+\emph{¿Qué clientes obtuvieron la categoría VIP en cada mes y cuántos puntos tienen disponibles?}
+
+La vista \code{v_vip_mensual} obtiene los meses en que un cliente acumuló al menos 10 visitas; la función \code{fn_puntos_cliente} calcula los puntos ganados menos los utilizados en canjes.
+
 \sqlfile{SQL/consultas/13.sql}
 
 \input{secciones/consultas/tablas/13}
 
-% TODO: incluir la conclusión.
+La consulta muestra el historial mensual derivado de la categoría VIP sin almacenarla en una tabla y relaciona cada periodo VIP con el saldo de puntos del cliente.

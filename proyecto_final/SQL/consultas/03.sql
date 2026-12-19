@@ -1,4 +1,4 @@
--- Consulta 04bis
+-- Consulta 03
 -- Ranking de los juegos según partidas jugadas e ingresos
 SELECT
     j.idJuego,

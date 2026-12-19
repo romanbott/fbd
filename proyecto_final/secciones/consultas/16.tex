@@ -1,6 +1,6 @@
 \subsection*{Consulta 16}
 
-\emph{¿Cuántos mantenimientos ha realizado cada técnico, cuántas máquinas distintas ha atendido y cuál fue su última intervención?}
+\emph{¿Qué tan utilizadas están las máquinas activas, cuánto ingreso estimado generan y cuándo fue su última partida?}
 
 \sqlfile{SQL/consultas/16.sql}
 
@@ -8,9 +8,9 @@
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.85\textwidth]{consulta_16_mantenimientos_especialidad.pdf}
-    \caption{Distribución de los mantenimientos realizados según el área de especialidad del técnico.}
+    \includegraphics[width=0.85\textwidth]{consulta_16_ingresos_maquinas.pdf}
+    \caption{Diez máquinas activas con mayor ingreso estimado por partidas jugadas.}
     \label{fig:consulta_16}
 \end{figure}
 
-La consulta relaciona los mantenimientos con los técnicos y su área de especialidad, agrupando por técnico para mostrar el total de intervenciones, las máquinas atendidas, los tipos de mantenimiento y las fechas de su actividad.
+La consulta parte de las máquinas activas con un \code{LEFT JOIN} hacia las partidas para incluir también las máquinas sin juego reciente, y resume sus partidas, clientes distintos, ingresos estimados y última fecha de actividad.

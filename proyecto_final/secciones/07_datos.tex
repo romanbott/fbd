@@ -226,7 +226,7 @@ La generación de recargas conserva las 1,000 recargas originales del archivo fu
 
 \subsubsection*{Partidas}
 
-La generación de partidas toma los clientes y puntajes del archivo fuente de partidas como plantillas y genera 3,000 intentos de partida. Consulta las máquinas activas desde PostgreSQL y selecciona un conjunto aleatorio del 60\% de ellas. El 40\% restante permite conservar juegos activos sin partidas para la consulta 13. Dentro del conjunto, el 80\% de las partidas se asigna al 10\% de las máquinas y el 20\% al resto. Las fechas están entre septiembre y noviembre de 2026 y las horas se generan con hora y minuto aleatorios, con segundos en cero. Cada intento se registra con \code{sp_registrar_partida}, que valida máquina activa, tarjeta activa y saldo suficiente, calcula \code{PuntosGanados} y descuenta el costo del juego. Se aceptaron 2,993 de los 3,000 intentos.
+La generación de partidas toma los clientes y puntajes del archivo fuente de partidas como plantillas y genera 3,000 intentos de partida. Consulta las máquinas activas desde PostgreSQL y selecciona un conjunto aleatorio del 60\% de ellas. El 40\% restante permite conservar juegos activos sin partidas para la consulta 11. Dentro del conjunto, el 80\% de las partidas se asigna al 10\% de las máquinas y el 20\% al resto. Las fechas están entre septiembre y noviembre de 2026 y las horas se generan con hora y minuto aleatorios, con segundos en cero. Cada intento se registra con \code{sp_registrar_partida}, que valida máquina activa, tarjeta activa y saldo suficiente, calcula \code{PuntosGanados} y descuenta el costo del juego. Se aceptaron 2,993 de los 3,000 intentos.
 
 \subsubsection*{Canjes}
 

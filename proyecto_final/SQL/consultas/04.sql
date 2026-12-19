@@ -1,4 +1,4 @@
--- Consulta 05bis
+-- Consulta 04
 -- Muestra la cantidad de recargas, el monto recaudado y el método de pago más utilizado en cada sucursal
 WITH pagos AS (
     SELECT

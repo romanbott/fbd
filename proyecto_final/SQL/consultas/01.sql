@@ -1,4 +1,4 @@
--- Consulta 02bis
+-- Consulta 01
 -- Cantidad de máquinas, juegos diferentes y tipos de juego disponibles en cada sucursal.
 SELECT
     s.idSucursal,

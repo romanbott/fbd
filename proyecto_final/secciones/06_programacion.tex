@@ -6,7 +6,7 @@ La base de datos de PuellaGame se implementó en PostgreSQL con objetos escritos
 
 \begin{itemize}
     \item \code{fn_es_vip}: recibe un cliente y una fecha, y consulta la vista \code{v_vip_mensual} para determinar si el cliente es VIP en el mes y año indicados. La categoría VIP no se almacena en una tabla: se deriva del conteo de visitas mensuales.
-    \item \code{fn_puntos_cliente}: calcula los puntos disponibles de un cliente. Suma \code{PuntosGanados} de sus partidas y resta \code{PuntosUtilizados} de sus canjes. Si alguna suma es nula, la considera cero. Se utiliza en la validación de canjes y en la consulta 15.
+    \item \code{fn_puntos_cliente}: calcula los puntos disponibles de un cliente. Suma \code{PuntosGanados} de sus partidas y resta \code{PuntosUtilizados} de sus canjes. Si alguna suma es nula, la considera cero. Se utiliza en la validación de canjes y en la consulta 13.
     \item \code{fn_edad_cliente}: calcula la edad actual de un cliente a partir de \code{FechaNacimiento}. Resta un año si el mes y día actuales son anteriores al cumpleaños.
     \item \code{fn_ganancias_sucursal}: calcula para una sucursal las recargas recibidas durante 2026 menos el valor aproximado de los premios canjeados durante 2026. Si no hay movimientos, usa cero para evitar resultados nulos.
     \item \code{fn_puntos_partida}: calcula los puntos ganados en una partida según el tipo de juego. En \code{destreza} y \code{disparos} la base es el puntaje de la partida. En \code{velocidad} y \code{ritmo} asigna 20 puntos cuando hay menos de cinco puntajes mayores en el mismo juego y sucursal, y cero en caso contrario. Después aplica el bono del 10\% si \code{fn_es_vip} indica que el cliente es VIP en la fecha de la partida.

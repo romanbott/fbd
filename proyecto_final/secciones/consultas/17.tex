@@ -1,6 +1,8 @@
 \subsection*{Consulta 17}
 
-\emph{¿Cuáles son los cinco clientes que más puntos ganaron en cada sucursal?}
+\emph{¿Qué sucursales presentan superávit o déficit al comparar las recargas recibidas con el valor aproximado de los premios canjeados?}
+
+La consulta compara los ingresos por recargas contra el valor aproximado de los premios entregados en cada sucursal. Este balance funciona como un indicador de margen bruto. No incluye gastos operativos como salarios, renta o mantenimiento.
 
 \sqlfile{SQL/consultas/17.sql}
 
@@ -8,9 +10,9 @@
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.85\textwidth]{consulta_17_clientes_puntos.pdf}
-    \caption{Diez clientes con mayor cantidad de puntos ganados en las partidas.}
+    \includegraphics[width=0.85\textwidth]{consulta_17_balance_sucursal.pdf}
+    \caption{Diez sucursales con mayor balance entre recargas y valor aproximado de premios canjeados.}
     \label{fig:consulta_17}
 \end{figure}
 
-Mediante una expresión de tabla común (CTE) y la función de ventana \code{ROW\_NUMBER}, la consulta calcula las partidas jugadas y los puntos ganados por cliente en cada sucursal, y conserva los cinco primeros lugares de cada sucursal.
+Las sucursales con balance positivo cubren con sus recargas el valor aproximado de los premios que entregaron. Las sucursales con balance negativo requieren revisión de su operación o de la asignación de premios.

@@ -4,7 +4,7 @@
 -- No editar este archivo a mano. Editar los archivos de SQL/consultas/.
 --
 
--- Consulta 02bis
+-- Consulta 01
 -- Cantidad de máquinas, juegos diferentes y tipos de juego disponibles en cada sucursal.
 SELECT
     s.idSucursal,
@@ -23,7 +23,7 @@ LEFT JOIN Juego j
 GROUP BY s.idSucursal, s.Nombre
 ORDER BY TotalMaquinas DESC;
 
--- Consulta 03bis
+-- Consulta 02
 -- Número de partidas, clientes distintos y promedio de partidas por cliente en cada sucursal en noviembre de 2026.
 WITH actividad AS (
     SELECT
@@ -49,7 +49,7 @@ FROM Sucursal s
 LEFT JOIN actividad a
     ON s.idSucursal = a.idSucursal
 ORDER BY TotalPartidas DESC NULLS LAST;
--- Consulta 04bis
+-- Consulta 03
 -- Ranking de los juegos según partidas jugadas e ingresos
 SELECT
     j.idJuego,
@@ -66,7 +66,7 @@ JOIN Partida p
     ON m.idMaquina = p.idMaquina
 GROUP BY j.idJuego, j.Nombre, j.Tipo, j.Costo
 ORDER BY TotalPartidas DESC;
--- Consulta 05bis
+-- Consulta 04
 -- Muestra la cantidad de recargas, el monto recaudado y el método de pago más utilizado en cada sucursal
 WITH pagos AS (
     SELECT
@@ -90,7 +90,7 @@ SELECT
     MontoRecaudado
 FROM pagos
 ORDER BY Sucursal, TotalRecargas DESC;
--- Consulta 6
+-- Consulta 05
 SELECT 
     c.idCliente, 
     c.Nombre, 
@@ -102,7 +102,7 @@ SELECT
     ORDER BY c.paterno ASC, c.nombre ASC;
 
 
--- Consulta 7
+-- Consulta 06
 SELECT
     c.idCliente,
     c.Nombre,
@@ -113,7 +113,7 @@ SELECT
     ORDER BY c.paterno ASC, c.nombre ASC;
 
 
--- Consulta 8
+-- Consulta 07
 SELECT
     s.idsucursal,
     s.nombre AS sucursal,
@@ -125,7 +125,7 @@ SELECT
     ORDER BY s.idsucursal ASC;
 
 
--- Consulta 10bis
+-- Consulta 08
 -- Total recargado por sucursal durante noviembre de 2026.
 SELECT
     s.idSucursal,
@@ -138,7 +138,7 @@ WHERE r.fecha >= DATE '2026-11-01'
 GROUP BY s.idSucursal, s.Nombre
 ORDER BY total_recargado DESC, s.idSucursal ASC;
 
--- Consulta 11
+-- Consulta 09
 -- premios con mayor demanda y al menos 10 unidades canjeadas
 SELECT p.nombre, p.categoria, SUM(c.cantidadpremiosobtenidos) AS unidades
        FROM premio p INNER JOIN canje c ON c.idpremio = p.idpremio
@@ -147,7 +147,7 @@ SELECT p.nombre, p.categoria, SUM(c.cantidadpremiosobtenidos) AS unidades
        ORDER BY unidades DESC;
 
 
--- Consulta 12
+-- Consulta 10
 -- empleados con salario superior al promedio de todos los empleados
 -- trabajamos sobre la unión total de todas las subentidades de Empleado
 WITH empleado AS (
@@ -161,7 +161,7 @@ SELECT nombre, paterno, salario FROM empleado
        ORDER BY salario DESC;
 
 
--- Consulta 13
+-- Consulta 11
 -- Juegos con al menos una máquina activa y sin partidas en ninguna de sus máquinas
 SELECT j.idjuego, j.nombre, j.tipo FROM juego j
     WHERE EXISTS (
@@ -173,7 +173,7 @@ SELECT j.idjuego, j.nombre, j.tipo FROM juego j
 	  WHERE m.idjuego = j.idjuego
     ) ORDER BY j.nombre ASC;
 
--- Consulta 14
+-- Consulta 12
 -- Visitas únicas por cliente, sucursal y mes.
 SELECT
     v.idCliente,
@@ -192,7 +192,7 @@ GROUP BY v.idCliente, c.Nombre, c.Paterno,
          EXTRACT(YEAR FROM v.fecha), EXTRACT(MONTH FROM v.fecha)
 ORDER BY anio ASC, mes ASC, visitas DESC, v.idCliente ASC;
 
--- Consulta 15
+-- Consulta 13
 -- Historial mensual de clientes VIP y sus puntos disponibles.
 SELECT
     v.idCliente,
@@ -205,7 +205,7 @@ FROM v_vip_mensual v
 INNER JOIN Cliente c ON c.idCliente = v.idCliente
 ORDER BY v.anio_vip ASC, v.mes_vip ASC, v.idCliente ASC;
 
--- Consulta 16
+-- Consulta 14
 -- Mantenimientos realizados por técnico, su especialidad y máquinas atendidas.
 SELECT
     t.rfc,
@@ -222,7 +222,7 @@ INNER JOIN Mantenimiento m ON m.rfc_Tecnico = t.rfc
 GROUP BY t.rfc, t.Nombre, t.Paterno, t.AreaEspecialidad
 ORDER BY total_mantenimientos DESC, t.rfc ASC;
 
--- Consulta 17
+-- Consulta 15
 -- Top 5 clientes por puntos ganados en cada sucursal.
 WITH puntos_cliente AS (
     SELECT
@@ -261,7 +261,7 @@ FROM ranking
 WHERE posicion <= 5
 ORDER BY idSucursal ASC, posicion ASC, idCliente ASC;
 
--- Consulta 18
+-- Consulta 16
 -- Actividad de las máquinas activas: partidas, clientes, ingresos estimados y última fecha.
 SELECT
     s.idSucursal,
@@ -282,7 +282,7 @@ WHERE m.Estado = 'Activa'
 GROUP BY s.idSucursal, s.Nombre, m.idMaquina, j.Nombre, j.Tipo, j.Costo
 ORDER BY ingresos_estimados DESC, total_partidas DESC, m.idMaquina ASC;
 
--- Consulta 19
+-- Consulta 17
 -- Balance por sucursal: recargas menos valor aproximado de premios canjeados.
 WITH recargas AS (
     SELECT idSucursal,
@@ -313,7 +313,7 @@ LEFT JOIN recargas r ON r.idSucursal = s.idSucursal
 LEFT JOIN canjes c ON c.idSucursal = s.idSucursal
 ORDER BY balance DESC, s.idSucursal ASC;
 
--- Consulta 20
+-- Consulta 18
 -- Actividad en todas las sucursales durante 2026
 SELECT
     p.fecha::date AS fecha,

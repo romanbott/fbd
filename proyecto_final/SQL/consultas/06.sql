@@ -1,11 +1,10 @@
--- Consulta 6
-SELECT 
-    c.idCliente, 
-    c.Nombre, 
-    c.Paterno, 
+-- Consulta 06
+SELECT
+    c.idCliente,
+    c.Nombre,
+    c.Paterno,
     c.Materno
     FROM Cliente c
-    WHERE EXISTS (SELECT 1 FROM Recarga r WHERE r.idCliente = c.idCliente)
-    AND EXISTS (SELECT 1 FROM Canje cj WHERE cj.idCliente = c.idCliente)
+    WHERE NOT EXISTS ( SELECT 1 FROM Canje cj WHERE cj.idcliente = c.idcliente )
     ORDER BY c.paterno ASC, c.nombre ASC;
 

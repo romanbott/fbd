@@ -1,38 +1,30 @@
 -- Consulta 17
--- Top 5 clientes por puntos ganados en cada sucursal.
-WITH puntos_cliente AS (
-    SELECT
-        s.idSucursal,
-        s.Nombre AS sucursal,
-        c.idCliente,
-        c.Nombre,
-        c.Paterno,
-        COUNT(*) AS partidas_jugadas,
-        SUM(p.PuntosGanados) AS puntos_ganados
-    FROM Partida p
-    INNER JOIN Maquina m ON m.idMaquina = p.idMaquina
-    INNER JOIN Sucursal s ON s.idSucursal = m.idSucursal
-    INNER JOIN Cliente c ON c.idCliente = p.idCliente
-    GROUP BY s.idSucursal, s.Nombre, c.idCliente, c.Nombre, c.Paterno
+-- Balance por sucursal: recargas menos valor aproximado de premios canjeados.
+WITH recargas AS (
+    SELECT idSucursal,
+           SUM(MontoAbonar) AS total_recargado
+    FROM Recarga
+    GROUP BY idSucursal
 ),
-ranking AS (
-    SELECT
-        pc.*,
-        ROW_NUMBER() OVER (
-            PARTITION BY pc.idSucursal
-            ORDER BY pc.puntos_ganados DESC, pc.idCliente ASC
-        ) AS posicion
-    FROM puntos_cliente pc
+canjes AS (
+    SELECT c.idSucursal,
+           SUM(c.CantidadPremiosObtenidos * p.ValorAprox) AS total_valor_canjes
+    FROM Canje c
+    INNER JOIN Premio p ON p.idPremio = c.idPremio
+    GROUP BY c.idSucursal
 )
 SELECT
-    idSucursal,
-    sucursal,
-    posicion,
-    idCliente,
-    Nombre,
-    Paterno,
-    partidas_jugadas,
-    puntos_ganados
-FROM ranking
-WHERE posicion <= 5
-ORDER BY idSucursal ASC, posicion ASC, idCliente ASC;
+    s.idSucursal,
+    s.Nombre AS sucursal,
+    COALESCE(r.total_recargado, 0) AS total_recargado,
+    COALESCE(c.total_valor_canjes, 0) AS total_valor_canjes,
+    COALESCE(r.total_recargado, 0) - COALESCE(c.total_valor_canjes, 0) AS balance,
+    CASE
+        WHEN COALESCE(r.total_recargado, 0) - COALESCE(c.total_valor_canjes, 0) > 0 THEN 'Superávit'
+        WHEN COALESCE(r.total_recargado, 0) - COALESCE(c.total_valor_canjes, 0) < 0 THEN 'Déficit'
+        ELSE 'Equilibrio'
+    END AS resultado
+FROM Sucursal s
+LEFT JOIN recargas r ON r.idSucursal = s.idSucursal
+LEFT JOIN canjes c ON c.idSucursal = s.idSucursal
+ORDER BY balance DESC, s.idSucursal ASC;

@@ -1,9 +1,18 @@
 \subsection*{Consulta 08}
 
-\emph{¿Cuántas máquinas activas tiene cada sucursal?}
+\emph{¿Cuál es el monto total recargado por cada sucursal durante noviembre de 2026?}
+
+Se agrupan las recargas de noviembre de 2026 por sucursal para comparar la recaudación entre sucursales durante ese periodo.
 
 \sqlfile{SQL/consultas/08.sql}
 
 \input{secciones/consultas/tablas/08}
 
-La consulta indica el número de máquinas activas en cada sucursal. Con estos datos, podemos saber si hay alguna sucursal que no tenga máquinas activas o aquellas con un número muy bajo de máquinas para la cual sea importante realizar mantenimiento.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{consulta_08_recargas_sucursal.pdf}
+    \caption{Recaudación de las diez sucursales con mayor monto recargado en noviembre de 2026.}
+    \label{fig:consulta_08}
+\end{figure}
+
+La consulta muestra la recaudación de cada sucursal durante noviembre de 2026, lo que permite identificar las sucursales con mayor monto recargado.

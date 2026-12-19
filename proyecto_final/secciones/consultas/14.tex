@@ -1,11 +1,16 @@
 \subsection*{Consulta 14}
 
-\emph{¿Cuántas visitas únicas realizó cada cliente en cada sucursal durante cada mes?}
-
-Las visitas se derivan de la vista \code{v_visita}, que cuenta una sola visita por cliente, sucursal y fecha, sin importar cuántas partidas se jugaron ese día.
+\emph{¿Cuántos mantenimientos ha realizado cada técnico, cuántas máquinas distintas ha atendido y cuál fue su última intervención?}
 
 \sqlfile{SQL/consultas/14.sql}
 
 \input{secciones/consultas/tablas/14}
 
-La agrupación mensual permite identificar a los clientes con mayor frecuencia de visitas y detectar a quienes alcanzan el umbral de 10 visitas necesario para la categoría VIP del mes siguiente.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{consulta_14_mantenimientos_especialidad.pdf}
+    \caption{Distribución de los mantenimientos realizados según el área de especialidad del técnico.}
+    \label{fig:consulta_14}
+\end{figure}
+
+La consulta relaciona los mantenimientos con los técnicos y su área de especialidad, agrupando por técnico para mostrar el total de intervenciones, las máquinas atendidas, los tipos de mantenimiento y las fechas de su actividad.

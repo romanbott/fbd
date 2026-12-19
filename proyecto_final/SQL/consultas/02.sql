@@ -1,4 +1,4 @@
--- Consulta 03bis
+-- Consulta 02
 -- Número de partidas, clientes distintos y promedio de partidas por cliente en cada sucursal en noviembre de 2026.
 WITH actividad AS (
     SELECT

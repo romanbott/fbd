@@ -1,8 +1,11 @@
 \subsection*{Consulta 12}
 
-% TODO: describir la pregunta y la conclusión.
+\emph{¿Cuántas visitas únicas realizó cada cliente en cada sucursal durante cada mes?}
+
+Las visitas se derivan de la vista \code{v_visita}, que cuenta una sola visita por cliente, sucursal y fecha, sin importar cuántas partidas se jugaron ese día.
+
 \sqlfile{SQL/consultas/12.sql}
 
 \input{secciones/consultas/tablas/12}
 
-% TODO: incluir la conclusión.
+La agrupación mensual permite identificar a los clientes con mayor frecuencia de visitas y detectar a quienes alcanzan el umbral de 10 visitas necesario para la categoría VIP del mes siguiente.

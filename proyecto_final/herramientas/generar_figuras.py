@@ -21,7 +21,7 @@ DSN = "postgresql://postgres:sim@127.0.0.1:15432/puellagame_sim"
 
 FIGURAS = [
     {
-        "archivo": "consulta_10bis_recargas_sucursal.pdf",
+        "archivo": "consulta_08_recargas_sucursal.pdf",
         "titulo": "Recaudación por sucursal en noviembre de 2026",
         "sql": """
             SELECT s.Nombre AS sucursal, SUM(r.MontoAbonar) AS total_recargado
@@ -40,7 +40,7 @@ FIGURAS = [
         "ylabel": "Sucursal",
     },
     {
-        "archivo": "consulta_16_mantenimientos_especialidad.pdf",
+        "archivo": "consulta_14_mantenimientos_especialidad.pdf",
         "titulo": "Mantenimientos realizados por especialidad técnica",
         "sql": """
             SELECT t.AreaEspecialidad AS especialidad,
@@ -58,7 +58,7 @@ FIGURAS = [
         "ylabel": "Mantenimientos",
     },
     {
-        "archivo": "consulta_17_clientes_puntos.pdf",
+        "archivo": "consulta_15_clientes_puntos.pdf",
         "titulo": "Clientes con más puntos ganados",
         "sql": """
             SELECT c.Nombre || ' ' || c.Paterno AS cliente,
@@ -76,7 +76,7 @@ FIGURAS = [
         "ylabel": "Cliente",
     },
     {
-        "archivo": "consulta_18_ingresos_maquinas.pdf",
+        "archivo": "consulta_16_ingresos_maquinas.pdf",
         "titulo": "Máquinas activas con mayor ingreso estimado",
         "sql": """
             SELECT 'Máquina ' || m.idMaquina || ' (' || j.Nombre || ')' AS maquina,
@@ -96,7 +96,7 @@ FIGURAS = [
         "ylabel": "Máquina",
     },
     {
-        "archivo": "consulta_11_premios_demanda.pdf",
+        "archivo": "consulta_09_premios_demanda.pdf",
         "titulo": "Premios con mayor demanda",
         "sql": """
             SELECT p.Nombre AS premio,
@@ -114,7 +114,7 @@ FIGURAS = [
         "ylabel": "Premio",
     },
     {
-        "archivo": "consulta_19_balance_sucursal.pdf",
+        "archivo": "consulta_17_balance_sucursal.pdf",
         "titulo": "Sucursales con mayor balance",
         "sql": """
             WITH recargas AS (
@@ -154,8 +154,8 @@ def crear_engine():
 
 def graficar_actividad_diaria(engine) -> None:
     """Genera la figura de actividad diaria de la consulta 20."""
-    archivo = FIGURAS_DIR / "consulta_20_actividad_diaria.pdf"
-    sql = (PROJECT_DIR / "SQL" / "consultas" / "20.sql").read_text(encoding="utf-8")
+    archivo = FIGURAS_DIR / "consulta_18_actividad_diaria.pdf"
+    sql = (PROJECT_DIR / "SQL" / "consultas" / "18.sql").read_text(encoding="utf-8")
     df = pd.read_sql(sql, engine)
     df["fecha"] = pd.to_datetime(df["fecha"])
 

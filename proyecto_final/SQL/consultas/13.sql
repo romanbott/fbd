@@ -1,11 +1,12 @@
 -- Consulta 13
--- Juegos con al menos una máquina activa y sin partidas en ninguna de sus máquinas
-SELECT j.idjuego, j.nombre, j.tipo FROM juego j
-    WHERE EXISTS (
-    	  SELECT 1 FROM maquina m WHERE m.idjuego = j.idjuego
-	  AND m.estado = 'Activa'
-	  ) AND NOT EXISTS (
-          SELECT 1 FROM maquina m
-	  INNER JOIN partida p ON p.idmaquina = m.idmaquina
-	  WHERE m.idjuego = j.idjuego
-    ) ORDER BY j.nombre ASC;
+-- Historial mensual de clientes VIP y sus puntos disponibles.
+SELECT
+    v.idCliente,
+    c.Nombre,
+    c.Paterno,
+    v.anio_vip,
+    v.mes_vip,
+    fn_puntos_cliente(v.idCliente) AS puntos_disponibles
+FROM v_vip_mensual v
+INNER JOIN Cliente c ON c.idCliente = v.idCliente
+ORDER BY v.anio_vip ASC, v.mes_vip ASC, v.idCliente ASC;
