@@ -168,12 +168,17 @@ def graficar_actividad_diaria(engine) -> None:
         color="#DD8452",
         label="Jugadores distintos",
     )
-    ax1.set_title("Actividad diaria en 2026")
+    ax1.set_title("Actividad diaria en 2026", pad=28)
     ax1.set_ylabel("Partidas / jugadores")
     ax1.grid(axis="y", alpha=0.25)
     ax1.spines["top"].set_visible(False)
     ax1.spines["right"].set_visible(False)
-    ax1.legend(frameon=False)
+    ax1.legend(
+        frameon=False,
+        loc="upper center",
+        bbox_to_anchor=(0.5, 1.19),
+        ncol=2,
+    )
 
     ax2.plot(df["fecha"], df["puntos_generados"], color="#55A868")
     ax2.set_xlabel("Fecha")
@@ -182,8 +187,8 @@ def graficar_actividad_diaria(engine) -> None:
     ax2.spines["top"].set_visible(False)
     ax2.spines["right"].set_visible(False)
 
-    fig.tight_layout()
     fig.autofmt_xdate()
+    fig.tight_layout()
     fig.savefig(archivo, bbox_inches="tight")
     plt.close(fig)
     print(f"{archivo.name}: {len(df)} filas")

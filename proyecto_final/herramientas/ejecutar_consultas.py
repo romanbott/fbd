@@ -18,7 +18,7 @@ CONSULTAS_DIR = PROJECT_DIR / "SQL" / "consultas"
 TABLAS_DIR = PROJECT_DIR / "secciones" / "consultas" / "tablas"
 DSN = "postgresql://postgres:sim@127.0.0.1:15432/puellagame_sim"
 MAX_FILAS = 5
-MAX_FILAS_ANCHA = 20
+MAX_FILAS_ANCHA = 30
 COLUMNAS_PAGINA_ANCHA = 9
 
 ENCABEZADOS = {
