@@ -1,11 +1,8 @@
 -- Proyecto final: Centro de Entretenimiento Familiar (PuellaGame)
 -- Archivo: progdb_centro_entretenimiento.sql
--- Generado por herramientas/armar_progdb.sh a partir de SQL/progdb/.
--- No editar este archivo a mano. Editar los archivos de SQL/progdb/.
 -- Orden de carga: ddl -> dml -> progdb -> dql.
 --
 
--- Fuente: progdb/funciones/01_fn_es_vip.sql
 -- Función: fn_es_vip
 -- Objetivo: indicar si un cliente es VIP en el mes de una fecha.
 -- Uso: SELECT fn_es_vip(1, DATE '2026-12-01');
@@ -36,7 +33,6 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
--- Fuente: progdb/funciones/02_fn_puntos_cliente.sql
 -- Función: fn_puntos_cliente
 -- Objetivo: calcular el saldo de puntos de un cliente a partir de partidas y canjes.
 -- Uso: SELECT fn_puntos_cliente(1);
@@ -72,7 +68,6 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
--- Fuente: progdb/funciones/03_fn_edad_cliente.sql
 -- Función: fn_edad_cliente
 -- Objetivo: calcular la edad actual de un cliente.
 -- Uso: SELECT fn_edad_cliente(1);
@@ -111,7 +106,6 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
--- Fuente: progdb/funciones/04_fn_ganancias_sucursal.sql
 -- Función: fn_ganancias_sucursal
 -- Objetivo: calcular las ganancias de una sucursal durante 2026.
 -- Ganancias = recargas de 2026 menos valor aproximado de premios canjeados en 2026.
@@ -151,7 +145,6 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
--- Fuente: progdb/funciones/05_fn_puntos_partida.sql
 -- Función: fn_puntos_partida
 -- Objetivo: calcular los puntos ganados en una partida según el tipo de juego,
 -- el top 5 por juego y sucursal y el bono VIP del 10 %.
@@ -204,7 +197,6 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
--- Fuente: progdb/funciones/06_fn_nombre_valido.sql
 -- Función: fn_nombre_valido
 -- Objetivo: validar que un nombre solo contenga letras y espacios.
 -- Uso: SELECT fn_nombre_valido('Juan Pérez');
@@ -225,7 +217,6 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
--- Fuente: progdb/procedimientos/01_sp_crear_tarjeta.sql
 -- Procedimiento: sp_crear_tarjeta
 -- Objetivo: crear una tarjeta activa para un cliente e insertar su recarga inicial de $10.
 -- Valida que el cliente no tenga otra tarjeta activa.
@@ -291,7 +282,6 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
--- Fuente: progdb/procedimientos/02_sp_registrar_recarga.sql
 -- Procedimiento: sp_registrar_recarga
 -- Objetivo: registrar una recarga en una tarjeta activa.
 -- El disparador valida el monto y la tarjeta activa, y actualiza el saldo.
@@ -332,7 +322,6 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
--- Fuente: progdb/procedimientos/03_sp_registrar_partida.sql
 -- Procedimiento: sp_registrar_partida
 -- Objetivo: registrar una partida en una máquina activa.
 -- El disparador valida la máquina, la tarjeta y el saldo, calcula
@@ -372,7 +361,6 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
--- Fuente: progdb/procedimientos/04_sp_realizar_canje.sql
 -- Procedimiento: sp_realizar_canje
 -- Objetivo: registrar un canje de premio para un cliente.
 -- El disparador valida edad, inventario y puntos, calcula PuntosUtilizados
@@ -413,7 +401,6 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
--- Fuente: progdb/procedimientos/05_sp_desactivar_premio.sql
 -- Procedimiento: sp_desactivar_premio
 -- Objetivo: retirar un premio del catálogo mediante borrado lógico.
 -- No elimina canjes ni inventario históricos.
@@ -439,7 +426,6 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
--- Fuente: progdb/procedimientos/06_sp_registrar_gerente.sql
 -- Procedimiento: sp_registrar_gerente
 -- Objetivo: registrar un gerente. Los nombres se validan en el disparador
 -- trg_validar_nombre_gerente.
@@ -475,7 +461,6 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
--- Fuente: progdb/disparadores/01_trg_recarga_saldo.sql
 -- Disparador: trg_recarga_saldo
 -- Objetivo: validar la recarga y sumar su monto al saldo de la tarjeta activa.
 -- Se ejecuta después de insertar una fila en Recarga.
@@ -515,7 +500,6 @@ CREATE OR REPLACE TRIGGER trg_recarga_saldo
     FOR EACH ROW
     EXECUTE PROCEDURE trg_recarga_saldo_fn();
 
--- Fuente: progdb/disparadores/02_trg_partida.sql
 -- Disparador: trg_partida
 -- Objetivo: validar máquina, tarjeta y saldo antes de una partida,
 -- calcular PuntosGanados y descontar el costo del juego.
@@ -586,7 +570,6 @@ CREATE OR REPLACE TRIGGER trg_partida
     FOR EACH ROW
     EXECUTE PROCEDURE trg_partida_fn();
 
--- Fuente: progdb/disparadores/03_trg_canje.sql
 -- Disparador: trg_canje
 -- Objetivo: validar premio, puntos, edad e inventario antes de un canje,
 -- calcular PuntosUtilizados y descontar el inventario.
@@ -687,7 +670,6 @@ CREATE OR REPLACE TRIGGER trg_canje
     FOR EACH ROW
     EXECUTE PROCEDURE trg_canje_fn();
 
--- Fuente: progdb/disparadores/04_trg_validar_nombres.sql
 -- Disparador: trg_validar_nombres
 -- Objetivo: validar que Nombre, Paterno y Materno no contengan números ni símbolos.
 -- Se ejecuta antes de insertar o actualizar en las tablas de personas.

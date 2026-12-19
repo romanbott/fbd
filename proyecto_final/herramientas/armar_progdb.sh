@@ -36,12 +36,9 @@ TMP="$OUTPUT.tmp"
 	printf '%s\n' \
 		'-- Proyecto final: Centro de Entretenimiento Familiar (PuellaGame)' \
 		'-- Archivo: progdb_centro_entretenimiento.sql' \
-		'-- Generado por herramientas/armar_progdb.sh a partir de SQL/progdb/.' \
-		'-- No editar este archivo a mano. Editar los archivos de SQL/progdb/.' \
 		'-- Orden de carga: ddl -> dml -> progdb -> dql.' \
 		'--' ''
 	for f in "${files[@]}"; do
-		printf '%s\n' "-- Fuente: ${f#"$SQL_DIR/"}"
 		cat "$f"
 		printf '\n'
 	done
