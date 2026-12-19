@@ -6,7 +6,7 @@ Este directorio contiene los 26 CSV fuente de Mockaroo, el script único de simu
 
 - `*.csv`: 26 CSV fuente de Mockaroo, 1,000 filas cada uno.
 - `simular.py`: script `uv` con pandas, psycopg y SQLAlchemy que lee todos los CSV, genera los datos transaccionales llamando a los procedimientos del proyecto y ejecuta la simulación completa.
-- `resultado/dml_simulado.sql`: dump final con `pg_dump --data-only --column-inserts`.
+- El dump final se entrega en `../SQL/dml_centro_entretenimiento.sql` (generado con `pg_dump --data-only --column-inserts`).
 
 ## Corrida actual
 
