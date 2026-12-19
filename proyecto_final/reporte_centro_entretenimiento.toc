@@ -7,6 +7,6 @@
 \contentsline {section}{\numberline {5}Normalización}{18}{section.5}%
 \contentsline {section}{\numberline {6}Programación de la base de datos}{20}{section.6}%
 \contentsline {section}{\numberline {7}Poblamiento de la base de datos}{23}{section.7}%
-\contentsline {section}{\numberline {8}Consultas y reportes}{31}{section.8}%
-\contentsline {section}{\numberline {9}Conclusiones}{52}{section.9}%
-\contentsline {section}{\numberline {A}Lista de archivos}{54}{section.A}%
+\contentsline {section}{\numberline {8}Consultas y reportes}{30}{section.8}%
+\contentsline {section}{\numberline {9}Conclusiones}{50}{section.9}%
+\contentsline {section}{\numberline {A}Lista de archivos}{52}{section.A}%

@@ -1,7 +1,13 @@
 \newpage
 \section{Poblamiento de la base de datos}
 
-Para poblar la base de datos se utilizó \textit{Mockaroo} generando $1{,}000$ filas por cada tabla. A continuación se muestra la configuración de \textit{Mockaroo} para la generación de los registros de las tablas.
+El poblamiento no se resolvió con una sola herramienta. Primero se utilizó \textit{Mockaroo} para generar $1{,}000$ filas por tabla a partir de la configuración mostrada en esta sección. A partir de ahí se descargaron archivos CSV y SQL; los CSV se usaron como fuente para el poblamiento y los archivos SQL se conservaron como referencia. Aunque \textit{Mockaroo} permite generar volumen y variedad, cada tabla se genera de forma independiente, por lo que los datos no respetan las reglas de negocio ni las restricciones que relacionan a las tablas. En particular, los saldos de las tarjetas no correspondían con las recargas y las partidas, las fechas de nacimiento solo cubrían personas adultas, las operaciones no garantizaban tarjetas o máquinas activas, el inventario disponible era bajo, los estados de las máquinas tenían una distribución casi uniforme y los costos y puntos necesarios tomaban valores poco realistas.
+
+El poblamiento final combinó esos archivos con un script de Python que ajusta las tablas que lo requieren y registra las operaciones mediante los procedimientos y disparadores de la base de datos. El script usa una sola semilla (\code{20261217}) y un único generador pseudoaleatorio para todas las llamadas sucesivas. Antes de conectarse a la base, valida que los archivos fuente requeridos existan y puedan leerse; si alguno falta o está mal formado, detiene la ejecución con un mensaje claro. Las tablas maestras se cargan mediante inserción masiva con pandas. Solo se ajustan en memoria las tablas de clientes, juegos, premios, máquinas e inventario; el resto se carga sin cambios. Las tablas transaccionales no se insertan directamente: se generan llamando a los procedimientos almacenados para que se ejecuten los disparadores y las validaciones del esquema.
+
+\subsection*{Configuración de Mockaroo}
+
+Las siguientes capturas muestran la configuración usada en \textit{Mockaroo} para las tablas que se cargan desde los archivos CSV.
 
 \begin{enumerate}
     \item Cliente
@@ -52,30 +58,6 @@ Para poblar la base de datos se utilizó \textit{Mockaroo} generando $1{,}000$ f
         \label{fig:cajero}
     \end{figure}
     
-    \item Tarjeta
-    \begin{figure}[H]
-        \centering
-        \includegraphics[width=0.75\textwidth]{figuras/reporte/Tarjeta.png}
-        \caption{Configuración en Mockaroo para la tabla Tarjeta.}
-        \label{fig:tarjeta}
-    \end{figure}
-    
-    \item Recarga 
-    \begin{figure}[H]
-        \centering
-        \includegraphics[width=0.75\textwidth]{figuras/reporte/Recarga.png}
-        \caption{Configuración en Mockaroo para la tabla Recarga.}
-        \label{fig:recarga}
-    \end{figure}
-    
-    \item Canje
-    \begin{figure}[H]
-        \centering
-        \includegraphics[width=0.75\textwidth]{figuras/reporte/Canje.png}
-        \caption{Configuración en Mockaroo para la tabla Canje.}
-        \label{fig:canje}
-    \end{figure}
-    
     \item Juego
     \begin{figure}[H]
         \centering
@@ -106,14 +88,6 @@ Para poblar la base de datos se utilizó \textit{Mockaroo} generando $1{,}000$ f
         \includegraphics[width=0.75\textwidth]{figuras/reporte/Inventario.png}
         \caption{Configuración en Mockaroo para la tabla Inventario.}
         \label{fig:inventario}
-    \end{figure}
-    
-    \item Partida
-    \begin{figure}[H]
-        \centering
-        \includegraphics[width=0.75\textwidth]{figuras/reporte/Partida.png}
-        \caption{Configuración en Mockaroo para la tabla Partida.}
-        \label{fig:partida}
     \end{figure}
     
     \item Mantenimiento
@@ -167,32 +141,15 @@ Para poblar la base de datos se utilizó \textit{Mockaroo} generando $1{,}000$ f
 
 \newpage
 
-\subsection*{Datos de Mockaroo y limitaciones}
+\subsection*{Simulación del poblamiento con Python}
 
-Las capturas anteriores muestran la configuración usada en \textit{Mockaroo}. A partir de ellas se descargaron los archivos generados en formato CSV y también en formato SQL. Los archivos CSV se usaron como fuente para el poblamiento. Los archivos SQL se conservaron como referencia.
-
-Aunque \textit{Mockaroo} permite generar $1{,}000$ filas por tabla, cada tabla se genera de forma independiente. Por ello los datos no respetan las reglas de negocio ni las restricciones que relacionan a las tablas. En particular:
-
-\begin{itemize}
-    \item El atributo \code{Tarjeta.Saldo} se generaba sin relación con las recargas y las partidas. Si las operaciones se insertaban sin pasar por los procedimientos y disparadores, los saldos quedaban inconsistentes. Al aplicar las reglas de negocio sobre esos datos, aparecían saldos insuficientes e incluso el riesgo de saldos negativos o inválidos.
-    \item Las fechas de nacimiento de los clientes correspondían únicamente a personas adultas (entre 1966 y 2007). Por lo tanto, ningún cliente podía canjear premios de los rangos infantil o juvenil.
-    \item Las filas de \code{Recarga}, \code{Partida} y \code{Canje} no garantizaban tarjetas activas, máquinas activas, saldo suficiente, puntos suficientes, premios activos, inventario disponible ni coincidencia con el rango de edad del cliente.
-    \item Los estados de \code{Maquina} tenían una distribución casi uniforme, mientras que la operación requiere que la mayoría de las máquinas estén activas.
-    \item El inventario disponible era bajo (entre 0 y 50 unidades), insuficiente para sostener los intentos de canje.
-    \item Los costos de juego se distribuían uniformemente en un rango amplio y los puntos necesarios de los premios tomaban valores muy altos y arbitrarios para la dinámica del prototipo.
-\end{itemize}
-
-\subsection*{Simulación del poblamiento y dependencias}
-
-El poblamiento final se complementó con un script de Python que utiliza las siguientes dependencias:
+El script utiliza las siguientes dependencias:
 
 \begin{itemize}
     \item \code{pandas}: lectura de archivos, manipulación de datos tabulares, inserción masiva y consultas a PostgreSQL.
     \item \code{psycopg[binary]}: conexión a PostgreSQL y ejecución de llamadas a los procedimientos almacenados.
     \item \code{sqlalchemy}: conexión y ejecución de operaciones sobre la base de datos.
 \end{itemize}
-
-El script usa una sola semilla (\code{20261217}) y un único generador pseudoaleatorio para todas las llamadas sucesivas. Antes de conectarse a la base, valida que los archivos fuente requeridos existan y puedan leerse; si alguno falta o está mal formado, detiene la ejecución con un mensaje claro. Las tablas maestras se cargan mediante inserción masiva con pandas. Solo se ajustan en memoria las tablas de clientes, juegos, premios, máquinas e inventario; el resto se carga sin cambios. Las tablas transaccionales no se insertan directamente: se generan llamando a los procedimientos almacenados para que se ejecuten los disparadores y las validaciones del esquema.
 
 \subsection*{Ajustes aplicados durante el poblamiento}
 
