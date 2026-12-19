@@ -1,12 +1,36 @@
 \section{Programación de la base de datos}
 
-\textit{Pendiente de redacción.}
+La base de datos de PuellaGame se implementó en PostgreSQL con objetos escritos en PL/pgSQL. El archivo \texttt{SQL/progdb\_centro\_entretenimiento.sql} reúne las seis funciones, los seis procedimientos almacenados, las cuatro funciones de disparador y los ocho disparadores del sistema. Este archivo se genera con \texttt{herramientas/armar\_progdb.sh} a partir de los archivos individuales de \texttt{SQL/progdb/}. Todos los parámetros son explícitos y las validaciones de negocio se concentran en los disparadores, de modo que las mismas reglas se aplican tanto a llamadas a procedimientos como a inserciones directas.
 
-% TODO: resumir las funciones, procedimientos y disparadores de
-% SQL/progdb_centro_entretenimiento.sql. Explicar el objetivo de cada uno.
-%
-% Ejemplos de uso de los macros de código:
-% \begin{codeblock}
-% SELECT 1;
-% \end{codeblock}
-% \sqlfile[firstline=1,lastline=20]{SQL/progdb_centro_entretenimiento.sql}
+\subsection*{Funciones}
+
+\begin{itemize}
+    \item \code{fn_es_vip}: recibe un cliente y una fecha, y consulta la vista \code{v_vip_mensual} para determinar si el cliente es VIP en el mes y año indicados. La categoría VIP no se almacena en una tabla: se deriva del conteo de visitas mensuales.
+    \item \code{fn_puntos_cliente}: calcula los puntos disponibles de un cliente. Suma \code{PuntosGanados} de sus partidas y resta \code{PuntosUtilizados} de sus canjes. Si alguna suma es nula, la considera cero. Se utiliza en la validación de canjes y en la consulta 15.
+    \item \code{fn_edad_cliente}: calcula la edad actual de un cliente a partir de \code{FechaNacimiento}. Resta un año si el mes y día actuales son anteriores al cumpleaños.
+    \item \code{fn_ganancias_sucursal}: calcula para una sucursal las recargas recibidas durante 2026 menos el valor aproximado de los premios canjeados durante 2026. Si no hay movimientos, usa cero para evitar resultados nulos.
+    \item \code{fn_puntos_partida}: calcula los puntos ganados en una partida según el tipo de juego. En \code{destreza} y \code{disparos} la base es el puntaje de la partida. En \code{velocidad} y \code{ritmo} asigna 20 puntos cuando hay menos de cinco puntajes mayores en el mismo juego y sucursal, y cero en caso contrario. Después aplica el bono del 10\% si \code{fn_es_vip} indica que el cliente es VIP en la fecha de la partida.
+    \item \code{fn_nombre_valido}: comprueba que un nombre no nulo contenga únicamente letras, acentos y espacios, sin números ni símbolos. Un valor nulo se acepta para permitir el apellido materno opcional.
+\end{itemize}
+
+\subsection*{Procedimientos almacenados}
+
+\begin{itemize}
+    \item \code{sp_crear_tarjeta}: valida que el cliente no tenga otra tarjeta activa, asigna el siguiente \code{idTarjeta} para ese cliente e inserta la tarjeta con saldo cero y estatus \code{Activa}. Luego genera el siguiente \code{idRecarga} e inserta la recarga inicial de \$10. El cobro de emisión de \$20 se documenta en el reporte, pero no se almacena como una recarga.
+    \item \code{sp_registrar_recarga}: obtiene el siguiente \code{idRecarga} e inserta la recarga. El disparador asociado valida el monto y la tarjeta activa, y actualiza el saldo.
+    \item \code{sp_registrar_partida}: obtiene el siguiente \code{idPartida} e inserta la partida con \code{PuntosGanados} inicial en cero. El disparador calcula los puntos definitivos y descuenta el costo del juego.
+    \item \code{sp_realizar_canje}: obtiene el siguiente \code{idCanje} e inserta el canje con \code{PuntosUtilizados} inicial en cero. El disparador valida las reglas de canje, calcula los puntos utilizados y descuenta el inventario.
+    \item \code{sp_desactivar_premio}: verifica que el premio exista y actualiza su \code{Estatus} a \code{Archivado}. Se trata de un borrado lógico para conservar los canjes y el inventario históricos. No se elimina físicamente el premio.
+    \item \code{sp_registrar_gerente}: inserta un gerente con sus datos personales, salario, sucursal y cédula profesional. La validación del nombre la realiza el disparador compartido de nombres. La restricción \code{UNIQUE} sobre \code{idSucursal} refuerza la relación uno a uno entre gerente y sucursal.
+\end{itemize}
+
+\subsection*{Funciones de disparador y disparadores}
+
+\begin{itemize}
+    \item \code{trg_recarga_saldo} se ejecuta después de insertar una fila en \code{Recarga}. Rechaza montos nulos, no positivos o que no sean múltiplos de 10. Verifica que la tarjeta esté activa y suma el monto al saldo de la tarjeta.
+    \item \code{trg_partida} se ejecuta antes de insertar una fila en \code{Partida}. Comprueba que la máquina exista y esté activa, que la tarjeta esté activa y que el saldo alcance para pagar el costo del juego. Calcula \code{PuntosGanados} con \code{fn_puntos_partida} y descuenta el costo del saldo.
+    \item \code{trg_canje} se ejecuta antes de insertar una fila en \code{Canje}. Verifica que el premio exista y esté activo, que la cantidad sea positiva y que el cliente tenga puntos suficientes mediante \code{fn_puntos_cliente}. Calcula la edad del cliente en la fecha del canje y valida que corresponda con \code{RangoEdad}. También comprueba el inventario de la sucursal y del premio, calcula \code{PuntosUtilizados} y descuenta las unidades canjeadas.
+    \item \code{trg_validar_nombre_fn} es la función compartida por cinco disparadores: \code{trg_validar_nombre_cliente}, \code{trg_validar_nombre_cajero}, \code{trg_validar_nombre_gerente}, \code{trg_validar_nombre_encargado} y \code{trg_validar_nombre_tecnico}. Se ejecuta antes de insertar o actualizar en \code{Cliente}, \code{Cajero}, \code{Gerente}, \code{EncargadoDePremio} y \code{Tecnico}, respectivamente. Utiliza \code{fn_nombre_valido} para rechazar nombres con números o símbolos.
+\end{itemize}
+
+Los procedimientos se encargan de generar las llaves sustitutas de las tablas transaccionales, mientras que los disparadores concentran las validaciones y los efectos sobre saldos, puntos e inventario. De esta forma, tanto una llamada al procedimiento como una inserción directa cumplen las mismas reglas. El borrado lógico mediante \code{Estatus = 'Archivado'} evita perder el historial de premios canjeados.
