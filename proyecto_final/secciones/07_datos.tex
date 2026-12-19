@@ -1,9 +1,6 @@
 \newpage
 \section{Poblamiento de la base de datos}
 
-% TODO: describir la herramienta de generación, el volumen por tabla y las
-% reglas de consistencia. La práctica 7 usó Mockaroo.
-
 Para poblar la base de datos se utilizó \textit{Mockaroo} generando $1{,}000$ filas por cada tabla. A continuación se muestra la configuración de \textit{Mockaroo} para la generación de los registros de las tablas.
 
 \begin{enumerate}
@@ -169,3 +166,81 @@ Para poblar la base de datos se utilizó \textit{Mockaroo} generando $1{,}000$ f
 \end{enumerate}
 
 \newpage
+
+\subsection*{Datos de Mockaroo y limitaciones}
+
+Las capturas anteriores muestran la configuración usada en \textit{Mockaroo}. A partir de ellas se descargaron los archivos en formato CSV y también en formato SQL. Los archivos CSV se usaron como fuente para el poblamiento. Los archivos SQL se conservaron como referencia.
+
+Aunque \textit{Mockaroo} permite generar $1{,}000$ filas por tabla, cada tabla se genera de forma independiente. Por ello los datos no respetan las reglas de negocio ni las restricciones que relacionan a las tablas. En particular:
+
+\begin{itemize}
+    \item El atributo \code{Tarjeta.Saldo} se generaba sin relación con las recargas y las partidas. Si las operaciones se insertaban sin pasar por los procedimientos y disparadores, los saldos quedaban inconsistentes. Al aplicar las reglas de negocio sobre esos datos, aparecían saldos insuficientes e incluso el riesgo de saldos negativos o inválidos.
+    \item Las fechas de nacimiento de los clientes correspondían únicamente a personas adultas (entre 1966 y 2007). Por lo tanto, ningún cliente podía canjear premios de los rangos infantil o juvenil.
+    \item Las filas de \code{Recarga}, \code{Partida} y \code{Canje} no garantizaban tarjetas activas, máquinas activas, saldo suficiente, puntos suficientes, premios activos, inventario disponible ni coincidencia con el rango de edad del cliente.
+    \item Los estados de \code{Maquina} tenían una distribución casi uniforme, mientras que la operación requiere que la mayoría de las máquinas estén activas.
+    \item El inventario disponible era bajo (entre 0 y 50 unidades), insuficiente para sostener los intentos de canje.
+    \item Los costos de juego se distribuían uniformemente en un rango amplio y los puntos necesarios de los premios tomaban valores muy altos y arbitrarios para la dinámica del prototipo.
+\end{itemize}
+
+\subsection*{Script de simulación y dependencias}
+
+El poblamiento final se realiza con el script \texttt{datos/simular.py}. Se ejecuta con \texttt{uv run -{}-script datos/simular.py} y declara sus dependencias en el encabezado del archivo:
+
+\begin{itemize}
+    \item \code{pandas}: lectura de los CSV, transformaciones en DataFrames, \code{DataFrame.to_sql} y consultas a PostgreSQL.
+    \item \code{psycopg[binary]}: conexión a PostgreSQL y ejecución de llamadas a los procedimientos almacenados.
+    \item \code{sqlalchemy}: creación del engine utilizado por \code{to_sql} y \code{read_sql}.
+\end{itemize}
+
+El script usa una sola semilla (\code{20261217}) y un único generador pseudoaleatorio para todas las llamadas sucesivas. Antes de conectarse a la base, \code{leer_todos_csv} lee los 26 archivos CSV requeridos y detiene la ejecución con un mensaje claro si alguno falta o está mal formado. Las tablas maestras se insertan con \code{insertar_tabla} y \code{DataFrame.to_sql}. Solo se ajustan en memoria \code{Cliente}, \code{Juego}, \code{Premio}, \code{Maquina} e \code{Inventario}; el resto de las tablas maestras se cargan sin cambios. Las tablas transaccionales no se insertan directamente: se generan llamando a los procedimientos almacenados para que se ejecuten los disparadores y las validaciones del esquema.
+
+\subsection*{Correcciones aplicadas en \texttt{simular.py}}
+
+\subsubsection*{Fechas de nacimiento y rangos de edad}
+
+La función \code{cargar_cliente} asigna fechas de nacimiento aleatorias dentro de tres rangos válidos: de 2014 a 2018 para el rango infantil, de 2009 a 2012 para el juvenil y de 1966 a 2006 para el adulto. La asignación se hace por cliente para que existan clientes en los tres rangos y se puedan validar los canjes de todos los tipos de premio.
+
+\subsubsection*{Costos de los juegos}
+
+La función \code{cargar_juego} reemplaza el costo original por un valor entre 10 y 100, siempre múltiplo de 10. Usa pesos decrecientes para favorecer los costos bajos y conservar una economía más realista en las partidas.
+
+\subsubsection*{Puntos y valor de los premios}
+
+La función \code{cargar_premio} asigna los puntos necesarios con una distribución ponderada hacia valores alcanzables: 10, 20, 50, 100, 500 y 1,000. Después calcula \code{ValorAprox} como la mitad de \code{PuntosNecesarios}, de acuerdo con la relación definida en las reglas de negocio.
+
+\subsubsection*{Estados de las máquinas}
+
+La función \code{cargar_maquina} asigna los estados \code{Activa}, \code{Mantenimiento} y \code{Baja} con pesos 90, 8 y 2. Así la mayoría de las máquinas pueden recibir partidas, pero se conservan casos de mantenimiento y baja para las consultas correspondientes.
+
+\subsubsection*{Inventario disponible}
+
+La función \code{cargar_inventario} incrementa cada existencia entre 150 y 350 unidades. Esto permite evaluar los intentos de canje contra un inventario suficiente y observar el efecto de los descuentos de stock.
+
+\subsubsection*{Creación de tarjetas y control de saldos}
+
+La función \code{crear_tarjetas} no usa el saldo original de Mockaroo. Crea cada tarjeta mediante \code{sp_crear_tarjeta}, asigna una sucursal del catálogo, registra el método \code{Efectivo} y una fecha de emisión fija. El procedimiento valida que el cliente no tenga otra tarjeta activa, crea la tarjeta con saldo cero e inserta la recarga inicial de \$10. El disparador de recarga actualiza el saldo a \$10, de modo que todas las tarjetas activas parten de un saldo válido y no negativo.
+
+\subsubsection*{Recargas}
+
+La función \code{registrar_recargas} conserva las 1,000 recargas originales del CSV, pero las asocia a la tarjeta activa de cada cliente. Además, genera 1,000 recargas nuevas, una por cada fila de \code{Partida.csv}, para concentrar el saldo en los clientes que participan en partidas. Cada recarga generada tiene un monto entre 10 y 500, múltiplo de 10, una sucursal elegida de un pool de 60 sucursales, un cajero y un método de pago aleatorios, y una fecha entre septiembre y noviembre de 2026. Todas se registran mediante \code{sp_registrar_recarga}, que valida el monto y la tarjeta activa y actualiza el saldo. Al final, la tabla \code{Recarga} contiene 3,000 filas: 1,000 iniciales de tarjeta, 1,000 del CSV y 1,000 generadas.
+
+\subsubsection*{Partidas}
+
+La función \code{registrar_partidas} toma los clientes y puntajes de \code{Partida.csv} como plantillas y genera 3,000 intentos de partida. Consulta las máquinas activas desde PostgreSQL y selecciona un pool aleatorio del 60\% de ellas. El 40\% restante permite conservar juegos activos sin partidas para la consulta 13. Dentro del pool, el 80\% de las partidas se asigna a un subconjunto caliente del 10\% de las máquinas y el 20\% al resto. Las fechas están entre septiembre y noviembre de 2026 y las horas se generan con hora y minuto aleatorios, con segundos en cero. Cada intento se registra con \code{sp_registrar_partida}, que valida máquina activa, tarjeta activa y saldo suficiente, calcula \code{PuntosGanados} y descuenta el costo del juego. Se aceptaron 2,993 de los 3,000 intentos.
+
+\subsubsection*{Canjes}
+
+La función \code{registrar_canjes} toma 1,500 intentos de \code{Canje.csv} y les asigna clientes con partidas. La consulta \code{obtener_clientes_rango} calcula el rango de edad a partir de \code{FechaNacimiento}, y \code{obtener_premios_por_rango} selecciona 22 premios por rango junto con su sucursal de inventario. Cada intento recibe un premio y una sucursal compatibles con el rango del cliente y una fecha aleatoria de 2026. Después se llama a \code{sp_realizar_canje}, que valida edad, puntos disponibles, estatus del premio e inventario, calcula \code{PuntosUtilizados} y descuenta las existencias. Se aceptaron 1,329 de los 1,500 intentos.
+
+\subsubsection*{Rechazos y resultados de la corrida}
+
+La función \code{ejecutar_procedimiento} ejecuta cada llamada con conversión explícita de parámetros y captura los errores de PostgreSQL de forma individual. Las operaciones rechazadas por saldo insuficiente, puntos insuficientes, edad incompatible o falta de inventario se cuentan como no aceptadas y no interrumpen la simulación. El resultado final es:
+
+\begin{itemize}
+    \item \code{sp_crear_tarjeta}: 1,000/1,000.
+    \item \code{sp_registrar_recarga}: 2,000/2,000.
+    \item \code{sp_registrar_partida}: 2,993/3,000.
+    \item \code{sp_realizar_canje}: 1,329/1,500.
+\end{itemize}
+
+Todas las tablas contienen al menos 1,000 filas. El volcado final se encuentra en \texttt{datos/resultado/dml\_simulado.sql}.

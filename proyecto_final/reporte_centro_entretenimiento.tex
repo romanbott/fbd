@@ -80,6 +80,7 @@
 % prácticas 5 y 8. Requiere compilar con pdfLaTeX.
 % #1 = título, #2 = archivo, #3 = etiqueta, #4 = nota opcional.
 \newcommand{\paginaDiagrama}[4]{%
+	\begingroup
 	\clearpage
 	\pdfpagewidth=35cm
 	\pdfpageheight=35cm
@@ -109,6 +110,7 @@
 	\restoregeometry
 	\pdfpagewidth=\paperwidth
 	\pdfpageheight=\paperheight
+	\endgroup
 }
 
 % Página de mayor tamaño para tablas que no caben en el ancho normal.
