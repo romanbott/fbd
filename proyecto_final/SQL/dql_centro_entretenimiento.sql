@@ -1,7 +1,5 @@
 -- Proyecto final: Centro de Entretenimiento Familiar (PuellaGame)
 -- Archivo: dql_centro_entretenimiento.sql
--- Generado por herramientas/armar_dql.sh a partir de SQL/consultas/NN.sql.
--- No editar este archivo a mano. Editar los archivos de SQL/consultas/.
 --
 
 -- Consulta 01
@@ -49,6 +47,7 @@ FROM Sucursal s
 LEFT JOIN actividad a
     ON s.idSucursal = a.idSucursal
 ORDER BY TotalPartidas DESC NULLS LAST;
+
 -- Consulta 03
 -- Ranking de los juegos según partidas jugadas e ingresos
 SELECT
@@ -66,6 +65,7 @@ JOIN Partida p
     ON m.idMaquina = p.idMaquina
 GROUP BY j.idJuego, j.Nombre, j.Tipo, j.Costo
 ORDER BY TotalPartidas DESC;
+
 -- Consulta 04
 -- Total recaudado por sucursal y método de pago más utilizado según el número de recargas
 WITH pagos AS (
@@ -113,6 +113,7 @@ INNER JOIN metodos m
     ON m.idSucursal = t.idSucursal
     AND m.posicion = 1
 ORDER BY t.MontoRecaudado DESC, t.idSucursal ASC;
+
 -- Consulta 05
 SELECT 
     c.idCliente, 

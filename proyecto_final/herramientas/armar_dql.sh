@@ -31,12 +31,16 @@ TMP="$OUTPUT.tmp"
 	printf '%s\n' \
 		'-- Proyecto final: Centro de Entretenimiento Familiar (PuellaGame)' \
 		'-- Archivo: dql_centro_entretenimiento.sql' \
-		'-- Generado por herramientas/armar_dql.sh a partir de SQL/consultas/NN.sql.' \
-		'-- No editar este archivo a mano. Editar los archivos de SQL/consultas/.' \
 		'--' ''
-	for f in "${files[@]}"; do
+	for i in "${!files[@]}"; do
+		f="${files[$i]}"
 		cat "$f"
-		printf '\n'
+		if [[ -n "$(tail -c 1 "$f")" ]]; then
+			printf '\n'
+		fi
+		if (( i + 1 < ${#files[@]} )); then
+			printf '\n'
+		fi
 	done
 } > "$TMP"
 

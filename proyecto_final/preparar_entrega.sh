@@ -115,6 +115,12 @@ if [[ "$RENDER" -eq 1 ]]; then
 	done
 fi
 
+# Armar el DML final a partir de los fragmentos por tabla.
+if [[ -f "$SCRIPT_DIR/herramientas/armar_dml.sh" ]]; then
+	echo "Armando SQL/dml_centro_entretenimiento.sql..."
+	bash "$SCRIPT_DIR/herramientas/armar_dml.sh"
+fi
+
 # Armar el DQL final a partir de las consultas.
 if [[ -f "$SCRIPT_DIR/herramientas/armar_dql.sh" ]]; then
 	echo "Armando SQL/dql_centro_entretenimiento.sql..."
